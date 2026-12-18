@@ -170,20 +170,12 @@ def dashuifa_towers(g):
 
 def dashuifa_outlets(g):
     if g.ruin:return
-    a=g.b.tip; p=g.get('dashuifa_side_pools').pool
-    axis=g.get('dashuifa_towers').tower
-    r=g.r
-    pool=g.cards['dashuifa_side_pools']['model']['ratios']
-    assert g.i.inner+g.i.outer==g.c.per_tower
+    from water import outlets
     for s in sides():
-        x=s*abs(axis.x)
-        for number,radius,height in [(g.i.inner,r.inner_radius,a.h*r.high),(g.i.outer,r.outer_radius,a.h)]:
-            for j in range(number):
-                t=tau*j/number
-                # Closed marker solids, no bore or nozzle works.
-                radial=radius*(1+s*pool['diagonal']*sin(2*t))
-                g.cyl(x+cos(t)*p.w*radial,p.y+sin(t)*p.d*radial,p.h*pool['water'],
-                      a.w,height,n=max(8,g.segments//2))
+        positions=list(outlets(g,s))
+        if hasattr(g,'water'):g.water['outlets'].append((s,positions))
+        for (x,y,z),height,_,_ in positions:
+            g.cyl(x,y,z,g.b.tip.w,height,n=max(8,g.segments//2))
         g.stamp('.west' if s<0 else '.east',level='D',per_tower=g.c.per_tower,
                 inner=g.i.inner,outer=g.i.outer,conflict='jets',count_level='C')
 

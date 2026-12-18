@@ -1,0 +1,72 @@
+{
+  "stage": "02-stone",
+  "branch": "gh-pages",
+  "commit": "17d159b5674d04cfc3630e971298b48b634a54d7",
+  "preview": "https://16200bd4.dashuifa.pages.dev",
+  "assets_read_back": [
+    {
+      "path": "index.html",
+      "bytes": 6375,
+      "sha256": "223ffbce8940806d552f0c5e647b9a0b6a970a0a2d65cd961e642f482e63ff00",
+      "status": 200
+    },
+    {
+      "path": "assets/index-Byi0f3jW.js",
+      "bytes": 703157,
+      "sha256": "923d3b3b19521ed3be03d1cc4d1732ff346972f1e21aa3e2306ac9c6d47c6beb",
+      "status": 200
+    },
+    {
+      "path": "assets/index-CyuisUT7.css",
+      "bytes": 18518,
+      "sha256": "922ef2840ed33bd997b6e5096feffe0280f7d0583f03738f684e1526fd2290b0",
+      "status": 200
+    },
+    {
+      "path": "models/restored.glb",
+      "bytes": 1371820,
+      "sha256": "329b27fceef1a5027dad2bc586ddf479ee88932d46d1d3285d3eb27225f88ab7",
+      "status": 200
+    },
+    {
+      "path": "images/15-restored.webp",
+      "bytes": 111454,
+      "sha256": "17e76c5b04dafe30c8e286bbd24b5bc79e0fa6275b5b561a936f146a66b3b571",
+      "status": 200
+    }
+  ],
+  "checked_endpoints": [
+    "https://mrtanhui.github.io/dashuifa/",
+    "https://dashuifa.pages.dev/",
+    "LAN"
+  ],
+  "browser": "149.0.7827.55",
+  "screen_sha256": "530c03ece3d74d10de99dffce37e9e9a2975edf684f39b0055b56aaab930ee5e",
+  "frames": 9,
+  "mobile_mesh_triangles": 89404,
+  "live_geometry": {},
+  "ground_triangles": 2,
+  "max_triangles": 89406,
+  "first_load_by_width": {
+    "1280": 3113026,
+    "390": 3113026
+  },
+  "standalone": 6609538,
+  "all_static_assets": 5139213,
+  "registration_sha256": "c30a3514790d90312ec9567e8c27853a4abee216d22b4c4fbf025ec7e41c9756",
+  "webkit": {
+    "version": "26.5",
+    "screens": [
+      {
+        "width": 1280,
+        "height": 800,
+        "state": "ready"
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "state": "ready"
+      }
+    ]
+  }
+}

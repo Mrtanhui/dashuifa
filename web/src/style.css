@@ -274,7 +274,27 @@ dialog::backdrop{background:#12232368}
 #canvas{background:linear-gradient(#82a5b1,#d6e0da 48%,#a9b1ae 100%)}
 
 /* Move controls beyond the plate edges to keep the original inscription visible. */
-#sheet{position:absolute;inset:0;transform-origin:center}
+#sheet{position:absolute;inset:0;transform-origin:center;isolation:isolate}
+#canvas[data-over]{z-index:1;background:transparent;pointer-events:none}
+#plate{z-index:2}
+#flow{gap:5px;padding:0 12px}
+#flow[aria-pressed=true]{background:#215f60}
+@media(max-width:930px){
+  #flow{padding:0}
+  #flow span{display:none}
+}
+.large #flow{padding:0}
+.large #flow span{display:none}
+@media(max-width:380px){
+  .actions{gap:4px}
+  #studio .actions button{min-width:32px;min-height:34px}
+  #studio .states button{padding-inline:7px}
+}
+.states button{white-space:nowrap;gap:0}
+@media(max-width:600px),(max-height:560px){
+  .large .states .long-name{display:none}
+  .large .states{flex-shrink:0}
+}
 #zoomTools{display:none;pointer-events:auto}
 #zoomTools button{white-space:nowrap;background:#e4e8e2;border-radius:3px;min-width:32px;min-height:34px;font-size:19px}
 #zoomTools #zoomScale{font:600 13px var(--fig);min-width:44px}

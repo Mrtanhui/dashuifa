@@ -210,10 +210,15 @@ def review(scene,report):
     for ext in ('.jpg','.png'):files.extend((DOC/'compare').glob('*'+ext))
     for f in sorted(files):
         report['artifacts'][f.relative_to(ROOT).as_posix()]={'bytes':f.stat().st_size,'sha256':digest(f)}
+    fx=report.get('flow',{})
+    fx_faces=fx.get('triangles',0)
+    estimated_max=report['mobileTriangles']+fx_faces+2
+    assert estimated_max<=300000
+    report['max_scene_triangles']=estimated_max
     (CAL/'validation.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
     lines=['# 模型技术复核','',
         '[打开模型](model.html) · [机位与图像](compare/README.md) · [判级方法](methodology.md) · [机器可读结果与文件校验值](../data/calibration/validation.json)','',
-        '本表由本地文件和浏览器实测汇总。验证范围止于体块与配准，未作建筑测绘认证。','',
+        '本表由本地文件和浏览器实测汇总。验证范围包括外表面、相机配准和网页交互，未作建筑测绘认证。','',
         '## 交付网格','',
         '| 版本 | 状态 | 网格 | 构件组 | A / B / C / D 网格 | 三角形 | GLB 字节 |',
         '| --- | --- | ---: | ---: | ---: | ---: | ---: |']
@@ -223,7 +228,7 @@ def review(scene,report):
         counts=' / '.join(str(d['counts'][k]) for k in 'ABCD')
         lines.append(f'| {labels[tier]} | [{labels[mode]}](../data/models/{key}.glb) | {d["meshes"]} | {d["ids"]} | {counts} | {d["faces"]:,} | {d["bytes"]:,} |')
     lines+=['',
-        f'- 移动版合计 {report["mobileTriangles"]:,} 个三角形，上限 300,000。已用网页相同的 Meshopt 解码器回读两种状态，核对各级别、来源、变换矩阵及节点绑定。每塔从实际三角网格分出 44 个实心标记。高精度工程中 {report["markers_on_plane"]} 个标记均接触对应池面，未与池沿或塔身相交。残迹状态无管端。',
+        f'- 移动 GLB 两态合计 {report["mobileTriangles"]:,} 个三角形，另计实时水景 {fx_faces:,} 面与地面 2 面，合计 **{estimated_max:,} 面**，上限 300,000。水雾另有 {fx.get("points",0):,} 个点精灵，按每点两面折算后为 {estimated_max+fx.get("points",0)*2:,} 面。已用网页相同的 Meshopt 解码器回读两种状态，核对各级别、来源、变换矩阵及节点绑定。每塔从实际三角网格分出 44 个实心标记。高精度工程中 {report["markers_on_plane"]} 个标记均接触对应池面，未与池沿或塔身相交。残迹状态无管端。',
         f'- 两份 Blender 工程共 {sum(report["solids"].values())} 个分立体块。逐块检查非流形边、退化三角形和接地连接，悬空组 {report["detached_groups"]}。按同一机位内的接触关系检查，容差 0.1 毫米只用于浮点计算。模型允许体块相交，不作结构分析或加工。',
         '- [Khronos glTF-Validator](https://github.com/KhronosGroup/glTF-Validator) 复核四个文件，错误和警告均为 0。其 2.0.0-dev.3.10 版本不识别 Meshopt 扩展，压缩文件各有两条提示。用网页同款解码器从交付件重建无压缩缓冲，再验几何和三角面计数，均无提示。',
         f'- 核对 {report["cards"]} 张证据卡和 {report["records"]} 条来源，入模 {report["modelled"]} 组。控制框及补充量共 [登记 {report["dimensions_csv_rows"]} 行](../data/calibration/dimensions.csv)。',
@@ -245,6 +250,9 @@ def review(scene,report):
             lines.append(f'| {kind} | {v["width"]} × {v["height"]} | 通过 | {downloaded} |')
         lines+=['','覆盖三机位、两状态、透明度端点与键盘步进、缩放平移、点选塔体、全轴线、复位、证据分级和 A/B 筛选。桌面逐张打开构件卡。无 WebGL 时保留同机位渲染图、叠图和构件目录。']
     else:lines+=['本次只运行了离线数据检查，未执行浏览器回归。']
+    if fx:
+        lines+=['', '### 水流回归','',
+            '检查每塔 44 个实心外露管端的顶部与喷线起点一一对应，误差阈值 0.1 毫米，仅评价两份数字数据的接合。复核水束重力轨迹的起落点、池面高度和实际生成的面数。浏览器比较两次动画截图，核实正常模式下画面随时间变化。减少动态效果时水景定格，关闭水流、切换残迹和按等级着色时不显示水流。']
     if 'touch' in report:
         v=report['touch']
         landscape='、'.join(str(w)+' × '+str(h) for w,h in v['landscape'])

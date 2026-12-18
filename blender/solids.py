@@ -75,6 +75,18 @@ class Group:
     def cyl(self,x,y,z,w,h,d=None,end=1,n=None):
         d=d or w
         self.loft(x,y,[(z,w,d),(z+h,w*end,d*end)],n or self.segments,True)
+    def beam(self,start,end,radius,tip=None,n=None):
+        # Circular sweep between physical endpoints. Never extrude along a screen normal.
+        a=Vector(start);b=Vector(end)
+        v=(b-a).normalized()
+        assert (b-a).length>1e-6
+        perp=v.orthogonal().normalized()
+        other=v.cross(perp).normalized()
+        size=n or (12 if self.segments>25 else 7)
+        rows=[]
+        for x,r in ((a,radius),(b,tip or radius)):
+            rows.append([self.vertex(*(x+r*(cos(i*tau/size)*perp+sin(i*tau/size)*other))) for i in range(size)])
+        self.stitch(rows,smooth=True)
     def orb(self,x,y,z,w,d,h,dome=False,n=None):
         # z at bottom. Domes have a flat base at the equator.
         n=n or self.segments

@@ -9,6 +9,7 @@ const frame=get('frame'), studio=get('studio'), views=get('views')
 const render=get<HTMLImageElement>('render'),plate=get<HTMLImageElement>('plate')
 const slider=get<HTMLInputElement>('opacity'), colors=get<HTMLInputElement>('colors'), only=get<HTMLInputElement>('only')
 const f:Filters={mode:'restored',whole:false,colored:false,only:false}
+let showFlow=true
 let camera=cameras[0],viewer:Viewer|undefined,locked=true
 const buttons=(sel:string)=>document.querySelectorAll<HTMLInputElement|HTMLButtonElement>(sel)
 const press=(id:string,on:boolean)=>get(id).setAttribute('aria-pressed',String(on))
@@ -23,6 +24,10 @@ function hint(){
   }
   if(magnified())get('gesture').textContent='两层同步放大 · 拖动查看局部'
   else if(document.body.classList.contains('large')&&viewer)get('gesture').textContent='按 ＋ 同步放大两层图'
+  const water=!!viewer&&f.mode==='restored'&&(f.whole||camera.plate===15)&&!f.only&&!f.colored&&pct()<100
+  get('flow').hidden=!water
+  press('flow',showFlow)
+  viewer?.waterMode(water&&showFlow,locked&&!f.whole)
   frame.toggleAttribute('data-flat',!viewer||pct()===100)
   studio.toggleAttribute('data-overlay',pct()>0)
   get('scope').textContent=f.only?'形制 A/B · 尺寸含 D 级推演复原':'含 D 级推演复原'
@@ -129,6 +134,7 @@ get('expand').onclick=()=>enlarge(!document.body.classList.contains('large'))
 get('restored').onclick=()=>{f.mode='restored';changeState()}
 get('ruins').onclick=()=>{f.mode='ruins';changeState()}
 get('reset').onclick=()=>position()
+get('flow').onclick=()=>{showFlow=!showFlow;hint()}
 get('whole').onclick=()=>position(!f.whole)
 get('directory').onclick=()=>directory(camera)
 get('method').onclick=()=>method(camera)

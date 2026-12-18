@@ -127,11 +127,18 @@ model:
     - -0.5
   ruin_level: D
   ruin_note: 有池址记载，残段起止、弧度及缺口缺乏逐段定位，按原池形截取示意。
-  surface_stage: 2
+  surface_stage: 3
   finish:
     level: D
     note: 石材的灰白底色、矿物细纹、铜色深浅、瓦面色泽和植物颜色为分辨材质所作的推演。无现场色卡或历史测色数据。开启仅看 A/B 时移除推演着色。
     base: stone
+  water:
+    level: D
+    scenario: 喷高、宽度和投距按所列比例上下各三分之一试算，非实测。
+    source: src_0001
+    note: 贴合中池底板上表面，反光和水位仅作示意。
+    ratios:
+      skin: 0.045
   origin_xyz_yaw_deg:
   - 0
   - -10.80299

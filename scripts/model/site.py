@@ -42,13 +42,14 @@ def prepare():
         assert row['id']==c['evidence_id']
         cards[row['id']]=dict(name=row['name_zh'],plate=model['plate'],level=row['reconstruction']['evidence_level'],
             shape=row['reconstruction']['geometry'],material=row['reconstruction']['material'],present=row['current_state'],main=row['primary_source'],
-            confidence=row['confidence'],unknown=row['unresolved'],sources=row['sources'],assumption=model['assumption']+(' '+model['detail']['note']+' '+model['detail']['uncertainty'] if model.get('detail') else ''),
+            confidence=row['confidence'],unknown=row['unresolved'],sources=row['sources'],assumption=model['assumption']+(' '+model['detail']['note']+' '+model['detail']['uncertainty'] if model.get('detail') else '')+(' '+model['water']['note'] if model.get('water') else ''),
             dims=row['reconstruction']['dimensions'],boxes=model['boxes'],extra=model.get('additional_dimensions',{}),
             ruin_note=model.get('ruin_note',''))
     refs={key:{a:str(r.get(a) or '') for a in ('title','url','locator','creator','evidence_level','license_label')}
         for key,r in sources.items() if any(key in c['sources'] for c in cards.values())}
     finish=yaml.safe_load((DATA/'calibration/surface.yaml').read_text())['finish']
-    web={'finish':finish,'cameras':scene['cameras'],'cards':cards,'sources':refs,'ties':read('calibration/ties.json')}
+    revisions={path:sha256((PUBLIC/path).read_bytes()).hexdigest()[:12] for path in files}
+    web={'revisions':revisions,'water':scene.get('water'),'finish':finish,'cameras':scene['cameras'],'cards':cards,'sources':refs,'ties':read('calibration/ties.json')}
     (ROOT/'web/src/content.json').write_text(dump(web))
     (ROOT/'.build/public-list.json').write_text(dump(files))
     print(f'浏览器数据准备完毕，{len(cards)} 张构件卡，{len(files)} 项静态资源')

@@ -16,7 +16,8 @@ export const titles:Record<number,string>={15:'大水法正面',14:'远瀛观正
 export const grades:Record<string,string>={A:'现存实物',B:'一手图像',C:'研究文献',D:'推演复原'}
 export const get=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id) as T
 declare global {interface Window {__FILES__?:Record<string,string>}}
-export const asset=(name:string)=>window.__FILES__?.[name]??'./'+name
+const revisions:Record<string,string>=content.revisions
+export const asset=(name:string)=>window.__FILES__?.[name]??'./'+name+'?v='+revisions[name]
 export const pic=(plate:number,kind:string)=>asset('images/'+plate+'-'+kind+'.webp')
 export const clean=(s:string)=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 export function link(id:string,text?:string){
@@ -26,6 +27,7 @@ export function link(id:string,text?:string){
   return '<a href="'+clean(u.href)+'" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">'+clean(text??src.title)+'</a>'
 }
 const drawings:Record<string,string>={
+  flow:'M12 2C9 6.5 4 10.5 4 15a8 8 0 0 0 16 0c0-4.5-5-8.5-8-13ZM8 15c0 2.5 2.1 4 4 4',
   book:'M12 6C8 3 4 4 2 4v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-2 0-6-1-10 2v14',
   ruler:'m3 15 12-12 6 6L9 21zM6 12l3 3m0-6 2 2m1-5 3 3',
   cube:'m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5',

@@ -17,7 +17,7 @@ const browser=await chromium.launch({args:['--enable-unsafe-swiftshader']})
 const results={build:name,browser:browser.version(),...(remote?{url}:{html_sha256:sha(read(file))}),frames:[]}
 const raw=[]
 try{
-  const p=await browser.newPage({viewport:{width:1500,height:950},offline:!remote,locale:'zh-CN',deviceScaleFactor:1})
+  const p=await browser.newPage({viewport:{width:1500,height:950},offline:!remote,reducedMotion:'reduce',locale:'zh-CN',deviceScaleFactor:1})
   p.setDefaultTimeout(24000)
   const errors=[],samples=[]
   if(remote){
@@ -62,9 +62,10 @@ try{
           const {x,y,width,height}=el(id).getBoundingClientRect()
           return [x,y,width,height]
         })
-        return {width,height,x,y,coincident:sizes.every(b=>b.every((v,i)=>Math.abs(v-sizes[0][i])<.1)),render:!el('render').hidden,opacity:Number(getComputedStyle(el('plate')).opacity),source:[el('plate').naturalWidth,el('plate').naturalHeight],label:el('viewtype').innerText,controls:el('opacity').getBoundingClientRect().bottom<=innerHeight}
+        return {width,height,x,y,flow:el('canvas').dataset.flow,coincident:sizes.every(b=>b.every((v,i)=>Math.abs(v-sizes[0][i])<.1)),render:!el('render').hidden,opacity:Number(getComputedStyle(el('plate')).opacity),source:[el('plate').naturalWidth,el('plate').naturalHeight],label:el('viewtype').innerText,controls:el('opacity').getBoundingClientRect().bottom<=innerHeight}
       })
       assert(diag.coincident&&diag.controls&&diag.render&&diag.opacity===n/100,JSON.stringify(diag))
+      if(/^(03|04)-/.test(name))assert.equal(diag.flow,plate===15&&n<100?'still':'off')
       const filename=plate+'-'+n+'.jpg'
       const snap=await p.screenshot({path:base+'/'+filename,fullPage:true,animations:'disabled',type:'jpeg',quality:91})
       raw.push({n,plate,diag,data:'data:image/jpeg;base64,'+snap.toString('base64')})

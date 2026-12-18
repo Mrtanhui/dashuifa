@@ -1,5 +1,39 @@
 # Unknown small dimensions are fractions of the assigned envelope. Geometry remains D.
-stage: 2
+stage: 3
+# Made explicit on the respective component cards before any geometry is authored.
+water:
+  dashuifa_side_pools:
+    source: src_0001
+    note: 侧池范围沿本卡池沿。水面反光和波纹均为 D 级推演，未测流量或水位。
+    ratios: {skin: 0.043}
+  dashuifa_pool:
+    source: src_0001
+    note: 贴合中池底板上表面，反光和水位仅作示意。
+    ratios: {skin: 0.045}
+  dashuifa_outlets:
+    source: src_0021
+    note: 每塔 44 个管端各起一股水。依据第 15 幅环列水柱表现内高外低，最高点按塔高比例设置，落点向池内偏移。喷高、内外分圈和时序均属 D 级推演。
+    ratios: {inner_lift: 0.355, outer_lift: 0.216, return: 0.129, stream: 0.455, variation: 0.083}
+  dashuifa_towers:
+    source: src_0001
+    note: 图中塔顶可见放射水花。为表达其轮廓将每团水花绘作十二条分支，属于 D 级视觉推演，不代表新增十二根铜管。
+    ratios: {branches: 12, peak: 0.081, throw: 0.97, stream: 0.0108, inner: 0.71}
+  dashuifa_basins:
+    source: src_0021
+    note: 依园方说明逐级落水，水帘按各盘前缘取样。七级盘的溢流分布、厚度和速度未测，最低一级入池。
+    ratios: {curtain: 13, mouth: 0.82, span: 0.39, spread: 0.037, stream: 0.0126, rim: 0.99, tilt: 0.035}
+  dashuifa_lion:
+    source: src_0021
+    note: 狮口至最高一级水盘的水束为示意。与雕面相接处及水口尺寸均为 D 级。
+    ratios: {drop: 0.353, extension: 0.49, lift: 0.024, stream: 0.081, landing: 0.704}
+  dashuifa_deer:
+    source: src_0021
+    note: 采用园方所记鹿角八道水，左右各四。按鹿身宽度分叉，喷弧、鹿角长度和分叉形状为 D 级。落点避开鹿台。
+    ratios: {each: 4, root: 0.084, width: 0.426, rise: 0.204, beam: 0.026, tips: 0.016, height: 0.893, stream: 0.0201, throw: 1.44, yaw_deg: 54}
+  dashuifa_hounds:
+    source: src_0021
+    note: 依文字从每只犬向鹿引一股水，以鹿躯侧面为落点。首尾位置、到达高度和抛物线参数均为 D 级推演。
+    ratios: {height: 0.497, contact: 0.244, lift: 0.293, stream: 0.021, muzzle: 0.123, jaw: 0.786}
 finish:
   level: D
   note: 石材的灰白底色、矿物细纹、铜色深浅、瓦面色泽和植物颜色为分辨材质所作的推演。无现场色卡或历史测色数据。开启仅看 A/B 时移除推演着色。

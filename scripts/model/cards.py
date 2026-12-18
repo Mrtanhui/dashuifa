@@ -182,6 +182,10 @@ def export_cards():
             model['finish']={'level':finish['level'],'note':finish['note'],'base':finish['defaults'].get(name,'stone')}
             if c['reconstruction']['material'].startswith('仅白模'):
                 c['reconstruction']['material']='材质及原色未核，表面仅按 D 级作区分。'
+        if SURFACE['stage']>=3 and name in SURFACE.get('water',{}):
+            wet=SURFACE['water'][name]
+            assert wet['source'] in c['sources']
+            model['water']={'level':'D','scenario':'喷高、宽度和投距按所列比例上下各三分之一试算，非实测。',**wet}
         spec=SURFACE['parts'].get(name)
         if spec and SURFACE['stage']>=spec.get('stage',1):
             assert spec['source'] in c['sources']

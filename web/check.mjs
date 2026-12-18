@@ -109,7 +109,14 @@ for(const tier of ['high','mobile']){
         assert.equal(grade,'D')
         assert.equal(o.userData.per_tower,44)
         assert.equal(o.userData.inner+o.userData.outer,44)
-        const actual=islands(o).length
+        const tips=islands(o)
+        const actual=tips.length
+        if(meta.surface_stage>=3)for(const box of tips){
+          const p=box.getCenter(new Vector3())
+          p.y=box.max.y
+          const matches=meta.water.streams.filter(v=>v.id===id&&p.distanceTo(new Vector3(...v.start))<.0001)
+          assert.equal(matches.length,1,'Each jet must originate on a distinct tip')
+        }
         assert.equal(actual,44)
         outlets.push(actual)
       }
@@ -166,6 +173,20 @@ for(const tier of ['high','mobile']){
   }
 }
 assert(report.mobileTriangles<=300000)
+if(meta.surface_stage>=3){
+  assert.deepEqual(materials.water,meta.water)
+  assert.equal(meta.water.evidence_level,'D')
+  const keys=new Set()
+  for(const v of meta.water.streams){
+    const [h,k]=[v.start[1],v.end[1]],dt=v.seconds,G=meta.water.gravity
+    const vy=(k-h)/dt+G*dt*.5
+    assert(v.radius>0&&dt>0&&vy>0&&vy<G*dt)
+    assert(Math.abs(h+vy*dt-.5*G*dt*dt-k)<1e-5)
+    if(v.id==='dashuifa_outlets')keys.add(v.start.join('/'))
+    if(v.splash)assert(meta.water.surfaces.some(s=>Math.abs(k-s.y)<1e-5))
+  }
+  assert.equal(keys.size,88)
+}
 console.log('全站',bytes,'bytes，离线文件',pageBytes,'bytes')
 if(process.argv.includes('--browser'))await checkBrowser()
 write('../.build/model-tests.json',JSON.stringify(report,null,2)+'\n')
@@ -242,6 +263,33 @@ async function checkBrowser(){
       await shot('initial')
       const start=requests
       if(staticWeb)assert(start<8000000)
+      if(meta.surface_stage>=3&&!flat){
+        const stats=JSON.parse(await attr('flow-stats'))
+        assert.deepEqual(stats.counts,{outlets:88,towers:24,lion:1,basins:91,deer:8,hounds:10})
+        assert.equal(stats.streams,meta.water.streams.length)
+        assert(stats.triangles>0&&stats.pool_faces>0&&report.mobileTriangles+stats.triangles+2<=300000)
+        assert.equal(await attr('flow'),'running')
+        if(report.flow)assert.deepEqual(report.flow,stats)
+        report.flow=stats
+        if(staticWeb){
+          const first=await p.locator('#frame').screenshot()
+          await p.waitForTimeout(245)
+          const next=await p.locator('#frame').screenshot()
+          assert(!first.equals(next),'visible water must advance between frames')
+        }
+        await p.emulateMedia({reducedMotion:'reduce'})
+        await p.waitForSelector('#canvas[data-flow="still"]',{state:'attached'})
+        await ready()
+        assert.equal(await attr('flow'),'still')
+        const still=await p.locator('#frame').screenshot()
+        await click('#flow');await ready()
+        assert.equal(await attr('flow'),'off')
+        assert(await p.locator('#flow').getAttribute('aria-pressed')==='false')
+        assert(!(await p.locator('#frame').screenshot()).equals(still))
+        await click('#flow');await ready()
+        assert.equal(await attr('flow'),'still')
+        if(width===1440)await shot('jets')
+      }
       await click('#why')
       assert((await p.locator('#panel a').count())>=4)
       assert.match(await p.locator('#panelText').innerText(),/八十八根/)
@@ -262,6 +310,10 @@ async function checkBrowser(){
           assert((await attr('visible')).split(',').every(id=>materials.cards[id].plate===c.plate))
           await click('#half')
           assert.equal(await p.locator('#opacity').inputValue(),'50')
+          if(meta.surface_stage>=3){
+            assert.equal(await attr('flow'),c.plate===15?'still':'off')
+            assert.equal(await p.locator('#flow').isVisible(),c.plate===15)
+          }
           const fit=await p.evaluate(()=>{
             const boxes=['canvas','render','plate'].map(id=>document.getElementById(id).getBoundingClientRect())
             const sizes=['render','plate'].map(id=>{const i=document.getElementById(id);return [i.naturalWidth,i.naturalHeight]})
@@ -279,6 +331,11 @@ async function checkBrowser(){
           await click('#modelOnly')
           await click('#ruins')
           assert.equal(await attr('state'),'ruins')
+          if(meta.surface_stage>=3){
+            await ready()
+            assert.equal(await attr('flow'),'off')
+            assert(await p.locator('#flow').isHidden())
+          }
           const ids=(await attr('visible')).split(',').sort()
           assert.deepEqual(ids,meta.audit['mobile/ruins'].ids.filter(id=>materials.cards[id].plate===c.plate))
           if(width===1440)await shot('ruins'+c.plate)
@@ -305,6 +362,7 @@ async function checkBrowser(){
         }
         await click('#view1');await click('#colors+.track')
         assert(await p.locator('#render').isHidden())
+        if(meta.surface_stage>=3){await ready();assert.equal(await attr('flow'),'off')}
         if(width===1440)await shot('color')
         await click('#only+.track')
         const only=(await attr('visible')).split(',')

@@ -5,6 +5,7 @@ import {
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js'
 import {finish} from './stone'
+import {Water} from './water'
 import {asset,cards,get} from './data'
 import type {Camera,Mode} from './data'
 
@@ -46,6 +47,15 @@ export class Viewer{
   private factor=1
   private plate=15
   private pending=false
+  private water?:Water
+  private wet=false
+  private fixed=true
+  private onscreen=true
+  private clock=0
+  private last=0
+  private lastDraw=0
+  private motion=matchMedia('(prefers-reduced-motion: reduce)')
+  private reduced=this.motion.matches
   private ground=new Mesh(new PlaneGeometry(520,520),new MeshStandardMaterial({color:0x87906f,roughness:1}))
   constructor(private unlock:()=>void,private select:(id:string,level:string)=>void){
     const gl=this.canvas.getContext('webgl2',{antialias:true,alpha:true,powerPreference:'low-power'})
@@ -86,6 +96,19 @@ export class Viewer{
       this.scene.add(doc.scene)
     }))
     this.scene.updateMatrixWorld(true)
+    this.water=new Water(this.obj)
+    this.canvas.dataset.flowStats=JSON.stringify(this.water.stats)
+    this.motion.addEventListener('change',ev=>{
+      this.reduced=ev.matches
+      this.last=0
+      this.draw()
+    })
+    document.addEventListener('visibilitychange',()=>{this.last=0;this.draw()})
+    if('IntersectionObserver' in window)new IntersectionObserver(entries=>{
+      this.onscreen=entries[0].isIntersecting
+      this.last=0
+      if(this.onscreen)this.draw()
+    }).observe(this.canvas)
     this.canvas.dataset.nodes=String(this.obj.length)
     this.listen()
     const resize=()=>{
@@ -152,13 +175,37 @@ export class Viewer{
     this.camera.updateMatrixWorld(true)
     this.draw()
   }
-  private draw(){
-    if(this.pending)return
+  waterMode(active:boolean,fixed:boolean){
+    if(this.wet===active&&this.fixed===fixed)return
+    this.wet=active
+    this.fixed=fixed
+    this.last=0
+    this.draw()
+  }
+  private dirty=true
+  private draw(changed=true){
+    if(changed){this.dirty=true;this.water?.invalidate()}
+    if(this.pending||this.canvas.hidden)return
     this.pending=true
-    requestAnimationFrame(()=>{
+    requestAnimationFrame(time=>{
       this.pending=false
-      this.renderer.render(this.scene,this.camera)
+      if(this.canvas.hidden)return
+      const play=this.wet&&this.onscreen&&!document.hidden&&!this.reduced
+      if(!this.dirty&&(!play||time-this.lastDraw<30)){
+        if(play)this.draw(false)
+        return
+      }
+      this.dirty=false
+      this.lastDraw=time
+      if(this.wet&&this.water){
+        if(play&&this.last)this.clock+=Math.min(90,time-this.last)*.001
+        this.last=time
+        this.water.render(this.renderer,this.scene,this.camera,this.reduced?1.472:this.clock,this.fixed)
+      }else this.renderer.render(this.scene,this.camera)
+      this.canvas.toggleAttribute('data-over',this.wet&&this.fixed)
+      this.canvas.dataset.flow=!this.wet?'off':this.reduced?'still':'running'
       this.canvas.dataset.drawn=String(this.renderer.info.render.frame)
+      if(play)this.draw(false)
     })
   }
   private pick(x:number,y:number){

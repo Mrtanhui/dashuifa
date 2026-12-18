@@ -114,6 +114,25 @@
         ]
       ]
     },
+    "dashuifa_deer.antlers": {
+      "id": "dashuifa_deer",
+      "level": "D",
+      "plate": 15,
+      "xyz_min_max_m": [
+        [
+          -0.65126,
+          0.65126
+        ],
+        [
+          -0.9197,
+          -0.46538
+        ],
+        [
+          2.72843,
+          3.55569
+        ]
+      ]
+    },
     "dashuifa_garden": {
       "id": "dashuifa_garden",
       "level": "B",

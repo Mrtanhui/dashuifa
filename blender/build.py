@@ -8,7 +8,7 @@ import sys, json, math, hashlib
 BL=Path(__file__).resolve().parent
 ROOT=BL.parent
 sys.path.insert(0,str(BL))
-import fountain,palace,screen,carving,stone
+import fountain,palace,screen,carving,stone,water
 from solids import Group
 
 DATA=ROOT/'data'; CACHE=ROOT/'.build'
@@ -122,14 +122,23 @@ def build(mode,quality):
             bpy.data.objects.remove(obj,do_unlink=True)
             bpy.data.meshes.remove(mesh)
     bpy.ops.object.select_all(action='DESELECT')
+    points=dict(outlets=[],deer=[])
     for name,c in cards.items():
         group=Group(cards,name,mode,quality=='high',material)
+        group.water=points
         module={15:fountain,14:palace,16:screen}[group.plate]
         getattr(module,name)(group)
         group.stamp()
+        if not group.ruin and group.model.get('water') and name=='dashuifa_deer':
+            points['deer']=list(water.antlers(group))
+            group.stamp('.antlers',level='D',inferred_relief=True,primary_source_override=group.model['water']['source'])
         if not group.ruin and group.model.get('detail'):
             with group.pigment('trim'):carving.add(group)
     bpy.context.view_layer.update()
+    if mode=='restored' and scene['surface_stage']>=3:
+        result=water.generate(cards,points)
+        assert scene.get('water',result)==result
+        scene['water']=result
     objs=[o for o in s.objects if o.type=='MESH']
     for obj in objs: obj.select_set(True)
     count=sum(len(o.data.loop_triangles) for o in objs)
