@@ -31,6 +31,7 @@ panel.addEventListener('click',e=>{if(e.target===panel&&e.clientX<panel.getBound
 function refs(ids:string[]){
   return ids.map(id=>{
     const r=sources[id]
+    if(id==='src_0043')return '<div class="reference"><small>'+id+'　原书</small>'+clean(r.locator)+'<small>'+link(id,'清华附中作者简介')+'仅核对作者和题名。</small></div>'
     return '<div class="reference"><small>'+id+'　'+clean(r.creator)+'</small>'+link(id)+'<small>'+clean(r.locator)+(r.license_label?' · '+clean(r.license_label):'')+'</small></div>'
   }).join('')
 }
@@ -41,7 +42,7 @@ function dimensions(box:Dimensions){
 }
 const conflict='<p class="notice">每塔暂取 <strong>44 根</strong>，双塔共 88 个外露标记。这一合计不能证明另一份文献采用了同样的口径。</p>'+
   '<p>'+link('src_0021','圆明园管理处的景点说明')+'专述大水法，提到塔周四十四根铜管。鹿犬和双塔与第十五幅相符，因此优先采用。按单塔计是本版读法，统计范围尚待核实。</p>'+
-  '<p>'+link('src_0032','北京市园林绿化局的文章')+'载八十八根，同文另有生肖喷泉的归属混用。'+link('src_0043','颜家珍的著述')+'并列两种数字，尚无逐根可数的早期图像。</p>'+
+  '<p>'+link('src_0032','北京市园林绿化局的文章')+'载八十八根，同文另有生肖喷泉的归属混用。颜家珍《中国园林的瑰宝——圆明园》第 63 页并列两种数字，尚无逐根可数的早期图像。</p>'+
   '<p>数量取自 C 级文字。'+link('src_0045','另一篇研究')+'提到内圈 8、外圈 28。本版只借用内圈数，外圈 36 为差额。分圈、尺寸与落点均属 D 级推演复原。实心占位不表示出水结构。</p>'
 export function conflictPanel(){
   dialog('喷水铜管是 44 根还是 88 根？',conflict+'<h3>查核原文</h3>'+refs(['src_0021','src_0032','src_0043','src_0044','src_0045']))
@@ -102,7 +103,8 @@ export function method(cam:Camera){
     '<p>复原模型八点投影的均方根偏差为 <strong>'+deviation(a.rms_px)+'</strong>，最大 '+deviation(a.max_px)+'。取点参与了构图，不能据此判断实物尺寸精度。</p>'+edgeReport+
     '<p class="notice">'+badge(r.level)+'　'+clean(r.label)+'约 '+fixed(r.metres)+' 米。试算范围 '+range(r.scenario_m)+' 米。'+(r.level==='D'?'按图转接，属 D 级推演复原。':'采用公开的实物数字。')+'</p>'+
     '<h3>三幅图怎样统一尺度</h3>'+
-    '<p>'+link('src_0043','颜家珍《中国园林的瑰宝——圆明园》第 64 页')+'记载中央屏心宽 1.14、高 2.20、深 0.63 米。暂按 ±0.05、±0.10、±0.06 米试算。第十六幅以这块石件的宽度为标尺。</p>'+
+    '<p>颜家珍《中国园林的瑰宝——圆明园》第 64 页首段记载中央屏心宽 1.14、高 2.20、厚 0.63 米。暂按 ±0.05、±0.10、±0.06 米试算。第十六幅以这块石件的宽度为标尺。</p>'+
+    '<p class="meta">出版社和出版年待核。'+link('src_0043','清华附中作者简介')+'可核对作者与题名。所列 2007 年为获奖年份。</p>'+
     '<p>第十五、十四幅暂缺可以直接量取的建筑边长。以 '+link('src_0047','公开地图的两端景点')+'间距 '+fixed(ties.north_to_south_m)+' 米，结合'+link('src_0048','西洋楼平面示意图')+'作 D 级转接。示意图自带图尺折算出 '+fixed(ties.ruler_axis_m)+' 米，差值已纳入上界试算。地图点不是建筑边角。</p>'+
     '<p>B 级图像推导可给出轮廓比例，绝对尺寸还受标尺、焦距、取点和遮挡影响。这里的范围是换用不同假设得到的结果，实际误差可能更大。</p>'+
     '<h3>水流 · D 级推演复原</h3><p>水线依第十五幅的水景和园方说明设置。每塔 44 根管口、狮首七级盘、鹿角八股与十犬向鹿喷水分别计数。塔顶水花的分支和水帘采样不计为额外管口。按重力绘制水线，喷高、速度、落点及波纹未经实测。开启系统「减少动态效果」时定格水流。</p>'+

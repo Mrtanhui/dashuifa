@@ -30,10 +30,13 @@ for(const path of files){
 assert(roots.every(path=>files.includes(path)))
 const bytes=files.reduce((a,f)=>a+stat('dist/'+f).size,0)
 const pageBytes=stat('../docs/model.html').size
-assert(bytes<8000000&&pageBytes<8000000)
+const bootFiles=files.filter(path=>/^(?:index\.html|assets\/|models\/|images\/(?:1[456]-thumb|15-(?:restored|plate))\.webp)/.test(path))
+const bootBytes=bootFiles.reduce((a,f)=>a+stat('dist/'+f).size,0)
+assert(bootBytes<8000000&&pageBytes<8000000,JSON.stringify({bootBytes,pageBytes}))
+console.log('首屏文件上界',bootBytes,'全站',bytes,'本地离线包',pageBytes)
 assert.deepEqual(meta.cameras.map(c=>c.plate),[15,14,16])
 assert.deepEqual(Object.keys(materials.cards).sort(),meta.components.map(c=>c.evidence_id).sort())
-const report={bytes,standalone:pageBytes,states:{},mobileTriangles:0,views:[]}
+const report={bytes,initialAssets:bootFiles,initialBound:bootBytes,standalone:pageBytes,states:{},mobileTriangles:0,views:[]}
 const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
 const meshes={}
 function islands(o){
@@ -140,7 +143,7 @@ for(const tier of ['high','mobile']){
       const a=o.geometry.attributes.position
       assert(a.count&&a.array.every(Number.isFinite))
       const bb=new Box3().setFromObject(o,true)
-      assert(bb.min.y>-.001&&bb.getSize(new Vector3()).length()>0)
+      assert(bb.min.y>=-1e-5&&bb.getSize(new Vector3()).length()>0,JSON.stringify({key,id,min:bb.min.y}))
       assert(o.geometry.index.array.every(v=>v>=0&&v<a.count))
       faces+=o.geometry.index.count/3
       transforms[o.userData.name??o.name]=o.matrixWorld.toArray()
@@ -267,7 +270,7 @@ async function checkBrowser(){
         const stats=JSON.parse(await attr('flow-stats'))
         assert.deepEqual(stats.counts,{outlets:88,towers:24,lion:1,basins:91,deer:8,hounds:10})
         assert.equal(stats.streams,meta.water.streams.length)
-        assert(stats.triangles>0&&stats.pool_faces>0&&report.mobileTriangles+stats.triangles+2<=300000)
+        assert(stats.triangles>0&&stats.pool_faces>0&&report.mobileTriangles+stats.triangles+2+2*stats.points<=300000)
         assert.equal(await attr('flow'),'running')
         if(report.flow)assert.deepEqual(report.flow,stats)
         report.flow=stats

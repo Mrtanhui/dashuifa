@@ -112,6 +112,9 @@ def guanshuifa_steps(g):
 
 def guanshuifa_throne(g):
     if g.ruin:return
+    if g.rich:
+        from screen_detail import chair_mass
+        return chair_mass(g)
     a=g.b.seat;r=g.r
     z=g.get('guanshuifa_steps').steps.h
     g.box(0,a.y,z,a.w,a.d,a.h*r.bottom)

@@ -182,11 +182,30 @@ model:
     - -2.47976
     - 0.0
   stair_rule: D 级。引栏各点取图上横纵坐标，以翼栏高乘 curve_rise 和第三列的相对标高，用本幅相机射线与该水平面相交。梯口落在上层庭面。进深、栏高及画外段按 ±1/3 试算。
-  surface_stage: 3
+  surface_stage: 4
   finish:
     level: D
     note: 石材的灰白底色、矿物细纹、铜色深浅、瓦面色泽和植物颜色为分辨材质所作的推演。无现场色卡或历史测色数据。开启仅看 A/B 时移除推演着色。
     base: stone
+  detail:
+    level: D
+    uncertainty: 所有纹样厚度、弧度、重复数及物理着色为 D 级推演复原。外凸深度与纹样尺度按所列比例上下各三分之一试算。雕刻均可通过只看 A/B 隐藏。
+    stage: 4
+    source: src_0002
+    view:
+    - 713
+    - 1093
+    - 1633
+    - 1345
+    note: 保留栏杆顶线，按第十四幅开空的连续瓶形栏柱做回转断面，弧梯沿原踏步布置。分段与纹样为推演。
+    ratios:
+      bays: 6
+      picket: 0.132
+      waist: 0.38
+      bead: 0.131
+      boss: 0.247
+      foot: 0.16
+      height: 0.29
   origin_xyz_yaw_deg:
   - 0
   - 13.92173

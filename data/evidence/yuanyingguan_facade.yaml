@@ -474,11 +474,36 @@ model:
     ledge: 0.042
     sill: 0.095
     blank: 0.55
-  surface_stage: 3
+  surface_stage: 4
   finish:
     level: D
     note: 石材的灰白底色、矿物细纹、铜色深浅、瓦面色泽和植物颜色为分辨材质所作的推演。无现场色卡或历史测色数据。开启仅看 A/B 时移除推演着色。
     base: stone
+  detail:
+    level: D
+    uncertainty: 所有纹样厚度、弧度、重复数及物理着色为 D 级推演复原。外凸深度与纹样尺度按所列比例上下各三分之一试算。雕刻均可通过只看 A/B 隐藏。
+    stage: 4
+    source: src_0002
+    view:
+    - 604
+    - 316
+    - 1757
+    - 971
+    note: 屋面脊肋、角楼圆窗、门窗格心、柱身和檐带分层按第十四幅。格数、瓦片、装饰截面和表面色彩均为推演，窗后无室内。
+    ratios:
+      rib: 0.028
+      ribs: 25
+      lattice: 6
+      rails: 10
+      reveal: 0.028
+      rose: 0.296
+      dentils: 23
+      rail: 0.036
+      leaf: 0.135
+      courses: 4
+      studs: 11
+      finial: 0.28
+      rosette: 8
   origin_xyz_yaw_deg:
   - 0
   - 13.92173

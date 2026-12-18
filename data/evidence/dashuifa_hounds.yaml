@@ -132,7 +132,7 @@ model:
   - - -2.32489
     - 12.30665
     - 34
-  surface_stage: 3
+  surface_stage: 4
   finish:
     level: D
     note: 石材的灰白底色、矿物细纹、铜色深浅、瓦面色泽和植物颜色为分辨材质所作的推演。无现场色卡或历史测色数据。开启仅看 A/B 时移除推演着色。
@@ -149,6 +149,27 @@ model:
       stream: 0.021
       muzzle: 0.123
       jaw: 0.786
+  detail:
+    level: D
+    uncertainty: 所有纹样厚度、弧度、重复数及物理着色为 D 级推演复原。外凸深度与纹样尺度按所列比例上下各三分之一试算。雕刻均可通过只看 A/B 隐藏。
+    stage: 4
+    source: src_0001
+    view:
+    - 954
+    - 958
+    - 1138
+    - 1050
+    note: 根据园方十犬及版画群像绘制。沿用各犬站位，犬首朝向池心。轮廓以细腰、前胸、跗部和弯尾概括，姿态非出土造像记录。
+    ratios:
+      shoulder: 0.174
+      rump: 0.233
+      waist: 0.257
+      stride: 0.074
+      paw: 0.051
+      ear: 0.115
+      tail: 0.235
+      eye: 0.031
+      collar: 0.029
   origin_xyz_yaw_deg:
   - 0
   - -10.80299

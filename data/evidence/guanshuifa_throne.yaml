@@ -120,11 +120,32 @@ model:
     arm: 0.44
     side: 0.12
     crest: 0.19
-  surface_stage: 3
+  surface_stage: 4
   finish:
     level: D
     note: 石材的灰白底色、矿物细纹、铜色深浅、瓦面色泽和植物颜色为分辨材质所作的推演。无现场色卡或历史测色数据。开启仅看 A/B 时移除推演着色。
     base: seat
+  detail:
+    level: D
+    uncertainty: 所有纹样厚度、弧度、重复数及物理着色为 D 级推演复原。外凸深度与纹样尺度按所列比例上下各三分之一试算。雕刻均可通过只看 A/B 隐藏。
+    stage: 4
+    source: src_0003
+    view:
+    - 952
+    - 619
+    - 1398
+    - 989
+    note: 第十六幅中央座具可见敞口、圆饰、垂穗和两侧曲线。饰件名称、配色、木石或金属做法均未定。
+    ratios:
+      mould: 0.029
+      panel: 0.785
+      rays: 11
+      fringes: 13
+      crest: 0.195
+      scroll: 0.103
+      bead: 0.048
+      taper: 0.34
+      inset: 0.24
   origin_xyz_yaw_deg:
   - 0
   - -31.27677

@@ -151,7 +151,7 @@ try {
         return sheet.canvas.toDataURL('image/jpeg',0.95)
       }
       return {overlay,edge:stats.edges?edgeSheet(stats.edges):null,pair:pair.canvas.toDataURL('image/jpeg',0.94),guide:guide.canvas.toDataURL('image/jpeg',0.92),
-        original:webp(a,w,0.856),restore:webp(b,w,0.853),ruin:webp(c,w,0.847),thumb:webp(a,420,0.88)}
+        original:webp(a,w,0.856),restore:webp(b,w,0.853),ruin:webp(c,w,0.847),thumb:webp(a,338,0.842)}
     },{original:image(rec.local_path,'jpeg'),render:image('docs/compare/'+plate+'-render.png','png'),
       ruins:image('docs/compare/'+plate+'-ruins.png','png'),d,plate,stats:residuals[plate]})
     const prefix='docs/compare/'+plate

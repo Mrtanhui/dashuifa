@@ -4,7 +4,7 @@
 
 [Cloudflare Pages](https://dashuifa.pages.dev/) · [GitHub Pages](https://mrtanhui.github.io/dashuifa/) · [构图复审](docs/review-composition.md) · [两轮调整](docs/composition-iterations.md) · [来源和许可](docs/sources_report.md)
 
-取乾隆朝西洋楼铜版画第 15、14、16 幅为三个独立机位。可见外表面白模已通过构图复审。63 个关键点、253 个轮廓采样点及三档网页叠图可复核。项目展示复原假设，不可作为工程实测。
+取乾隆朝西洋楼铜版画第 15、14、16 幅为三个独立机位。可见外表面白模通过构图复审后，依次完成雕刻、石材、水景与其余构件。63 个关键点、253 个轮廓采样点及三档网页叠图可复核。项目展示复原假设，不可作为工程实测。
 
 <img src="docs/qr.png" width="156" alt="Cloudflare Pages 入口">　<img src="docs/qr-github.png" width="156" alt="GitHub Pages 入口">
 
@@ -14,7 +14,7 @@
 
 网页的复原版加入了中央石券与双塔的外观纹饰。第 15 幅可读到的框线、卷饰和重叠压边用于确定纹样所在区域，精确曲率、花瓣数量、浮雕厚度按 D 级处理，见[比例与依据](data/calibration/surface.yaml)。石纹、配色和水流均为 D 级推演复原。第 15 幅可点水滴开关检查喷泉。开启系统「减少动态效果」时水流定格，开启「只看 A/B」后回到无推演配色的结构图。静态对照图保留水流关闭状态，实际网页水景请见审阅截图。
 
-直接在浏览器打开当前版本 `docs/model.html` 或审阅留档 `docs/white-model.html`，不需要安装或启动服务器。审阅用的移动模型、版画和渲染已内嵌。来源链接需要联网。
+下载到本机后，直接在浏览器打开当前版本 `docs/model.html` 或审阅留档 `docs/white-model.html`，不需要安装或启动服务器。审阅用的移动模型、版画和渲染已内嵌。来源链接需要联网。离线单页的两态模型经 gzip 无损压缩，浏览器需要支持 DecompressionStream 才能在本地转动模型。在线版按需加载，首次进入只读取当前机位的大图。
 
 1. 默认是机位 1，大水法正面。按“叠加 50%”或拖动“铜版画透明度”。先看双塔、中央券顶、两侧层树与池前缘。滑块 0% 显示模型，100% 显示版画。
 2. 选择“现状残迹”检查留下的部分。切回“复原模型”后可拖动旋转、滚轮或双指缩放，点选体块查看来源。转动后操作透明度滑块会重新锁定原画机位。用放大审阅中的加减键能同步放大两层，并可拖动看局部。
@@ -28,11 +28,11 @@
 | 项目 | 入口 |
 | --- | --- |
 | 移动模型 | [复原](data/models/mobile/restored.glb) · [残迹](data/models/mobile/ruins.glb) · 需支持 EXT_meshopt_compression |
-| 高精度白模 | [复原 GLB](data/models/high/restored.glb) · [残迹 GLB](data/models/high/ruins.glb) · Blender 工程按文末说明本地生成 |
+| 高精度模型 | [复原 GLB](data/models/high/restored.glb) · [残迹 GLB](data/models/high/ruins.glb) · Blender 工程按文末说明本地生成 |
 | 相机和现场比例 | [场景](data/scene.json) · [第 15 幅 fSpy](data/calibration/plate-15.fspy) · [第 14 幅](data/calibration/plate-14.fspy) · [第 16 幅](data/calibration/plate-16.fspy) · [读图点](data/calibration/picks.json) |
 | 尺寸和复核 | [逐项 CSV](data/calibration/dimensions.csv) · [体块参数](data/calibration/massing.yaml) · [照片读数](data/calibration/photo-references.json) · [投影误差](data/calibration/registration.json) · [结果和文件摘要](data/calibration/validation.json) |
 | 资料 | [可商用 B 级图录](docs/gallery.html) · [51 条资料](docs/sources_report.md) · [来源 JSONL](data/sources.jsonl) · [25 组构件卡](docs/coverage.md) · [冲突台账](data/conflicts.md) |
-| 项目 | [方法与范围](docs/methodology.md) · [计划](docs/plan.md) · [进展](docs/progress.md) · [待定项](docs/open_questions.md) · [选型](docs/stack.md) · [原始任务书](AGENTS.md) |
+| 项目 | [方法与范围](docs/methodology.md) · [计划](docs/plan.md) · [进展](docs/progress.md) · [待定项](docs/open_questions.md) · [选型](docs/stack.md) |
 
 24 组卡片生成网格，卷尾兽暂缓。形制等级与尺寸等级分开。观水法中央屏心采用公开实物读数。大水法和远瀛观缺可靠的现场建筑边长，使用 OpenStreetMap 景点间距经示意图转接，米制换算属 D 级。三幅利用 fSpy 官方求解器校准投影。复原状态保留画中比例，残迹状态参考现状照片。两态的差异包含绘画、遮挡和复位误差。铜管暂按每塔 44 个实心标记，88 根异说和分圈假设在网页可查。
 
@@ -55,6 +55,23 @@ python3 -m http.server 4173 --bind 127.0.0.1 --directory web/dist
 ```
 
 在浏览器访问 `http://127.0.0.1:4173/`。省略 `--browser` 会跳过交互回归，合成图像仍使用断网 Chromium。复用模式在建模输入改变时会要求执行完整重建，避免用旧渲染配新参数。
+
+### 同一 Wi-Fi 预览
+
+预览主机运行 `node scripts/lan-preview.mjs`，手机连接同一个可信局域网。服务只读取 `web/dist` 的发布清单，终端会显示访问地址。可在命令后依次指定本机私有 IPv4 和端口。同一网络的其他设备也可以打开此静态页面，用完按 Ctrl+C 停止。启用设备隔离的访客网络可能无法互访。
+
+线上二维码已存为 [Cloudflare](docs/qr.png) 与 [GitHub](docs/qr-github.png)。如要在新网络生成本机专用二维码，运行以下命令。输入上面服务打印的网址，包含协议与端口。脚本通过解码检查实际链接，局域网二维码仅存本地。
+
+```sh
+npm install --prefix .tools/deploy --ignore-scripts --no-audit --no-fund qrcode@1.5.4 jsqr@1.4.0 pngjs@7
+read -r LAN_URL
+node scripts/qr.cjs "$LAN_URL"
+node web/qr-sheet.mjs
+```
+
+### 复核构图
+
+完成下方 Python 与网页依赖安装后，运行 `.venv/bin/python3 scripts/review_composition.py 04-complete` 可直接从仓库中的网格、屏心尺寸和截图独立复核。复核已封存的白模时将参数换成 `white`。脚本会更新相应版本的 independent.json。若已完成本地建模，还可用 `node web/composition.mjs 04-complete` 刷新逐点投影明细。照片取点和几何拟合使用相同图源，结果限于图像构图。
 
 ## 在其他环境准备依赖
 

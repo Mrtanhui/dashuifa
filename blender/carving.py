@@ -129,6 +129,52 @@ def wings(g,d):
         rosette(g,x,y-a.d*r.front/2,a.z+a.h*.211,a.w*.227,8)
         for u in sides():curl(g,x+a.w*.326*u,y-a.d*r.front/2,a.z+a.h*.18,a.w*.141,u,pi/2)
 
+        if g.rich:
+            # Plate 15. Swags and urns sit on the transverse wall, separate
+            # from both the measured edge of the arch and the original pier.
+            wall=g.b.connector
+            xx=s*abs(wall.x); y0=wall.y+wall.d*r.front
+            width=wall.w;h=wall.h
+            with g.pigment('trim'):
+                for m in (.19,.81):
+                    g.box(xx,y0,wall.z+h*m,width*1.05,b*2.04,b*.91)
+                for j in range(2):
+                    path=[(xx+width*.49*cos(pi*t),wall.top-h*(.067+.087*j+.486*sin(pi*t))) for t in fractions(g.segments//2)]
+                    stroke(g,path,y0,b*(1.04-.246*j))
+                for j in range(d.fringe):
+                    t=(j+.5)*pi/d.fringe
+                    x1=xx+width*.493*cos(t)
+                    z1=wall.top-h*(.248+.47*sin(t))
+                    leaf(g,x1,y0,z1,b*1.64,t+pi/2,1.74)
+                rosette(g,xx,y0,wall.top-h*.287,width*.165,7)
+                # The engraved small finials either side of the central arch.
+                from ornament import vase
+                size=width*.552
+                vase(g,xx,wall.y+wall.d*.52,wall.top,size,size*1.244)
+                g.cyl(xx,wall.y+wall.d*.52,wall.top+size*1.216,size*.926,b*.9,end=.474,n=10)
+                bead(g,xx,wall.y+wall.d*.52,wall.top+size*1.313,size*.124)
+            side=g.b.wing
+            end=abs(side.x)+side.w*.5
+            def xy(u,v):return (s*(end-side.w*u),side.z+side.h*v)
+            for t in (.042,r.thickness-.046):
+                stroke(g,[xy(u,v+t) for u,v in g.model['profile']],side.y,b*.931)
+            for (u,v),(uu,vv) in zip(g.model['profile'],g.model['profile'][1:]):
+                for t in (.24,.76):
+                    q0=lerp(u,uu,t);z0=lerp(v,vv,t)+r.thickness*.5
+                    x0,z1=xy(q0,z0)
+                    leaf(g,x0,side.y,z1,b*2.31,s*atan2(vv-v,uu-u),1.27)
+            x0,z1=xy(.72,.893)
+            curl(g,x0,side.y,z1,side.h*d.sweep,-s,pi*.816)
+            # A fine line of shadow under the main foot and a split fan.
+            y0=y-a.d*r.front*.5
+            for k in (.032,.299,.361):g.box(x,y0,a.z+a.h*k,a.w*1.052,b*2.67,b*1.072)
+            for j in range(9):
+                t=(j-4)*.344
+                x0=x+a.w*.415*sin(t)
+                z1=a.z+a.h*(.22-.162*cos(t))
+                leaf(g,x0,y0,z1,b*2.34,t,1.55)
+                bead(g,x0,y0,z1-b*.85,b*.78,n=6)
+
 def towers(g,d):
     a,b=g.b.tower,g.b.base
     r=g.r

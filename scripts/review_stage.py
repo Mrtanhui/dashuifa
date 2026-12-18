@@ -28,11 +28,12 @@ def snapshot(stage,link):
     assert all(0<t<8_000_000 for _,t in transfer)
     flow=model.get('flow',{})
     total=model['mobileTriangles']+flow.get('triangles',0)+2
-    assert total<300_000
+    conservative=total+2*flow.get("points",0)
+    assert conservative<300_000 and model['standalone']<8_000_000
     proof=dict(stage=stage,branch='gh-pages',commit=commit,preview=link,assets_read_back=reports[0]['assets'],
         checked_endpoints=[reports[0]['url'],reports[1]['url'],'LAN'],browser=capture['browser'],
         screen_sha256=sha(folder/'index.jpg'),frames=len(capture['frames']),mobile_mesh_triangles=model['mobileTriangles'],
-        live_geometry=flow,ground_triangles=2,max_triangles=total,first_load_by_width=dict(transfer),standalone=model['standalone'],
+        live_geometry=flow,ground_triangles=2,max_triangles=total,including_point_quads=conservative,first_load_by_width=dict(transfer),standalone=model['standalone'],
         all_static_assets=model['bytes'],registration_sha256=sha(folder/'independent.json'),webkit=model['webkit'])
     (folder/'build.json').write_text(json.dumps(proof,ensure_ascii=False,indent=2)+'\n')
     print('PASS',stage,commit[:7],total,transfer,len(proof['assets_read_back']))

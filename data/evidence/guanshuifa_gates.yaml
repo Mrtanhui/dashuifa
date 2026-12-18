@@ -138,11 +138,30 @@ model:
     start: 0.84
   inferred_counts:
     risers: 8
-  surface_stage: 3
+  surface_stage: 4
   finish:
     level: D
     note: 石材的灰白底色、矿物细纹、铜色深浅、瓦面色泽和植物颜色为分辨材质所作的推演。无现场色卡或历史测色数据。开启仅看 A/B 时移除推演着色。
     base: stone
+  detail:
+    level: D
+    uncertainty: 所有纹样厚度、弧度、重复数及物理着色为 D 级推演复原。外凸深度与纹样尺度按所列比例上下各三分之一试算。雕刻均可通过只看 A/B 隐藏。
+    stage: 4
+    source: src_0003
+    view:
+    - 94
+    - 610
+    - 434
+    - 987
+    note: 第十六幅与历史照片中的拱门、柱额、山花和圆纹用于定位。不开凿拱门内部。
+    ratios:
+      mould: 0.024
+      boss: 0.108
+      flutes: 4
+      shells: 6
+      rosettes: 3
+      cornice: 0.063
+      rose: 0.089
   origin_xyz_yaw_deg:
   - 0
   - -31.27677

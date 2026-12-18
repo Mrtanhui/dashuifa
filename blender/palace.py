@@ -114,7 +114,7 @@ def yuanyingguan_rail(g):
     def segment(x,y,z,w,d,h,n):
         g.box(x,y,z,w,d,h*r.rail)
         g.box(x,y,z+h*(1-r.rail),w,d,h*r.rail)
-        g.box(x,y,z+h*r.rail,w,d*r.solid,h*(1-2*r.rail))
+        if not g.rich:g.box(x,y,z+h*r.rail,w,d*r.solid,h*(1-2*r.rail))
         for t in fractions(n):
             xx=x+(t-0.5)*w
             g.box(xx,y,z,h*r.post,d*(1+r.cap),h)
@@ -155,5 +155,9 @@ def yuanyingguan_garden(g):
         for x,y,k in g.model['placements_m']:
             with g.frame(s*abs(x),y):
                 with g.pigment('bark'):g.cyl(0,0,0,a.w*r.stem,a.h*k*r.trunk)
-                g.orb(0,0,a.h*k*(1-r.top),a.w*k,a.d*k,a.h*k*r.top)
-                with g.pigment('tips'):g.orb(0,0,a.h*k*(1-r.crown),a.w*k*r.second,a.d*k*r.second,a.h*k*r.crown)
+                if g.rich:
+                    from garden import canopy
+                    canopy(g,0,0,a.h*k*(1-r.top),a.w*k*.87,a.d*k*.88,a.h*k*r.top,30 if g.segments>25 else 11,x,1.09)
+                else:
+                    g.orb(0,0,a.h*k*(1-r.top),a.w*k,a.d*k,a.h*k*r.top)
+                    with g.pigment('tips'):g.orb(0,0,a.h*k*(1-r.crown),a.w*k*r.second,a.d*k*r.second,a.h*k*r.crown)

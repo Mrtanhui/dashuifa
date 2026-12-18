@@ -22,7 +22,14 @@ def distances(samples, polyline):
     return lengths(rel-direction*at[:,:,None]).min(1)
 def checks(stage):
     assert stage and all(c.isalnum() or c=='-' for c in stage)
-    subprocess.run(['node','web/composition.mjs',stage,'geometry'],check=True,cwd=ROOT)
+    # Use only versioned evidence. A fresh checkout requires no private research cache.
+    if stage=='white':
+        evidence=read('data/models/white/cards.json')
+    else:
+        import yaml
+        cards=[yaml.safe_load(p.read_text()) for p in sorted((ROOT/'data/evidence').glob('*.yaml'))]
+        evidence=[c for c in cards if c.get('model')]
+    subprocess.run(['node','web/composition.mjs',stage,'geometry','cards'],input=json.dumps(evidence).encode(),check=True,cwd=ROOT)
     raw=read('.build/review-input.json')
     marks=read('data/calibration/composition-targets.json')
     sections=read('data/calibration/edge-picks-15.json')
@@ -31,7 +38,10 @@ def checks(stage):
     frames=ROOT/'docs/screens'/stage
     capture=read(frames/'capture.json')
     assert len(capture['frames'])==9
-    evidence=read('data/models/white/cards.json' if stage=='white' else '.build/cards.json')
+    if (frames/'build.json').exists():
+        # A report for a previous release must never be overwritten with a different GLB.
+        model=next(r for r in read(frames/'build.json')['assets_read_back'] if r['path']=='models/restored.glb')
+        assert stage!='white' and digest('data/models/mobile/restored.glb')==model['sha256'], 'Use the matching revision of this stage'
     stone=next(c for c in evidence if c['id']=='guanshuifa_screen')['model']['boxes']['central']
     whd=[stone[k+'_m'] for k in ['width','height','depth']]
     assert whd==[1.14,2.2,.63] and set(stone['levels'].values())=={'A'}
@@ -81,4 +91,3 @@ def checks(stage):
         print(plate,item['points'],item['max_pct'],item['samples'],item['mean_pct'],item['blend_channel_MAE'])
     return report
 if __name__=='__main__': checks(sys.argv[1] if len(sys.argv)>1 else 'white')
-

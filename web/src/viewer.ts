@@ -22,7 +22,12 @@ async function binary(path:string){
   const url=asset(path)
   if(url.startsWith('data:')){
     const decoded=atob(url.slice(url.indexOf(',')+1))
-    return Uint8Array.from(decoded,s=>s.charCodeAt(0)).buffer
+    const bytes=Uint8Array.from(decoded,s=>s.charCodeAt(0))
+    if(url.startsWith('data:application/gzip;')){
+      const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))
+      return new Response(stream).arrayBuffer()
+    }
+    return bytes.buffer
   }
   const r=await fetch(url)
   if(!r.ok)throw Error('模型读取失败，'+r.status)
@@ -153,7 +158,7 @@ export class Viewer{
     const ids=new Set<string>()
     for(const o of this.obj){
       const {state,evidence_level:level,plate,evidence_id:id}=o.userData
-      o.visible=state===f.mode&&(f.whole||plate===this.plate)&&(!f.only||level==='A'||level==='B')
+      o.visible=state===f.mode&&!(f.whole&&o.name.endsWith('backdrop'))&&(f.whole||plate===this.plate)&&(!f.only||level==='A'||level==='B')
       o.material=f.colored?mats[level]:f.only?mats.white:(this.surfaceMats.get(o)??mats.white)
       if(o.visible)ids.add(id)
     }

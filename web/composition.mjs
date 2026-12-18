@@ -14,7 +14,7 @@ const json=path=>JSON.parse(read(path))
 const sha=buf=>createHash('sha256').update(buf).digest('hex')
 const archive=process.argv[3]==='archive'
 const raw=process.argv[3]==='geometry'
-const frozen=raw&&stage==='white'
+const frozen=!archive&&stage==='white'
 const geometryOnly={}
 const base=frozen?'data/models/white/':archive?'.build/round4/'+stage+'/':'data/'
 const data=read(base+(frozen?'restored.glb':'models/high/restored.glb'))
@@ -23,7 +23,8 @@ world.updateMatrixWorld(true)
 const targets='data/calibration/composition-targets.json'
 const input=raw?null:json(targets)
 const scene=json(base+'scene.json')
-const cards=Object.fromEntries(json(archive||frozen?base+'cards.json':'.build/cards.json').map(c=>[c.id,c.model]))
+const evidence=process.argv[4]==='cards'?json(0):json(archive||frozen?base+'cards.json':'.build/cards.json')
+const cards=Object.fromEntries(evidence.map(c=>[c.id,c.model]))
 const out={stage,targets_sha256:sha(read(targets)),model_sha256:sha(data),scene_sha256:sha(read(base+'scene.json')),plates:{}}
 const d=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1])
 const nearest=(pt,line)=>{
@@ -271,6 +272,7 @@ for(const cam of scene.cameras){
  result.pass=groups.every(g=>g.pass)
 }
 if(raw){
+   mkdirSync('.build',{recursive:true})
    write('.build/review-input.json',JSON.stringify({geometryOnly,model:sha(data)}))
    process.exit(0)
 }

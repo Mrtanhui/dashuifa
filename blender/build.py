@@ -8,7 +8,7 @@ import sys, json, math, hashlib
 BL=Path(__file__).resolve().parent
 ROOT=BL.parent
 sys.path.insert(0,str(BL))
-import fountain,palace,screen,carving,stone,water
+import fountain,palace,screen,carving,stone,water,ornament,garden,palace_detail,screen_detail
 from solids import Group
 
 DATA=ROOT/'data'; CACHE=ROOT/'.build'
@@ -134,13 +134,21 @@ def build(mode,quality):
             group.stamp('.antlers',level='D',inferred_relief=True,primary_source_override=group.model['water']['source'])
         if not group.ruin and group.model.get('detail'):
             with group.pigment('trim'):carving.add(group)
+        if group.rich:
+            ornament.fountain_detail(group)
+            garden.add(group)
+            palace_detail.add(group)
+            screen_detail.add(group)
     bpy.context.view_layer.update()
     if mode=='restored' and scene['surface_stage']>=3:
         result=water.generate(cards,points)
         assert scene.get('water',result)==result
         scene['water']=result
     objs=[o for o in s.objects if o.type=='MESH']
-    for obj in objs: obj.select_set(True)
+    for obj in objs:
+        floor=min((obj.matrix_world@v.co).z for v in obj.data.vertices)
+        assert floor>=-1e-5,('Below site plane',obj.name,quality,mode,floor)
+        obj.select_set(True)
     count=sum(len(o.data.loop_triangles) for o in objs)
     assert all('evidence_id' in o and 'evidence_level' in o for o in objs)
     if mode=='restored':assert set(o['evidence_id'] for o in objs)==set(cards)

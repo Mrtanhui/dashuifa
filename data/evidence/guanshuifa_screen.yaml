@@ -220,11 +220,31 @@ model:
     - 18
   counts:
     panels: 5
-  surface_stage: 3
+  surface_stage: 4
   finish:
     level: D
     note: 石材的灰白底色、矿物细纹、铜色深浅、瓦面色泽和植物颜色为分辨材质所作的推演。无现场色卡或历史测色数据。开启仅看 A/B 时移除推演着色。
     base: stone
+  detail:
+    level: D
+    uncertainty: 所有纹样厚度、弧度、重复数及物理着色为 D 级推演复原。外凸深度与纹样尺度按所列比例上下各三分之一试算。雕刻均可通过只看 A/B 隐藏。
+    stage: 4
+    source: src_0003
+    view:
+    - 772
+    - 531
+    - 1566
+    - 971
+    note: 第十六幅五扇屏心的边框、结带与悬物按位置概括，不认定各件名物。中央石件原网格与 A 级尺寸保持不变。
+    ratios:
+      border: 0.038
+      border_inset: 0.048
+      knot: 0.21
+      cord: 0.015
+      spacing: 0.175
+      tassels: 3
+      leaf: 0.11
+      roundel: 0.071
   additional_dimensions:
     内侧屏中心距中轴:
       label: 内侧屏中心距中轴

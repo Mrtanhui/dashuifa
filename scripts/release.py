@@ -4,7 +4,7 @@ Use Gitleaks 8 in .tools/leaks/ or PATH. re-run for each deployment.
 from pathlib import Path
 from hashlib import sha256
 from collections import Counter
-import base64, json, re, subprocess, sys
+import base64, gzip, json, re, subprocess, sys
 from PIL import Image
 ROOT=Path(__file__).resolve().parents[1]
 BUILD=ROOT/'.build'
@@ -40,6 +40,10 @@ def audit(data,name):
             # Validate encoded objects as binaries before scanning the surrounding HTML.
             def embedded(m):
                 asset=base64.b64decode(m[2],validate=True)
+                if m[1]=='application/gzip':
+                    assure(name=='docs/model.html' and digest(asset) not in FORBIDDEN,name)
+                    asset=gzip.decompress(asset)
+                    assure(asset[:4]==b'glTF' and len(asset)<8_000_000,name)
                 if name=='docs/gallery.html':
                     assure(asset in [(ROOT/v).read_bytes() for v in [*Path(ROOT/'docs/thumbs').glob('*.jpg')]],'gallery asset')
                 elif name=='docs/white-model.html':
@@ -48,7 +52,7 @@ def audit(data,name):
                     assure(any(asset==(SITE/v).read_bytes() for v in SITES),'unapproved embedded asset')
                 assure(digest(asset) not in FORBIDDEN,'blocked embedded file')
                 return 'approved-media'
-            t=re.sub(r'data:(image/(?:jpeg|webp)|model/gltf-binary);base64,([a-zA-Z0-9+/=]+)',embedded,t)
+            t=re.sub(r'data:(image/(?:jpeg|webp)|model/gltf-binary|application/gzip);base64,([a-zA-Z0-9+/=]+)',embedded,t)
         if name.endswith('.py'):
             # Tokenize Python to distinguish the @ matrix operator from an address inside a string.
             import io, tokenize

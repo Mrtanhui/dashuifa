@@ -213,7 +213,8 @@ def review(scene,report):
     fx=report.get('flow',{})
     fx_faces=fx.get('triangles',0)
     estimated_max=report['mobileTriangles']+fx_faces+2
-    assert estimated_max<=300000
+    report['max_with_particle_quads']=estimated_max+fx.get('points',0)*2
+    assert report['max_with_particle_quads']<=300000
     report['max_scene_triangles']=estimated_max
     (CAL/'validation.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
     lines=['# 模型技术复核','',
@@ -232,7 +233,7 @@ def review(scene,report):
         f'- 两份 Blender 工程共 {sum(report["solids"].values())} 个分立体块。逐块检查非流形边、退化三角形和接地连接，悬空组 {report["detached_groups"]}。按同一机位内的接触关系检查，容差 0.1 毫米只用于浮点计算。模型允许体块相交，不作结构分析或加工。',
         '- [Khronos glTF-Validator](https://github.com/KhronosGroup/glTF-Validator) 复核四个文件，错误和警告均为 0。其 2.0.0-dev.3.10 版本不识别 Meshopt 扩展，压缩文件各有两条提示。用网页同款解码器从交付件重建无压缩缓冲，再验几何和三角面计数，均无提示。',
         f'- 核对 {report["cards"]} 张证据卡和 {report["records"]} 条来源，入模 {report["modelled"]} 组。控制框及补充量共 [登记 {report["dimensions_csv_rows"]} 行](../data/calibration/dimensions.csv)。',
-        f'- 静态站所有文件共 {report["bytes"]:,} 字节。直接打开的离线 HTML 含所有模型及图像，共 {report["standalone"]:,} 字节。按十进制 8,000,000 字节计。','',
+        f'- 静态站所有文件共 {report["bytes"]:,} 字节。三机位中，首屏仅读取第 15 幅大图及三幅缩略图。连同代码和两份移动模型，首屏资源上界 {report["initialBound"]:,} 字节。离线 HTML 内嵌三机位图像及两份经 gzip 无损压缩的移动模型，共 {report["standalone"]:,} 字节。首屏实测和离线包各按十进制 8,000,000 字节验收。','',
         '## 相机与对照图','',
         '| 幅 | 源像素 | 均方根偏差 / 幅宽 | 最大偏差 / 幅宽 | 叠图平均通道差 / 峰值 |',
         '| --- | --- | ---: | ---: | ---: |']

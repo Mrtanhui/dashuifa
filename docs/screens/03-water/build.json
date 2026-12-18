@@ -1,0 +1,85 @@
+{
+  "stage": "03-water",
+  "branch": "gh-pages",
+  "commit": "ade000dbfdb2ba8104407060c4c6c96b0ae46b2a",
+  "preview": "https://5de73cc4.dashuifa.pages.dev",
+  "assets_read_back": [
+    {
+      "path": "index.html",
+      "bytes": 6690,
+      "sha256": "7415dfe9c91dbf7cf3144afbbbdb1ac120a8d6666f8bdad8b5865129e7d52bfb",
+      "status": 200
+    },
+    {
+      "path": "assets/index-B1DnfT9R.js",
+      "bytes": 747785,
+      "sha256": "19994636c4e4ff55e655245d4ace018544ba40db23bb51b08ed9d66ec577a89f",
+      "status": 200
+    },
+    {
+      "path": "assets/index-Dq812tnY.css",
+      "bytes": 19103,
+      "sha256": "8a97e4be94e67e305a03554e63909e4ea1e99ffc8192ff761cbee59b5e8032c2",
+      "status": 200
+    },
+    {
+      "path": "models/restored.glb",
+      "bytes": 1387752,
+      "sha256": "87890466c6b5e6269456ed8759f626ea129a9b4a4481ce5864a1a10b82cd54be",
+      "status": 200
+    },
+    {
+      "path": "images/15-restored.webp",
+      "bytes": 111588,
+      "sha256": "132fc5908ad202a31071cd6cb40d2045a23d0732b82a1d986c74c0c468a06c31",
+      "status": 200
+    }
+  ],
+  "checked_endpoints": [
+    "https://mrtanhui.github.io/dashuifa/",
+    "https://dashuifa.pages.dev/",
+    "LAN"
+  ],
+  "browser": "149.0.7827.55",
+  "screen_sha256": "e37278f0215eb71d7b8bf814f14681a58c2e5678aec7269e6f6a009f545d0376",
+  "frames": 9,
+  "mobile_mesh_triangles": 90172,
+  "live_geometry": {
+    "triangles": 50980,
+    "streams": 222,
+    "points": 3774,
+    "pool_faces": 98,
+    "counts": {
+      "outlets": 88,
+      "towers": 24,
+      "lion": 1,
+      "basins": 91,
+      "deer": 8,
+      "hounds": 10
+    }
+  },
+  "ground_triangles": 2,
+  "max_triangles": 141154,
+  "first_load_by_width": {
+    "1280": 3174620,
+    "390": 3174620
+  },
+  "standalone": 6676482,
+  "all_static_assets": 5200807,
+  "registration_sha256": "3ab9813ee2aba1a2e61d2c9f5252223de21fa0f22b7d497cefa0499eb354cee3",
+  "webkit": {
+    "version": "26.5",
+    "screens": [
+      {
+        "width": 1280,
+        "height": 800,
+        "state": "ready"
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "state": "ready"
+      }
+    ]
+  }
+}

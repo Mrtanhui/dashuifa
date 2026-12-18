@@ -1,6 +1,19 @@
 {
-  "bytes": 5200807,
-  "standalone": 6676482,
+  "bytes": 7992107,
+  "initialAssets": [
+    "index.html",
+    "assets/index-Dq812tnY.css",
+    "assets/index-FJ3u5ZyJ.js",
+    "images/14-thumb.webp",
+    "images/15-plate.webp",
+    "images/15-restored.webp",
+    "images/15-thumb.webp",
+    "images/16-thumb.webp",
+    "models/restored.glb",
+    "models/ruins.glb"
+  ],
+  "initialBound": 5770912,
+  "standalone": 7313828,
   "states": {
     "high/restored": {
       "format": {
@@ -9,13 +22,13 @@
           "errors": 0,
           "warnings": 0,
           "info": [],
-          "triangles": 342508
+          "triangles": 621484
         },
         "geometry": {
           "errors": 0,
           "warnings": 0,
           "info": [],
-          "triangles": 342508
+          "triangles": 621484
         }
       },
       "anchors": {
@@ -27,15 +40,15 @@
         ],
         "tower_axis_m": 41.59228
       },
-      "faces": 342508,
-      "meshes": 32,
+      "faces": 621484,
+      "meshes": 54,
       "ids": 24,
-      "bytes": 9615628,
+      "bytes": 18588472,
       "counts": {
         "A": 6,
         "B": 15,
         "C": 4,
-        "D": 7
+        "D": 29
       },
       "outlets": [
         44,
@@ -87,13 +100,13 @@
             "UNSUPPORTED_EXTENSION",
             "UNUSED_OBJECT"
           ],
-          "triangles": 87076
+          "triangles": 207868
         },
         "geometry": {
           "errors": 0,
           "warnings": 0,
           "info": [],
-          "triangles": 87076
+          "triangles": 207868
         }
       },
       "anchors": {
@@ -105,15 +118,15 @@
         ],
         "tower_axis_m": 41.59228
       },
-      "faces": 87076,
-      "meshes": 32,
+      "faces": 207868,
+      "meshes": 54,
       "ids": 24,
-      "bytes": 1387752,
+      "bytes": 3911492,
       "counts": {
         "A": 6,
         "B": 15,
         "C": 4,
-        "D": 7
+        "D": 29
       },
       "outlets": [
         44,
@@ -159,7 +172,7 @@
       "outlets": []
     }
   },
-  "mobileTriangles": 90172,
+  "mobileTriangles": 210964,
   "views": [
     {
       "kind": "file",
@@ -177,13 +190,13 @@
       "kind": "dist",
       "width": 1280,
       "height": 800,
-      "network_requests_bytes": 3174620
+      "network_requests_bytes": 5770912
     },
     {
       "kind": "dist",
       "width": 390,
       "height": 844,
-      "network_requests_bytes": 3174620
+      "network_requests_bytes": 5770912
     },
     {
       "kind": "file",
@@ -269,7 +282,7 @@
   },
   "markers_on_plane": 88,
   "solids": {
-    "restored": 1959,
+    "restored": 6655,
     "ruins": 75
   },
   "detached_groups": 0,
@@ -284,7 +297,7 @@
   },
   "images": {
     "15": {
-      "overlay_mean_error": 0.5826,
+      "overlay_mean_error": 0.5641,
       "overlay_peak_error": 1.5,
       "frame_size": [
         2360,
@@ -295,7 +308,7 @@
       "field_points": 8
     },
     "14": {
-      "overlay_mean_error": 0.5797,
+      "overlay_mean_error": 0.5517,
       "overlay_peak_error": 1.5,
       "frame_size": [
         2360,
@@ -306,7 +319,7 @@
       "field_points": 8
     },
     "16": {
-      "overlay_mean_error": 0.5057,
+      "overlay_mean_error": 0.4933,
       "overlay_peak_error": 1.5,
       "frame_size": [
         2328,
@@ -321,41 +334,46 @@
   "dimensions_csv_rows": 237,
   "inputs": {
     "data/sources.jsonl": "5002d57941c9a18a2e22bf9f80836faadc3d8a7a57c913ee439b425af9363289",
-    "data/evidence/dashuifa_arch.yaml": "10c2dd85fdbe1acafb5699c9d5246b61bd5c318a3f3b555744ff6eee3ae924d6",
-    "data/evidence/dashuifa_basins.yaml": "1e0e61e426f5c76f97a4a1298bd64b9d413b3d6fd94623cc1233eb9c7be05772",
-    "data/evidence/dashuifa_crown.yaml": "ba33bff81b2e2e90565ef4ca6c085d1701c703a8c71710df39c0506a3790c2d3",
+    "data/evidence/dashuifa_arch.yaml": "cdc2d16d6b64e1c271c4878ced91060a4fa033b37765193504218aaa9ad28acd",
+    "data/evidence/dashuifa_basins.yaml": "8eeff11588599e5c114a9330f91408a9afca7b9f584c6ba070601086eb966eab",
+    "data/evidence/dashuifa_crown.yaml": "04f3cf22d08efe9f75301aa2ff9023f6d325c70b439212ec71e0fe02f4592e00",
     "data/evidence/dashuifa_curled_animals.yaml": "3f9210b8620d646654422af6fbb28724d5df6af1d872c8499dfe24b8e18469b8",
-    "data/evidence/dashuifa_deer.yaml": "050500056aa5c9cdb8d6de7289e30cc72545c6b768723b5bfe7b76106780dfaf",
-    "data/evidence/dashuifa_garden.yaml": "ca9abca857012b4b8775666cd7a8bb07492bb6c3d83abbd6f13b591e5b7daf0c",
-    "data/evidence/dashuifa_hounds.yaml": "5c899ac1558bf07171453ac998a6256d5fb8ad038e095c95f903aa3863b7af65",
-    "data/evidence/dashuifa_lion.yaml": "e9ad1ed70601f1e6d2f7cb259eeb8fded5ee84de480ce173201f62d1059059d5",
-    "data/evidence/dashuifa_outlets.yaml": "5ad88292797e1c3884608d13b776608d9f2cdef7405026a728f4636d241d80ed",
-    "data/evidence/dashuifa_pool.yaml": "98ff64007a2bc9ae45747b482947cd147bf53fb4a13e1fada93490803c08a1e5",
-    "data/evidence/dashuifa_side_pools.yaml": "9fb0907a5e6129a2f4155d70ad25d3c5eaee1fc95f0b3d8442d885a32c604a9d",
-    "data/evidence/dashuifa_towers.yaml": "134d2f7e9fe8c0d49e682549156cb771bd61f46b8005ce3c1e760d289a50a005",
-    "data/evidence/dashuifa_wings.yaml": "31b81ae795e45298f0c6f1e8a1b05ede2d9d385185c92b2042e04c41b9b3988a",
-    "data/evidence/guanshuifa_garden.yaml": "4501b0866c149567d1a4cd1d9785679559ef297bac54e1b362162d217a1faf5d",
-    "data/evidence/guanshuifa_gates.yaml": "a6b2489ea17658490784a85eae1e38c76785da9191db8eea992edd460887f97d",
-    "data/evidence/guanshuifa_screen.yaml": "7d9ff4c3a22da9e4460e64ecfd19ef96174d94929021cfe04f9ed30fa7918900",
-    "data/evidence/guanshuifa_steps.yaml": "eb4ee08a3cb0314aa5f3726967834886b96af80c46f0c6c60fed83a5cf0ff478",
-    "data/evidence/guanshuifa_throne.yaml": "fff321376bb9e04a4c81b96c94260bef4bad61c9911cb9cc022ecb488e36af86",
-    "data/evidence/guanshuifa_top.yaml": "e24e2bad10ee68cb979846a16e5277512848e7df3d0a3c9b755b3beeeec1762d",
-    "data/evidence/yuanyingguan_base.yaml": "945e863a7bcc95f71debf1a1478d332f2b187704d5e2eacdcc9b460694ebfcd5",
-    "data/evidence/yuanyingguan_columns.yaml": "3a8b552dc8f32c4d8abf135bbca8e631a5c23fd519760bca56a5958f6ea15002",
-    "data/evidence/yuanyingguan_entry.yaml": "12e59a2a3844807431138658aced2102a106887f4cf8e803c61282e50629b0a0",
-    "data/evidence/yuanyingguan_facade.yaml": "a466aeca990bd88a05ef44d811a88e2988d4fd1da818a8dfb5c04dd4442ef554",
-    "data/evidence/yuanyingguan_garden.yaml": "f89c535ae34c28e1a59da5f5c74953344e5e644b8e15dcc764a9297903ca1cc0",
-    "data/evidence/yuanyingguan_rail.yaml": "e96d4af0663051475e58916b4bff7c14564c9b73d22d8469d7377bbbca1530a2",
+    "data/evidence/dashuifa_deer.yaml": "858de676785f88ec1dc225f0517e11fc56da4b3d5f83fd908268d6937de7a1ff",
+    "data/evidence/dashuifa_garden.yaml": "72b646cc951d8a34808367773e45f1039fdda9c3fb6ef96e34657d54fbd6563a",
+    "data/evidence/dashuifa_hounds.yaml": "88f4464e317dce89d7eb5e2b48f1ae3dc8e7e20625ec293855d4b49dddc07561",
+    "data/evidence/dashuifa_lion.yaml": "c379b5a718bb8d83255ca78fa1254ba7ed66788bc2f0727b8da321bae3384295",
+    "data/evidence/dashuifa_outlets.yaml": "6dc04607c35ca5026092692e21de54b48388c919a285bc1ffd6b3f065114edb9",
+    "data/evidence/dashuifa_pool.yaml": "4fa2f3c5dc22319077ade588255d370c8e17fbb37815c7139948963764fb030e",
+    "data/evidence/dashuifa_side_pools.yaml": "a3ac1694e4405a3d4e7483acb9e59dacf1d89751caf689724cecbe42bec2181b",
+    "data/evidence/dashuifa_towers.yaml": "1459e542c53f7edfb5b6d2908dfabc68dd5756f4c52aee3634a428595f598908",
+    "data/evidence/dashuifa_wings.yaml": "e13554cddf41910f53b4290f32b99a164c8107958f02fed8514168f7206df3b0",
+    "data/evidence/guanshuifa_garden.yaml": "a43ac76a5f82e00f46d028c0b1d45370014a87b2e8f63d881e736f61f49e05b5",
+    "data/evidence/guanshuifa_gates.yaml": "e448906b170bedc7806b702b70fec1f94f4d8133401a9f85282627241cc1f6f0",
+    "data/evidence/guanshuifa_screen.yaml": "cc14fe0531da57091b5059cb4f0de3363eb93a3429eb4460b475e991d37d2869",
+    "data/evidence/guanshuifa_steps.yaml": "1fafe51f260d76134ffdf1151f52404665a9deb3288d9a14178b4a8418bc8732",
+    "data/evidence/guanshuifa_throne.yaml": "c134c5dc5ff22174e4de023042222c2d366e5d99079b85521ffd64e6110b001e",
+    "data/evidence/guanshuifa_top.yaml": "a202725e7c0a291d7e4641d57d41cd460bb4ea5ecb3cc0cbee6e41afec107598",
+    "data/evidence/yuanyingguan_base.yaml": "0f41c5533aa28dc82ff57d8674c6d5aff1e34ec5bb3664ecf3b89ded342d1c19",
+    "data/evidence/yuanyingguan_columns.yaml": "76a2f9af8a76d273e245bdded4c86c575870e93c376806c6c03debfd77352fbf",
+    "data/evidence/yuanyingguan_entry.yaml": "6dbe9057ddd58329efaf91f674d460494769831608e99472ff84bce6801744bf",
+    "data/evidence/yuanyingguan_facade.yaml": "1d8ce3beef9ed0046d3f72206e761f281a5dee30e966ec6f341b274f83e9b4c1",
+    "data/evidence/yuanyingguan_garden.yaml": "cbc554b2cc012ab28970f3e92bd3fddc3ea3ab10c06637ded7ed46339a260bfc",
+    "data/evidence/yuanyingguan_rail.yaml": "84797454134a9a0ac7fb21d85346a336834e0521415992c5dc216b85c51b60f1",
     "blender/audit.py": "a419f735395021e7e40ed96da160eb6ae62d767cf02155190069a03a9a1ed03c",
-    "blender/build.py": "14087064d35a4cfebc08cc6eb720f1ad08c90937a72b6ad178376a77d7bd9f71",
-    "blender/carving.py": "842b84396601551e7ba0a9e93ec274c3fcf43a5c6c0428ecd2724a77b96d65a5",
-    "blender/fountain.py": "6ab32030a026f62b777360b409c249ab5efb59324512515732ca085551067551",
-    "blender/palace.py": "860351f53e6c900a47b24b7958ae4e418da4f87c0cfb8e5cd40cc0feca7fdb38",
+    "blender/build.py": "0490608e307443de641282ec3c9742b661ec8620dde28b6a29377095092841c6",
+    "blender/carving.py": "48604ebd2de5ccd2634542956c6f0a30a9121d9074fb555a953b49455a584f34",
+    "blender/figures.py": "159006421feb42c8a98b0633812276d18d5929207ff5b0f2283ed23a4e5b40f5",
+    "blender/fountain.py": "2ccf0c2751347cb7f6f810ae802f5e4a0d14abd878870f0bccedd09cd653460b",
+    "blender/garden.py": "d3045d5a38f088a58cad17b9059606a56e7cc7bb65e4f33f4e540798b7004db1",
+    "blender/ornament.py": "be8a370454f417c422dbd8bfd3551ce2b5a94514340a41b8f111baae1dc8f635",
+    "blender/palace.py": "4b862c08cdc926509a0a3141bdcdaa2d1be53a622b5ad1c4a5e5a609ed68d6f4",
+    "blender/palace_detail.py": "035ae0ea5cdf36b06ad746bf969b50c27498078d15b556a2b93d6b1162f8cb4f",
     "blender/probe.py": "6d1c8806c5825f49f4c6509afcc133368d77ce1e78c2cccd91f65ba40eaaf9af",
     "blender/render.py": "d8712082b9626e58ded3bd9966c9aac480647c34541009777249a853827732d1",
-    "blender/screen.py": "90c19f508c6b94cefaec67930ae54c41fc9d9906bcb2a4201aedd1b49fb8617b",
-    "blender/solids.py": "705432794aaec3c9f1a3892a7254465d461d4e2a8fcfe3e399c5440a56fb37b6",
-    "blender/stone.py": "10e81e1400d1fac10b7b03e1b8edd45ffef8dcc99bccdd586d89cd5a5f9b9818",
+    "blender/screen.py": "17486ca1b1ad00e9042d77f0c3df84192a7e120727a046b7a7b10bdfe8115937",
+    "blender/screen_detail.py": "084810602701e84923d2fa36c5526d2ea7d0f1a81be66bfa820fa4cc564167f0",
+    "blender/solids.py": "0102b013a5987f52ff6b3d35cfc32eab1ac0c9bb9a590447e02d6b33045c0f8a",
+    "blender/stone.py": "73f2dab07104ae8400d9fe7b284d3ffea969c4c3fedd9c6a2bf88be59ba811a2",
     "blender/water.py": "55af38f6bb1ddfdb74c38550870449bfa3caa876d1bd1b4b40366977805a2141",
     "scripts/model/cards.py": "1c690b25eb4ce777d53c06ed3dace4e175b02ab0a4448c209e148cc63940f5d6",
     "scripts/model/fspy.cjs": "01ef7e800591d82f9653138d0baf1d37932e0c9bc969e750949a994cd7f79727",
@@ -368,7 +386,7 @@
     "data/calibration/ties.json": "b3a95c73b0e701773063a9fee0ab919f50b1c31f5df01d405bb83bee3ec91eb0",
     "data/calibration/observations.json": "e84d5418e00248774d4e621bc9d1b8e2d16e475fc99060080b723d2204812ab1",
     "data/calibration/massing.yaml": "810c93513efe0a2d4b0363217d3f95b30041e8673cf4775fcaf376d8879a27f4",
-    "data/calibration/surface.yaml": "67dc175e8846ead2fdf3ed9514be88e1fa61a8c779a0c96a3267237810d7edf7",
+    "data/calibration/surface.yaml": "8152fa29acfa195498d6315869597770cf7ad6daa54cf4b0866489303390e489",
     "data/calibration/photo-references.json": "3bd78b9c54a95af583f22987427c78a99dbc29014295007a4f84bda78b0a6743",
     "data/calibration/photo-checks.json": "f40dfd826399bc761b13f32e9df97a8838d014c3b6c5cf00c9c5bbe098c07561",
     "data/calibration/edge-picks-15.json": "41e323004d925afca788ddea7e76227ac6466f60688f026f271649b1f8ea3f89"
@@ -379,8 +397,8 @@
       "sha256": "03edac7d7fcbbe214ae1e502d342d35235a453d92f4cd6b6d4682b893e074c98"
     },
     "data/calibration/mesh-bounds.json": {
-      "bytes": 12842,
-      "sha256": "c084fd37f5f7302204844d3a364cc5105627dbbb042a2f48a0eb5f5b7335f2a0"
+      "bytes": 19935,
+      "sha256": "5c641dfada0531a1bb8907f1221abc0228bc95a810f6e934c21c53c9798ab66f"
     },
     "data/calibration/plate-14.fspy": {
       "bytes": 2832938,
@@ -407,101 +425,102 @@
       "sha256": "b4ca613bc36c03c518c4ad8d490ec84aa983da8db91493b56bba786fbe7bca2f"
     },
     "data/models/high/restored.blend": {
-      "bytes": 4136256,
-      "sha256": "b8b1fadb68fe76defe3202f3ac39f2dce64c50cddd9a8877d5447c5b8340414c"
+      "bytes": 8832608,
+      "sha256": "9df8516061835e6f2f24ff7b0c3de5e9b02be7d266854f0a6af3e2d74a609819"
     },
     "data/models/high/restored.glb": {
-      "bytes": 9615628,
-      "sha256": "02ea2b426c3661ae94bfc099fea13e794a5f139e728de351be56155b490686a0"
+      "bytes": 18588472,
+      "sha256": "f52f4bee2d1969e01a1a499ba465f0331682154c5ee0092fb65723beff9dc27a"
     },
     "data/models/high/ruins.blend": {
-      "bytes": 203623,
-      "sha256": "36da4a0f772ac0a4593e21da3515134c5cebf34d20e22b6b252baefd31509b53"
+      "bytes": 204950,
+      "sha256": "2c252a6b8d013b52c71e0a0ee4dbd3a951863c328d67e677a836e1b48114d0c1"
     },
     "data/models/high/ruins.glb": {
       "bytes": 381956,
       "sha256": "6326358daffca9e827913bb212a6445dcfacf13e5a8abc20f5018c9ebafcd5d4"
     },
     "data/models/mobile/restored.glb": {
-      "bytes": 1387752,
-      "sha256": "87890466c6b5e6269456ed8759f626ea129a9b4a4481ce5864a1a10b82cd54be"
+      "bytes": 3911492,
+      "sha256": "77cce4dcdea5c70259c27d11092a2b2eaecda3ee0d5b2ca357089dc43fc4fcdc"
     },
     "data/models/mobile/ruins.glb": {
       "bytes": 83836,
       "sha256": "5758d5246d373674862e7c7aa8cf38f16f02083ec68f1ed20150156c817cd2ce"
     },
     "data/scene.json": {
-      "bytes": 88161,
-      "sha256": "8888d2bce2a8cd7a763bf696984da00df8ce74a1467b01598c66ca1b79d829df"
+      "bytes": 88164,
+      "sha256": "79a843f251c8ebf2b624ea0fd4824de5e88f0d489ba84b08a102ed8c3ffaa6f2"
     },
     "docs/compare/14-calibration.jpg": {
       "bytes": 1424446,
       "sha256": "717c911631a715a8582c12089345921abdda9d4c74f3007a3ead8feb8a4d3d9b"
     },
     "docs/compare/14-overlay.png": {
-      "bytes": 7048806,
-      "sha256": "8ed9011a9a2ecb6c3ac2358dc5f27aeb7d3714c01680277d59e0a54a35cca67b"
+      "bytes": 7224697,
+      "sha256": "b7e87bbab0b108268e6aa604be5f27ae8b65a9298f4ffa19a69346599aa50e66"
     },
     "docs/compare/14-pair.jpg": {
-      "bytes": 730093,
-      "sha256": "2cf57ab8453dbc5fc25e8b60bbb95846ea4470e16c12da62413300e2c19efa11"
+      "bytes": 798666,
+      "sha256": "319ab9db38aa3e4eb11ef6baf32de7ae548bb49152ce249ce0ea17f4fff2b8cb"
     },
     "docs/compare/14-render.png": {
-      "bytes": 3104299,
-      "sha256": "ed04e6161dbcbf0b7ab1ba29a0e1d1c8cdbd1f0abb17340adfe31a9dc1931275"
+      "bytes": 3682862,
+      "sha256": "f2f5a83169dcfb29398a4784cb96b7d055c9e461605ae80ff5a2872394d2a7bb"
     },
     "docs/compare/14-ruins.png": {
-      "bytes": 2791724,
-      "sha256": "31652f8276ecad49198fe305d26e2bc56ba338f317d0cb62c5a0065c38719f7f"
+      "bytes": 2791515,
+      "sha256": "a2a1713df3c82c7f5935f76d6ad9798bfc2c9e9bf141a8d3019dc37aba28bbb8"
     },
     "docs/compare/15-calibration.jpg": {
       "bytes": 1214582,
       "sha256": "5d2cda290684db354a943cdacf02efd870ff626ef043a96a9a51c2ee17be03a9"
     },
     "docs/compare/15-edges.jpg": {
-      "bytes": 1369220,
-      "sha256": "877f154e9b33aac5b112df717a04a41eacedd7009f9a18c82d9f751cffd43234"
+      "bytes": 1405983,
+      "sha256": "a7d8777d2382dd039bf046a1e66e78123e03f7e0a7544807812d89e55ba304d0"
     },
     "docs/compare/15-overlay.png": {
-      "bytes": 6085213,
-      "sha256": "9f42e2ab01522fd0869778715d290b4f6f5613a5a5dc9d9098422b13a17f8ee7"
+      "bytes": 6365559,
+      "sha256": "5d0ccd0ee3ab0e30d4f580e52e93d0de482f02b2cfe84fe28efa7c7581e68333"
     },
     "docs/compare/15-pair.jpg": {
-      "bytes": 690492,
-      "sha256": "42c48d6d3eb66a37990b3741311278f946854be4a061115394a6008f3fff7c33"
+      "bytes": 746615,
+      "sha256": "215afe74e695aee778bebfc261a33f07df0618b6f9690a7eb56339092f9998fe"
     },
     "docs/compare/15-render.png": {
-      "bytes": 3169572,
-      "sha256": "227a7fb23a2a1f25db5511f67dd8e2ea8a496ce4cc42c82664be0f12c13e4759"
+      "bytes": 3710387,
+      "sha256": "852ef978a3695277640f542bb71bb62b515c36aecdaa83a8b682c05ac74ef2d1"
     },
     "docs/compare/15-ruins.png": {
       "bytes": 2640222,
-      "sha256": "40abe6aafbf36830b8a48a28f82990b55e2b916ad4296ca586cc5c819b49cfbd"
+      "sha256": "ecedf9ed9b1f2a7b35646cdc8b6468e531623964576119d7266fdd77f4967fc9"
     },
     "docs/compare/16-calibration.jpg": {
       "bytes": 1196517,
       "sha256": "7721538a3c25b3a5b1334925f5c4120b3af23542a34eaf71e19fcc2c5384cc29"
     },
     "docs/compare/16-overlay.png": {
-      "bytes": 6543727,
-      "sha256": "f5021cf7ba59d061eb90fd88bcdb2040a340c5dd712bb5ba3d1b460a70c92eb0"
+      "bytes": 6676723,
+      "sha256": "542fbd83f322b96e01d340ca18dcf39c938eab62b61c7137bb753c47a6eec5bb"
     },
     "docs/compare/16-pair.jpg": {
-      "bytes": 678935,
-      "sha256": "b4df84e12a99ee19654753ac5df7bafd0813fb4947644aac47b63feb5e9f1088"
+      "bytes": 738755,
+      "sha256": "5b9014af341e6c529bbbda362f4566e659018492d6bd89ad50387319f213db4e"
     },
     "docs/compare/16-render.png": {
-      "bytes": 2893271,
-      "sha256": "3146fc2febf0d2bc507028c7ec05d3972fda1d7d33f5407958772d15b8a08100"
+      "bytes": 3378902,
+      "sha256": "67e0a0934ec5f5669fe37db36dfe3a2a551e57c421961608039c22cc865c94c0"
     },
     "docs/compare/16-ruins.png": {
-      "bytes": 2607852,
-      "sha256": "c0902450b0840996b07ea6cc0b53c05fd9c2c1a589a1180cd3f4bd906baa351c"
+      "bytes": 2607705,
+      "sha256": "f2bfd96b214f79584366356b2d9ecd9f5b4ebdd3cc2b849b1b814f0ea39df9ab"
     },
     "docs/model.html": {
-      "bytes": 6676482,
-      "sha256": "9b02a9656467e7c5069c68b1d198cb762ae7f4c4784ad84f7c8df84bb3e2ece3"
+      "bytes": 7313828,
+      "sha256": "0214baa03517d4f7d6a98ae828621be0e11fb1f90ab4245f396bd28513c0f394"
     }
   },
-  "max_scene_triangles": 141154
+  "max_with_particle_quads": 269494,
+  "max_scene_triangles": 261946
 }

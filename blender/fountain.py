@@ -1,4 +1,5 @@
 """Plate 15. Only the exterior masses. No services, interiors, jets or carving."""
+import figures
 from math import sin, cos, pi, tau, radians
 from solids import sides, centred_profile, fractions, layered_tree, lerp
 
@@ -100,7 +101,10 @@ def dashuifa_crown(g):
 def dashuifa_lion(g):
     if g.ruin:return
     a=g.b.head; r=g.r
-    g.orb(0,a.y-a.d*r.offset,a.z,a.w,a.d,a.h)
+    with g.pigment('metal' if g.rich else g.base_tone):g.orb(0,a.y-a.d*r.offset,a.z,a.w,a.d,a.h)
+    if g.rich:
+        g.stamp()
+        figures.lion(g)
 
 def dashuifa_basins(g):
     if g.ruin:return
@@ -181,6 +185,7 @@ def dashuifa_outlets(g):
 
 def dashuifa_deer(g):
     if g.ruin:return
+    if g.rich:return figures.deer(g)
     a,p=g.b.body,g.b.plinth;r=g.r
     with g.pigment('pier'):g.cyl(0,p.y,0,p.w,p.h,p.d)
     z=p.top; h=a.h
@@ -192,6 +197,7 @@ def dashuifa_deer(g):
 
 def dashuifa_hounds(g):
     if g.ruin:return
+    if g.rich:return figures.hounds(g)
     a=g.b.body; r=g.r
     p=g.get('dashuifa_pool').pool
     floor=p.h*g.cards['dashuifa_pool']['model']['ratios']['water']

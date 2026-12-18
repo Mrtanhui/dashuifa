@@ -2,7 +2,7 @@
   "schema_version": "0.3",
   "site_id": "dashuifa",
   "status": "exterior_review",
-  "surface_stage": 3,
+  "surface_stage": 4,
   "units": "metres",
   "basis": "Blender X east, local Y along axis towards Yuanyingguan, Z up. glTF X, Z, -Y. Row-major matrices.",
   "models": {
@@ -735,9 +735,9 @@
       "codec": "EXT_meshopt_compression"
     },
     "mobile/restored": {
-      "meshes": 32,
-      "triangles": 87076,
-      "source_bytes": 3113592,
+      "meshes": 54,
+      "triangles": 207868,
+      "source_bytes": 8007540,
       "ids": [
         "dashuifa_arch",
         "dashuifa_basins",
@@ -764,8 +764,8 @@
         "yuanyingguan_garden",
         "yuanyingguan_rail"
       ],
-      "bytes": 1387752,
-      "sha256": "87890466c6b5e6269456ed8759f626ea129a9b4a4481ce5864a1a10b82cd54be",
+      "bytes": 3911492,
+      "sha256": "77cce4dcdea5c70259c27d11092a2b2eaecda3ee0d5b2ca357089dc43fc4fcdc",
       "codec": "EXT_meshopt_compression"
     },
     "high/ruins": {
@@ -788,9 +788,9 @@
       "codec": "none"
     },
     "high/restored": {
-      "meshes": 32,
-      "triangles": 342508,
-      "source_bytes": 9615628,
+      "meshes": 54,
+      "triangles": 621484,
+      "source_bytes": 18588472,
       "ids": [
         "dashuifa_arch",
         "dashuifa_basins",
@@ -817,8 +817,8 @@
         "yuanyingguan_garden",
         "yuanyingguan_rail"
       ],
-      "bytes": 9615628,
-      "sha256": "02ea2b426c3661ae94bfc099fea13e794a5f139e728de351be56155b490686a0",
+      "bytes": 18588472,
+      "sha256": "f52f4bee2d1969e01a1a499ba465f0331682154c5ee0092fb65723beff9dc27a",
       "codec": "none"
     }
   },

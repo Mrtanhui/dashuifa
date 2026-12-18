@@ -23,6 +23,7 @@ const grain=content.finish.grain
 export function finish(m:MeshStandardMaterial){
   if(m.userData.localFinish)return m
   m.userData.localFinish=true
+  const ground=m.name.endsWith('ground')
   const stone=m.name.endsWith('carved')||m.name.endsWith('other')
   // The camera has no environment map. Retain a legible diffuse component on bronze.
   m.metalness=Math.min(m.metalness,.34)
@@ -38,8 +39,14 @@ export function finish(m:MeshStandardMaterial){
       float screenM=length(fwidth(vStonePosition));
       float hairline=(1.-smoothstep(0.,.019+screenM*.22,seam))*(1.-smoothstep(.01,.16,screenM));
       float sand=(stoneNoise(vStonePosition*${grain.pores}.0)-.5)*(1.-smoothstep(.007,.05,screenM));
-      diffuseColor.rgb*=vec3(.91,.90,.87)+.168*(warp-.36)+.14*(cloud-.48)
-        +${grain.tint}*sand-hairline*vec3(.17,.175,.172);
+      ${ground?`if(diffuseColor.g>diffuseColor.r){
+        float leaf=stoneNoise(vStonePosition*${grain.foliage});
+        float fleck=clamp(.67*leaf+.17*warp+.16*cloud+.13*sand,0.,1.);
+        diffuseColor.rgb*=mix(vec3(.4,.5,.49),vec3(1.95,1.65,1.13),smoothstep(.275,.74,fleck));
+      }else`:''}{
+        diffuseColor.rgb*=vec3(.91,.90,.87)+.168*(warp-.36)+.14*(cloud-.48)
+          +${grain.tint}*sand-hairline*vec3(.17,.175,.172);
+      }
       diffuseColor.rgb*=.82+.18*smoothstep(.0,.63,vStonePosition.y);
     `)
     if(stone)shader.fragmentShader=shader.fragmentShader.replace('#include <roughnessmap_fragment>',`
@@ -47,6 +54,6 @@ export function finish(m:MeshStandardMaterial){
       roughnessFactor=clamp(roughnessFactor+.17*(cloud-.5)+.26*sand,.32,.92);
     `)
   }
-  m.customProgramCacheKey=()=>stone?'veined':'matte'
+  m.customProgramCacheKey=()=>stone?'veined':ground?'planted':'matte'
   return m
 }

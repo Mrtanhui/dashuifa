@@ -1,5 +1,5 @@
 # Unknown small dimensions are fractions of the assigned envelope. Geometry remains D.
-stage: 3
+stage: 4
 # Made explicit on the respective component cards before any geometry is authored.
 water:
   dashuifa_side_pools:
@@ -52,10 +52,10 @@ finish:
     bronze: 90643f
     patina: 4e7f73
     bark: 69523d
-    leaves: 496947
-    tips: 77834a
-    bed: 7a8150
-    hedge: 516951
+    leaves: 496d4f
+    tips: 628054
+    bed: 6e7f53
+    hedge: 47674b
     wall: c9bca5
     tiles: b3a68c
     window: 324d4f
@@ -74,7 +74,7 @@ finish:
     guanshuifa_garden: wall
     guanshuifa_throne: seat
   roughness: {carved: 0.53, metal: 0.35, ground: 0.87, other: 0.68}
-  grain: {veins: 1.39, pores: 39.0, relief: 0.0019, tint: 0.21}
+  grain: {veins: 1.39, pores: 39.0, relief: 0.0019, tint: 0.21, foliage: 12.75, twig: 0.029}
 uncertainty: 所有纹样厚度、弧度、重复数及物理着色为 D 级推演复原。外凸深度与纹样尺度按所列比例上下各三分之一试算。雕刻均可通过只看 A/B 隐藏。
 parts:
   dashuifa_arch:
@@ -90,10 +90,124 @@ parts:
   dashuifa_wings:
     source: src_0001
     view: [931,640,1065,913]
-    note: 以第15幅券旁壁柱的浮雕框线、下垂花饰与柱额层次为依据，宽度比照各自的柱面，花叶与阴影深度为推演。
-    ratios: {bead: 0.024, frame: 0.68, stud: 0.118, cornice: 0.037, folds: 9}
+    note: 以第15幅券旁壁柱的浮雕框线、下垂花饰、两翼垂弧、台上小瓶和柱额层次为依据，宽度比照各自的柱面，花叶与阴影深度为推演。
+    ratios: {bead: 0.024, frame: 0.68, stud: 0.118, cornice: 0.037, folds: 9, fringe: 9, sweep: 0.12}
   dashuifa_towers:
     source: src_0001
     view: [181,510,397,1115]
     note: 以第15幅两塔台座外框、方塔各级压边及小龛式雕面为依据。十三层沿用塔卡，重复纹样、背面和凸度为推演。暗部不推为内部孔洞。
     ratios: {bead: 0.019, frame: 0.75, sill: 0.14, shell: 0.165, upper_motif: 0.61, relief: 0.042, apex_spokes: 8}
+  dashuifa_lion:
+    stage: 4
+    source: src_0001
+    view: [1151,651,1202,705]
+    note: 第十五幅石券内兽面和园方狮首叙述。鬃毛、颊部与口鼻用对称起伏表示，造型深浅及合金未核。
+    ratios: {mane: 12, lobe: 0.186, ear: 0.21, muzzle: 0.286, eye: 0.071, brow: 0.318, chin: 0.28}
+  dashuifa_basins:
+    stage: 4
+    source: src_0001
+    view: [1110,698,1245,912]
+    note: 依各盘外缘增加薄唇和垂棱。厚度、瓣数及板间阴影为推演。
+    ratios: {rim: 0.027, bead: 0.022, petals: 13}
+  dashuifa_deer:
+    stage: 4
+    source: src_0001
+    view: [1134,882,1224,984]
+    note: 第十五幅的鹿身迎向前方，园方记一鹿。躯干、关节、蹄与额侧为比例推演。角端与出水点共用坐标。
+    ratios: {chest: 0.29, jaw: 0.314, hoof: 0.063, joint: 0.053, eye: 0.039, ear: 0.185, tail: 0.185, collar: 0.032}
+  dashuifa_hounds:
+    stage: 4
+    source: src_0001
+    view: [954,958,1138,1050]
+    note: 根据园方十犬及版画群像绘制。沿用各犬站位，犬首朝向池心。轮廓以细腰、前胸、跗部和弯尾概括，姿态非出土造像记录。
+    ratios: {shoulder: 0.174, rump: 0.233, waist: 0.257, stride: 0.074, paw: 0.051, ear: 0.115, tail: 0.235, eye: 0.031, collar: 0.029}
+  dashuifa_pool:
+    stage: 4
+    source: src_0001
+    view: [855,970,1506,1053]
+    note: 原图池沿可见重复的矩形分隔。以同一曲线上的嵌条和边石简示，避开未知水下构造。
+    ratios: {band: 0.164, ledge: 0.095, seam: 0.046, panels: 48}
+  dashuifa_side_pools:
+    stage: 4
+    source: src_0001
+    view: [32,1088,595,1245]
+    note: 沿原曲线内收做压边，断口不补。外缘被原画裁切的部分仍为推演。
+    ratios: {band: 0.18, ledge: 0.106, seam: 0.031, panels: 64}
+  dashuifa_garden:
+    stage: 4
+    source: src_0001
+    view: [436,233,937,1176]
+    note: 按图中层树、盆栽、后景树丛、甬道分格与界墙补外观。树种、叶色、枝叶密度和背景树位均为推演。
+    ratios: {panels: 11, flutes: 8, bay: 1.96, far_count: 7, far_height: 0.98, bank: 0.138, cluster: 7, blades: 10, edging: 0.09}
+  yuanyingguan_base:
+    stage: 4
+    source: src_0002
+    view: [764,946,1597,1262]
+    note: 十四幅前庭纵向方格和正门前踏步。仅在已登记的铺地范围内示意排砖，接缝走向、节点与级数由比例推演。
+    ratios: {cols: 18, rows: 17, joint: 0.045, rise: 0.49, steps: 3, width: 0.49, run: 0.77, course: 0.144}
+  yuanyingguan_facade:
+    stage: 4
+    source: src_0002
+    view: [604,316,1757,971]
+    note: 屋面脊肋、角楼圆窗、门窗格心、柱身和檐带分层按第十四幅。格数、瓦片、装饰截面和表面色彩均为推演，窗后无室内。
+    ratios: {rib: 0.028, ribs: 25, lattice: 6, rails: 10, reveal: 0.028, rose: 0.296, dentils: 23, rail: 0.036, leaf: 0.135, courses: 4, studs: 11, finial: 0.28, rosette: 8}
+  yuanyingguan_entry:
+    stage: 4
+    source: src_0002
+    view: [1010,505,1342,937]
+    note: 早期图像配合十四幅定位中央拱门及上方圆饰。图中可辨的对扇和卷纹用门钉与涡卷近似，未复原内部或补写铭文。
+    ratios: {mould: 0.023, rows: 5, columns: 4, ring: 0.063, rays: 12, relief: 0.134, plate: 0.216}
+  yuanyingguan_columns:
+    stage: 4
+    source: src_0002
+    view: [1010,672,1113,960]
+    note: 正面柱脚、柱头和卷叶带以圆线、竖棱近似。附加层在独立网格中，柱位和现状残高均不动。
+    ratios: {mould: 0.036, flutes: 14, rings: 4, leaf: 0.136, collar: 0.11}
+  yuanyingguan_rail:
+    stage: 4
+    source: src_0002
+    view: [713,1093,1633,1345]
+    note: 保留栏杆顶线，按第十四幅开空的连续瓶形栏柱做回转断面，弧梯沿原踏步布置。分段与纹样为推演。
+    ratios: {bays: 6, picket: 0.132, waist: 0.38, bead: 0.131, boss: 0.247, foot: 0.16, height: 0.29}
+  yuanyingguan_garden:
+    stage: 4
+    source: src_0002
+    view: [56,587,875,1126]
+    note: 院内小乔木及墙后树丛按图中轮廓模拟，树冠形态及枝叶疏密不作树种判定。
+    ratios: {cluster: 11, far_count: 5, far_height: 1.53, bank: 0.162, trunk: 0.062, branch: 0.032}
+  guanshuifa_screen:
+    stage: 4
+    source: src_0003
+    view: [772,531,1566,971]
+    note: 第十六幅五扇屏心的边框、结带与悬物按位置概括，不认定各件名物。中央石件原网格与 A 级尺寸保持不变。
+    ratios: {border: 0.038, border_inset: 0.048, knot: 0.21, cord: 0.015, spacing: 0.175, tassels: 3, leaf: 0.11, roundel: 0.071}
+  guanshuifa_top:
+    stage: 4
+    source: src_0003
+    view: [733,461,1580,682]
+    note: 沿折屏檐带增加垂饰和相连花叶，塔座、端柱和顶珠取第十六幅形象。线脚和造型细部按比例推演。
+    ratios: {studs: 7, garland: 0.48, pendant: 0.173, bead: 0.057, steps: 3, lip: 0.12, ring: 0.18}
+  guanshuifa_steps:
+    stage: 4
+    source: src_0003
+    view: [838,903,1502,1113]
+    note: 依第十六幅台栏上的重复花形和曲阶各层收口增加装饰。石阶与前坪接线沿用构图版。
+    ratios: {bays: 5, ball: 0.147, width: 0.075, frame: 0.081, relief: 0.20}
+  guanshuifa_throne:
+    stage: 4
+    source: src_0003
+    view: [952,619,1398,989]
+    note: 第十六幅中央座具可见敞口、圆饰、垂穗和两侧曲线。饰件名称、配色、木石或金属做法均未定。
+    ratios: {mould: 0.029, panel: 0.785, rays: 11, fringes: 13, crest: 0.195, scroll: 0.103, bead: 0.048, taper: 0.34, inset: 0.24}
+  guanshuifa_gates:
+    stage: 4
+    source: src_0003
+    view: [94,610,434,987]
+    note: 第十六幅与历史照片中的拱门、柱额、山花和圆纹用于定位。不开凿拱门内部。
+    ratios: {mould: 0.024, boss: 0.108, flutes: 4, shells: 6, rosettes: 3, cornice: 0.063, rose: 0.089}
+  guanshuifa_garden:
+    stage: 4
+    source: src_0003
+    view: [30,491,941,1314]
+    note: 依图中甬路嵌边及分块、层树、台前盆景及背景植被轮廓示意。具体树木和分格数按推演绘制。
+    ratios: {divisions: 13, edge: 0.048, inlay_centre: 0.886, inlay_depth: 0.382, inlay_width: 1.83, cross_width: 1.169, lines: 5, planters: 2, pot: 0.44, shrub: 0.492, far_count: 8, far_height: 0.935, cluster: 7, bank: 0.136, blades: 8}

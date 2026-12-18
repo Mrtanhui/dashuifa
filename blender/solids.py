@@ -30,6 +30,8 @@ class Group:
         self.b=self.get(name);self.r=NS(**self.model.get('ratios',{}))
         self.c=NS(**self.model.get('counts',{}));self.i=NS(**self.model.get('inferred_counts',{}))
         self.suffix='';self.meta={}
+        self.rich=self.model.get('surface_stage',0)>=4 and not self.ruin
+        self.d=NS(**self.model.get('detail',{}).get('ratios',{}))
     def get(self,name):return dimensions(self.cards[name]['model'])
     def remnant(self,name=None):
         assert self.ruin
@@ -89,7 +91,7 @@ class Group:
         self.stitch(rows,smooth=True)
     def orb(self,x,y,z,w,d,h,dome=False,n=None):
         # z at bottom. Domes have a flat base at the equator.
-        n=n or self.segments
+        n=n or (12 if self.rich and self.segments==20 and self.name.endswith('_garden') else self.segments)
         lon=range(n); lat=max(4,n//2)
         steps=[i/lat for i in range(0 if dome else 1,lat)]
         rows=[]
@@ -170,7 +172,13 @@ def layered_tree(g,a):
         x=s*abs(a.x)
         with g.pigment("bark"):g.cyl(x,a.y,0,a.w*r.stem,a.h)
         for i,(top,bottom,width) in enumerate(g.model['layers_h_h_width']):
-            with g.pigment("leaves" if i%2==0 else "hedge"):g.orb(x,a.y,a.h*bottom,a.w*width,a.d*width,a.h*(top-bottom),dome=i!=0)
+            tone="leaves" if i%2==0 else "hedge"
+            if g.rich:
+                from garden import canopy
+                canopy(g,x,a.y,a.h*bottom,a.w*width,a.d*width,a.h*(top-bottom),
+                       34 if g.segments>25 else 12,i+s,.48,tone,i!=0)
+            else:
+                with g.pigment(tone):g.orb(x,a.y,a.h*bottom,a.w*width,a.d*width,a.h*(top-bottom),dome=i!=0)
 
 def hipped(g,a,top,depth=None):
     g.loft(a.x,a.y+a.d/2,[(a.z,a.w,a.d),(a.top,a.w*top,a.d*(depth or top))])

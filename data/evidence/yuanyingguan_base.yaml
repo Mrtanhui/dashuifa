@@ -300,11 +300,31 @@ model:
     paving_lip: 0.012
     offset_behind_arch: 0.06
     layer: 0.17
-  surface_stage: 3
+  surface_stage: 4
   finish:
     level: D
     note: 石材的灰白底色、矿物细纹、铜色深浅、瓦面色泽和植物颜色为分辨材质所作的推演。无现场色卡或历史测色数据。开启仅看 A/B 时移除推演着色。
     base: court
+  detail:
+    level: D
+    uncertainty: 所有纹样厚度、弧度、重复数及物理着色为 D 级推演复原。外凸深度与纹样尺度按所列比例上下各三分之一试算。雕刻均可通过只看 A/B 隐藏。
+    stage: 4
+    source: src_0002
+    view:
+    - 764
+    - 946
+    - 1597
+    - 1262
+    note: 十四幅前庭纵向方格和正门前踏步。仅在已登记的铺地范围内示意排砖，接缝走向、节点与级数由比例推演。
+    ratios:
+      cols: 18
+      rows: 17
+      joint: 0.045
+      rise: 0.49
+      steps: 3
+      width: 0.49
+      run: 0.77
+      course: 0.144
   origin_xyz_yaw_deg:
   - 0
   - 13.92173

@@ -57,6 +57,25 @@
         ]
       ]
     },
+    "dashuifa_basins.ornament": {
+      "id": "dashuifa_basins",
+      "level": "D",
+      "plate": 15,
+      "xyz_min_max_m": [
+        [
+          -2.18526,
+          2.18526
+        ],
+        [
+          5.13764,
+          7.52324
+        ],
+        [
+          0.97573,
+          7.7118
+        ]
+      ]
+    },
     "dashuifa_crown": {
       "id": "dashuifa_crown",
       "level": "B",
@@ -105,12 +124,12 @@
           1.59204
         ],
         [
-          -1.14627,
-          1.14627
+          -1.18937,
+          1.14949
         ],
         [
           0.0,
-          2.99548
+          3.00942
         ]
       ]
     },
@@ -133,6 +152,25 @@
         ]
       ]
     },
+    "dashuifa_deer.figure": {
+      "id": "dashuifa_deer",
+      "level": "D",
+      "plate": 15,
+      "xyz_min_max_m": [
+        [
+          -0.4954,
+          0.4954
+        ],
+        [
+          -1.35053,
+          1.21858
+        ],
+        [
+          2.06049,
+          3.02445
+        ]
+      ]
+    },
     "dashuifa_garden": {
       "id": "dashuifa_garden",
       "level": "B",
@@ -152,22 +190,79 @@
         ]
       ]
     },
+    "dashuifa_garden.backdrop": {
+      "id": "dashuifa_garden",
+      "level": "D",
+      "plate": 15,
+      "xyz_min_max_m": [
+        [
+          -28.98334,
+          28.03526
+        ],
+        [
+          5.52593,
+          10.87373
+        ],
+        [
+          0.0,
+          9.79351
+        ]
+      ]
+    },
+    "dashuifa_garden.ornament": {
+      "id": "dashuifa_garden",
+      "level": "D",
+      "plate": 15,
+      "xyz_min_max_m": [
+        [
+          -29.95631,
+          29.95631
+        ],
+        [
+          -23.92554,
+          12.74075
+        ],
+        [
+          0.0,
+          18.24635
+        ]
+      ]
+    },
     "dashuifa_hounds": {
       "id": "dashuifa_hounds",
       "level": "C",
       "plate": 15,
       "xyz_min_max_m": [
         [
-          -5.76546,
-          5.76546
+          -5.80734,
+          5.80734
         ],
         [
-          -4.15293,
-          4.83969
+          -4.08031,
+          4.7454
         ],
         [
           0.21225,
-          1.31666
+          1.31777
+        ]
+      ]
+    },
+    "dashuifa_hounds.figure": {
+      "id": "dashuifa_hounds",
+      "level": "D",
+      "plate": 15,
+      "xyz_min_max_m": [
+        [
+          -6.07955,
+          6.10393
+        ],
+        [
+          -4.06965,
+          4.75899
+        ],
+        [
+          0.79221,
+          1.34284
         ]
       ]
     },
@@ -187,6 +282,25 @@
         [
           7.74576,
           8.8333
+        ]
+      ]
+    },
+    "dashuifa_lion.figure": {
+      "id": "dashuifa_lion",
+      "level": "D",
+      "plate": 15,
+      "xyz_min_max_m": [
+        [
+          -0.71891,
+          0.71891
+        ],
+        [
+          6.51684,
+          7.24983
+        ],
+        [
+          7.59246,
+          8.95615
         ]
       ]
     },
@@ -247,6 +361,25 @@
         ]
       ]
     },
+    "dashuifa_pool.ornament": {
+      "id": "dashuifa_pool",
+      "level": "D",
+      "plate": 15,
+      "xyz_min_max_m": [
+        [
+          -11.25344,
+          11.25344
+        ],
+        [
+          -7.45849,
+          7.21537
+        ],
+        [
+          0.06216,
+          0.39342
+        ]
+      ]
+    },
     "dashuifa_side_pools": {
       "id": "dashuifa_side_pools",
       "level": "B",
@@ -263,6 +396,25 @@
         [
           0.0,
           0.40677
+        ]
+      ]
+    },
+    "dashuifa_side_pools.ornament": {
+      "id": "dashuifa_side_pools",
+      "level": "D",
+      "plate": 15,
+      "xyz_min_max_m": [
+        [
+          -27.81151,
+          27.81151
+        ],
+        [
+          -18.80634,
+          -2.79964
+        ],
+        [
+          0.07322,
+          0.42402
         ]
       ]
     },
@@ -348,15 +500,15 @@
       "plate": 15,
       "xyz_min_max_m": [
         [
-          -7.55137,
-          7.55137
+          -12.30366,
+          12.30366
         ],
         [
           6.73335,
-          7.08791
+          8.13507
         ],
         [
-          2.55896,
+          1.52222,
           9.42192
         ]
       ]
@@ -372,11 +524,49 @@
         ],
         [
           -34.73691,
-          -22.98302
+          -22.94241
         ],
         [
           0.0,
           5.44695
+        ]
+      ]
+    },
+    "guanshuifa_garden.backdrop": {
+      "id": "guanshuifa_garden",
+      "level": "D",
+      "plate": 16,
+      "xyz_min_max_m": [
+        [
+          -15.15497,
+          15.06745
+        ],
+        [
+          -38.39611,
+          -34.41556
+        ],
+        [
+          0.0,
+          5.471
+        ]
+      ]
+    },
+    "guanshuifa_garden.ornament": {
+      "id": "guanshuifa_garden",
+      "level": "D",
+      "plate": 16,
+      "xyz_min_max_m": [
+        [
+          -8.5489,
+          8.53505
+        ],
+        [
+          -33.56305,
+          -22.99542
+        ],
+        [
+          0.0,
+          5.29391
         ]
       ]
     },
@@ -399,6 +589,25 @@
         ]
       ]
     },
+    "guanshuifa_gates.ornament": {
+      "id": "guanshuifa_gates",
+      "level": "D",
+      "plate": 16,
+      "xyz_min_max_m": [
+        [
+          -11.86294,
+          11.86294
+        ],
+        [
+          -32.65999,
+          -30.62332
+        ],
+        [
+          0.0,
+          4.27788
+        ]
+      ]
+    },
     "guanshuifa_screen": {
       "id": "guanshuifa_screen",
       "level": "A",
@@ -415,6 +624,25 @@
         [
           0.0,
           4.96912
+        ]
+      ]
+    },
+    "guanshuifa_screen.ornament": {
+      "id": "guanshuifa_screen",
+      "level": "D",
+      "plate": 16,
+      "xyz_min_max_m": [
+        [
+          -4.10472,
+          4.10472
+        ],
+        [
+          -32.17624,
+          -30.58458
+        ],
+        [
+          1.14693,
+          4.57034
         ]
       ]
     },
@@ -437,22 +665,60 @@
         ]
       ]
     },
+    "guanshuifa_steps.ornament": {
+      "id": "guanshuifa_steps",
+      "level": "D",
+      "plate": 16,
+      "xyz_min_max_m": [
+        [
+          -3.21855,
+          3.21855
+        ],
+        [
+          -30.01937,
+          -29.78228
+        ],
+        [
+          0.78357,
+          1.47116
+        ]
+      ]
+    },
     "guanshuifa_throne": {
       "id": "guanshuifa_throne",
       "level": "B",
       "plate": 16,
       "xyz_min_max_m": [
         [
-          -1.02761,
-          1.02761
+          -0.93512,
+          0.93513
         ],
         [
-          -31.09377,
-          -29.80843
+          -31.08574,
+          -29.80188
         ],
         [
           0.64192,
           3.71598
+        ]
+      ]
+    },
+    "guanshuifa_throne.ornament": {
+      "id": "guanshuifa_throne",
+      "level": "D",
+      "plate": 16,
+      "xyz_min_max_m": [
+        [
+          -0.98673,
+          0.98673
+        ],
+        [
+          -31.12118,
+          -29.77326
+        ],
+        [
+          0.7641,
+          3.8626
         ]
       ]
     },
@@ -494,6 +760,25 @@
         ]
       ]
     },
+    "guanshuifa_top.ornament": {
+      "id": "guanshuifa_top",
+      "level": "D",
+      "plate": 16,
+      "xyz_min_max_m": [
+        [
+          -5.83314,
+          5.83314
+        ],
+        [
+          -32.20021,
+          -30.42448
+        ],
+        [
+          1.21651,
+          5.85094
+        ]
+      ]
+    },
     "yuanyingguan_base": {
       "id": "yuanyingguan_base",
       "level": "A",
@@ -510,6 +795,25 @@
         [
           0.0,
           6.57906
+        ]
+      ]
+    },
+    "yuanyingguan_base.ornament": {
+      "id": "yuanyingguan_base",
+      "level": "D",
+      "plate": 14,
+      "xyz_min_max_m": [
+        [
+          -20.07483,
+          20.07483
+        ],
+        [
+          12.01087,
+          46.66951
+        ],
+        [
+          4.50428,
+          6.62471
         ]
       ]
     },
@@ -532,6 +836,25 @@
         ]
       ]
     },
+    "yuanyingguan_columns.ornament": {
+      "id": "yuanyingguan_columns",
+      "level": "D",
+      "plate": 14,
+      "xyz_min_max_m": [
+        [
+          -4.55742,
+          4.55742
+        ],
+        [
+          27.70133,
+          29.73841
+        ],
+        [
+          5.51233,
+          11.49241
+        ]
+      ]
+    },
     "yuanyingguan_entry": {
       "id": "yuanyingguan_entry",
       "level": "B",
@@ -548,6 +871,25 @@
         [
           5.47419,
           16.84437
+        ]
+      ]
+    },
+    "yuanyingguan_entry.ornament": {
+      "id": "yuanyingguan_entry",
+      "level": "D",
+      "plate": 14,
+      "xyz_min_max_m": [
+        [
+          -1.95391,
+          1.95391
+        ],
+        [
+          28.18805,
+          29.7246
+        ],
+        [
+          5.47419,
+          17.04854
         ]
       ]
     },
@@ -570,22 +912,79 @@
         ]
       ]
     },
+    "yuanyingguan_facade.ornament": {
+      "id": "yuanyingguan_facade",
+      "level": "D",
+      "plate": 14,
+      "xyz_min_max_m": [
+        [
+          -15.11098,
+          15.11098
+        ],
+        [
+          25.20438,
+          49.09362
+        ],
+        [
+          5.23013,
+          21.86147
+        ]
+      ]
+    },
     "yuanyingguan_garden": {
       "id": "yuanyingguan_garden",
       "level": "B",
       "plate": 14,
       "xyz_min_max_m": [
         [
-          -17.78465,
-          17.78465
+          -17.68014,
+          17.72479
         ],
         [
-          16.59406,
-          22.87714
+          16.60119,
+          22.87009
         ],
         [
           4.50428,
           10.14823
+        ]
+      ]
+    },
+    "yuanyingguan_garden.backdrop": {
+      "id": "yuanyingguan_garden",
+      "level": "D",
+      "plate": 14,
+      "xyz_min_max_m": [
+        [
+          -30.2022,
+          30.75149
+        ],
+        [
+          16.36477,
+          39.71796
+        ],
+        [
+          0.0,
+          13.29511
+        ]
+      ]
+    },
+    "yuanyingguan_garden.ornament": {
+      "id": "yuanyingguan_garden",
+      "level": "D",
+      "plate": 14,
+      "xyz_min_max_m": [
+        [
+          -18.05,
+          17.96208
+        ],
+        [
+          16.43857,
+          23.16113
+        ],
+        [
+          5.7595,
+          10.18445
         ]
       ]
     },
@@ -605,6 +1004,25 @@
         [
           0.0,
           6.3414
+        ]
+      ]
+    },
+    "yuanyingguan_rail.ornament": {
+      "id": "yuanyingguan_rail",
+      "level": "D",
+      "plate": 14,
+      "xyz_min_max_m": [
+        [
+          -17.93531,
+          17.93531
+        ],
+        [
+          7.61057,
+          13.74153
+        ],
+        [
+          3.60772,
+          6.9377
         ]
       ]
     }

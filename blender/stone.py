@@ -84,4 +84,37 @@ def pbr(key,procedural):
     bump.inputs['Distance'].default_value=tuning['relief']
     link(fine,bump.inputs['Height'])
     link(bump.outputs['Normal'],bsdf.inputs['Normal'])
+    if key=='ground' and 'foliage' in tuning:
+        # Only the planted areas use the green-dominant swatches in this family.
+        channels=new('SeparateColor',-930,1000)
+        link(col.outputs['Color'],channels.inputs[0])
+        mask=new('Math',-680,1000)
+        mask.operation='GREATER_THAN'
+        link(channels.outputs[1],mask.inputs[0])
+        link(channels.outputs[0],mask.inputs[1])
+        leaf=noise(-1240,790,tuning['foliage'],3.5,.29,coord.outputs['Position'])
+        shade=new('ValToRGB',-930,780)
+        ramp=shade.color_ramp
+        ramp.interpolation='EASE'
+        ramp.elements[0].position=.337
+        ramp.elements[0].color=(.43,.51,.50,1)
+        ramp.elements[1].position=.667
+        ramp.elements[1].color=(1.98,1.67,1.12,1)
+        link(leaf,shade.inputs[0])
+        color=new('MixRGB',-520,600)
+        color.blend_type='MULTIPLY'
+        color.inputs[0].default_value=1
+        link(col.outputs['Color'],color.inputs[1])
+        link(shade.outputs[0],color.inputs[2])
+        final=new('MixRGB',-55,567)
+        link(mask.outputs[0],final.inputs[0])
+        link(tint.outputs[0],final.inputs[1])
+        link(color.outputs[0],final.inputs[2])
+        link(final.outputs[0],bsdf.inputs['Base Color'])
+        detail=new('Bump',-75,-330)
+        detail.inputs['Distance'].default_value=tuning['twig']
+        link(mask.outputs[0],detail.inputs['Strength'])
+        link(leaf,detail.inputs['Height'])
+        link(bump.outputs[0],detail.inputs['Normal'])
+        link(detail.outputs[0],bsdf.inputs['Normal'])
     return mat
