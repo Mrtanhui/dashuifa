@@ -43,7 +43,7 @@ unresolved: 喷管数、环列间距、真实水柱高度和压力。
 conflicts:
 - ../conflicts.md#jets
 - ../conflicts.md#pools
-status: massing_review
+status: exterior_review
 verification_status: 未校验
 model:
   plate: 15
@@ -108,6 +108,7 @@ model:
     lobes: 8
   ruin_level: D
   ruin_note: 侧池轮廓用于表示遗址相对位置，断口和石段归属无法核定。
+  surface_stage: 1
   profile_fit:
     level: D
     source: src_0001

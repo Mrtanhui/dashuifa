@@ -38,7 +38,7 @@ confidence_scope: 形制依据，不覆盖数量争议与尺寸推演
 unresolved: 与大水法植物的对应关系和原始边界。
 conflicts: []
 verification_status: 未校验
-status: massing_review
+status: exterior_review
 model:
   plate: 16
   reference_part: 侧列单株层树
@@ -293,6 +293,7 @@ model:
   - - 947
     - 1049
     - 266
+  surface_stage: 1
   origin_xyz_yaw_deg:
   - 0
   - -31.27677

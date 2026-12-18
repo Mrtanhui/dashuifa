@@ -44,7 +44,7 @@ confidence_scope: 仅评估所述形制，不含绝对尺寸及未知部分
 unresolved: 逐层边长、塔顶细节与支承。
 conflicts:
 - ../conflicts.md#jets
-status: massing_review
+status: exterior_review
 verification_status: 未校验
 model:
   plate: 15
@@ -131,6 +131,25 @@ model:
   counts:
     towers: 2
     tiers: 13
+  surface_stage: 1
+  detail:
+    level: D
+    uncertainty: 所有纹样厚度、弧度、重复数及物理着色为 D 级推演复原。外凸深度与纹样尺度按所列比例上下各三分之一试算。雕刻均可通过只看 A/B 隐藏。
+    source: src_0001
+    view:
+    - 181
+    - 510
+    - 397
+    - 1115
+    note: 以第15幅两塔台座外框、方塔各级压边及小龛式雕面为依据。十三层沿用塔卡，重复纹样、背面和凸度为推演。暗部不推为内部孔洞。
+    ratios:
+      bead: 0.019
+      frame: 0.75
+      sill: 0.14
+      shell: 0.165
+      upper_motif: 0.61
+      relief: 0.042
+      apex_spokes: 8
   origin_xyz_yaw_deg:
   - 0
   - -10.80299

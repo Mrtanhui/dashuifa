@@ -1,6 +1,6 @@
 # 大水法重生
 
-**[打开白模审阅页](docs/white-model.html)**　[第 15 幅 50% 叠图](docs/compare/15-overlay.png)　[三幅并排比较](docs/compare/README.md)　[第 15 幅轮廓复核](docs/compare/15-edges.jpg)　[尺寸与误差](docs/dimensions.md)　[技术复核](docs/review-checks.md)
+**[打开当前模型](docs/model.html)**　[通过版白模](docs/white-model.html)　[第 15 幅 50% 叠图](docs/compare/15-overlay.png)　[三幅并排比较](docs/compare/README.md)　[第 15 幅轮廓复核](docs/compare/15-edges.jpg)　[尺寸与误差](docs/dimensions.md)　[技术复核](docs/review-checks.md)
 
 [Cloudflare Pages](https://dashuifa.pages.dev/) · [GitHub Pages](https://mrtanhui.github.io/dashuifa/) · [构图复审](docs/review-composition.md) · [两轮调整](docs/composition-iterations.md) · [来源和许可](docs/sources_report.md)
 
@@ -11,6 +11,8 @@
 从左到右为 Cloudflare Pages、GitHub Pages。手机可在微信内长按识别。
 
 ## 审阅构图
+
+网页的复原版加入了中央石券与双塔的外观纹饰。第 15 幅可读到的框线、卷饰和重叠压边用于确定纹样所在区域，精确曲率、花瓣数量、浮雕厚度按 D 级处理，见[比例与依据](data/calibration/surface.yaml)。以下步骤也适用于留档白模。
 
 直接在浏览器打开 `docs/white-model.html`，不需要安装或启动服务器。审阅用的移动模型、版画和渲染已内嵌。来源链接需要联网。
 

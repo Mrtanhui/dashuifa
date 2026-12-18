@@ -8,7 +8,7 @@ import sys, json, math, hashlib
 BL=Path(__file__).resolve().parent
 ROOT=BL.parent
 sys.path.insert(0,str(BL))
-import fountain,palace,screen
+import fountain,palace,screen,carving
 from solids import Group
 
 DATA=ROOT/'data'; CACHE=ROOT/'.build'
@@ -67,7 +67,7 @@ for i,key in enumerate(('15','14','16')):
     cameras.append(c)
 s.camera=next(obj for obj in s.objects if obj.type=='CAMERA' and obj['plate']==15)
 s.render.resolution_x,s.render.resolution_y=cameras[0]['image_size']
-scene={'schema_version':'0.3','site_id':'dashuifa','status':'white_mass_review','units':'metres',
+scene={'schema_version':'0.3','site_id':'dashuifa','status':'exterior_review','surface_stage':next(iter(cards.values()))['model']['surface_stage'],'units':'metres',
     'basis':'Blender X east, local Y along axis towards Yuanyingguan, Z up. glTF X, Z, -Y. Row-major matrices.',
     'models':{},'components':[],'cameras':cameras,'clues':[],'omitted':['dashuifa_curled_animals'],
     'plate_visibility':'Narrative views isolate the group in the corresponding plate. All groups share one site coordinate frame.',
@@ -127,6 +127,8 @@ def build(mode,quality):
         module={15:fountain,14:palace,16:screen}[group.plate]
         getattr(module,name)(group)
         group.stamp()
+        if not group.ruin and group.model.get('detail'):
+            carving.add(group)
     bpy.context.view_layer.update()
     objs=[o for o in s.objects if o.type=='MESH']
     for obj in objs: obj.select_set(True)

@@ -21,5 +21,5 @@ html=html.replace(/<script type="module" crossorigin src="\.\/(assets\/[^"]+)"><
 assert(!html.includes('="./assets/')&&html.includes('window.__FILES__='))
 const size=Buffer.byteLength(html)
 assert(size<8_000_000)
-write('../docs/white-model.html',html)
-console.log('离线白模已嵌入',Object.keys(embedded).length,'项资源，',size,'bytes')
+write('../docs/model.html',html)
+console.log('离线模型已嵌入',Object.keys(embedded).length,'项资源，',size,'bytes')

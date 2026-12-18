@@ -1,6 +1,6 @@
 # 构件尺寸与误差登记
 
-[白模审阅](white-model.html) · [标定方法](methodology.md) · [可筛选 CSV](../data/calibration/dimensions.csv) · [原始读数](../data/calibration/massing.yaml) · [冲突处理](../data/conflicts.md)
+[模型审阅](model.html) · [标定方法](methodology.md) · [可筛选 CSV](../data/calibration/dimensions.csv) · [原始读数](../data/calibration/massing.yaml) · [冲突处理](../data/conflicts.md)
 
 本版用 24 组构件卡、71 个控制框共 213 个宽高深参数。A 实物读数 3 个，B 级图像推导 139 个，D 级推演复原 71 个。另列 19 个现状照片比例换算量，及铜管内圈高度和四个半径。形制、构件数量和尺寸分别判级。
 

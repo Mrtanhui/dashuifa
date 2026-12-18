@@ -16,10 +16,10 @@ def check():
     rows={r['id']:r for r in map(json.loads,(DATA/'sources.jsonl').read_text().splitlines())}
     src=read(DATA/'scene.json')
     web=read(ROOT/'web/src/content.json')
-    assert src['status']=='white_mass_review' and src['units']=='metres'
+    assert src['status']=='exterior_review' and src['units']=='metres'
     controls=get('observations')
     evidence={p.stem:yaml.safe_load(p.read_text()) for p in (DATA/'evidence').glob('*.yaml')}
-    active={k:c for k,c in evidence.items() if c.get('status')=='massing_review'}
+    active={k:c for k,c in evidence.items() if c.get('status')=='exterior_review'}
     assert set(src['omitted'])==set(evidence)-set(active)=={'dashuifa_curled_animals'}
     assert set(active)==set(web['cards'])==set(src['audit']['high/restored']['ids'])
     scenes={a['evidence_id']:a for a in src['components']}
@@ -91,7 +91,7 @@ def check():
     checks['markers_on_plane']=audit['restored']['markers_on_plane']
     checks['solids']={k:a['solids'] for k,a in audit.items()}
     checks['detached_groups']=sum(len(a['detached_groups']) for a in audit.values())
-    assert checks['standalone']==(DOC/'white-model.html').stat().st_size
+    assert checks['standalone']==(DOC/'model.html').stat().st_size
     checks.update(records=len(rows),cards=len(evidence),modelled=len(active),boxes=boxes,levels=dict(levels))
     checks['images']={}
     for c in src['cameras']:

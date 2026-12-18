@@ -39,7 +39,7 @@ confidence: 0.9
 confidence_scope: 仅评估所述形制，不含绝对尺寸及未知部分
 unresolved: 单级实高、原铺装与历次修缮的分界。
 conflicts: []
-status: massing_review
+status: exterior_review
 verification_status: 未校验
 model:
   plate: 16
@@ -183,6 +183,7 @@ model:
     infill: 0.55
   inferred_counts:
     risers: 5
+  surface_stage: 1
   origin_xyz_yaw_deg:
   - 0
   - -31.27677

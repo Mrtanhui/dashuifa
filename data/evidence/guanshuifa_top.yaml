@@ -43,7 +43,7 @@ unresolved: 现存方塔形石件是否与图中装饰一一对应，顶部连�
 conflicts:
 - ../conflicts.md#photo
 - ../conflicts.md#remnants
-status: massing_review
+status: exterior_review
 verification_status: 未校验
 model:
   plate: 16
@@ -209,6 +209,7 @@ model:
     cap: 0.25
     foot: 0.23
     found: 0.92
+  surface_stage: 1
   additional_dimensions:
     左尖塔至邻近端柱横距:
       label: 左尖塔至邻近端柱横距

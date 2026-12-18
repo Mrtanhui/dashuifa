@@ -41,7 +41,7 @@ confidence: 0.55
 confidence_scope: 仅评估所述形制，不含绝对尺寸及未知部分
 unresolved: 兽面细节、口径、衬套与出水角。
 conflicts: []
-status: massing_review
+status: exterior_review
 verification_status: 未校验
 model:
   plate: 15
@@ -88,6 +88,7 @@ model:
   - src_0048
   ratios:
     offset: 0.08
+  surface_stage: 1
   origin_xyz_yaw_deg:
   - 0
   - -10.80299

@@ -67,7 +67,7 @@ export function card(id:string,meshLevel?:string,dir?:()=>void){
 }
 export function directory(active:Camera){
   const groups=[active,...cameras.filter(c=>c.plate!==active.plate)]
-  dialog('构件依据','<p>复原白模共 '+Object.keys(cards).length+' 组构件。字母表示形制的主要依据，点开可按宽、高、深分别核对尺寸来源。</p>'+
+  dialog('构件依据','<p>复原模型共 '+Object.keys(cards).length+' 组构件。字母表示形制的主要依据，点开可按宽、高、深分别核对尺寸来源。</p>'+
     groups.map(cam=>'<h3>'+cam.name+'</h3>'+Object.entries(cards).filter(([,c])=>c.plate===cam.plate)
       .map(([id,c])=>'<button class="item" data-card="'+id+'">'+badge(c.level)+clean(c.name)+(id==='dashuifa_outlets'?'<small>外形 D</small>':'')+'<i>'+icon('chevron')+'</i></button>').join('')).join('')+
       '<p class="meta">卷尾铜兽缺少可靠定形和定位，留在证据库，未生成网格。</p>')
@@ -98,7 +98,7 @@ export function method(cam:Camera){
     '<details><summary>相机假设与八点偏差</summary><p>'+clean(cam.focus_reason)+' 焦距试算 '+range(cam.focus_range)+' 像素。主点取轴线与地平线交点向右下各约两像素，避免单点求解退化。</p>'+
     '<table><thead><tr><th>位置</th><th>原图像素</th><th>偏差 / 幅宽</th></tr></thead><tbody>'+
     a.landmarks.map(m=>'<tr><td>'+m.label+'</td><td>'+m.target.join(', ')+'</td><td>'+deviation(m.error_px)+'</td></tr>').join('')+'</tbody></table></details>'+
-    '<p>复原白模八点投影的均方根偏差为 <strong>'+deviation(a.rms_px)+'</strong>，最大 '+deviation(a.max_px)+'。取点参与了构图，不能据此判断实物尺寸精度。</p>'+edgeReport+
+    '<p>复原模型八点投影的均方根偏差为 <strong>'+deviation(a.rms_px)+'</strong>，最大 '+deviation(a.max_px)+'。取点参与了构图，不能据此判断实物尺寸精度。</p>'+edgeReport+
     '<p class="notice">'+badge(r.level)+'　'+clean(r.label)+'约 '+fixed(r.metres)+' 米。试算范围 '+range(r.scenario_m)+' 米。'+(r.level==='D'?'按图转接，属 D 级推演复原。':'采用公开的实物数字。')+'</p>'+
     '<h3>三幅图怎样统一尺度</h3>'+
     '<p>'+link('src_0043','颜家珍《中国园林的瑰宝——圆明园》第 64 页')+'记载中央屏心宽 1.14、高 2.20、深 0.63 米。暂按 ±0.05、±0.10、±0.06 米试算。第十六幅以这块石件的宽度为标尺。</p>'+

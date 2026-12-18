@@ -40,7 +40,7 @@ confidence_scope: 仅评估所述形制，不含绝对尺寸及未知部分
 unresolved: 照片对应哪一侧、两门饰纹是否一致与背面几何。
 conflicts:
 - ../conflicts.md#photo
-status: massing_review
+status: exterior_review
 verification_status: 未校验
 model:
   plate: 16
@@ -138,6 +138,7 @@ model:
     start: 0.84
   inferred_counts:
     risers: 8
+  surface_stage: 1
   origin_xyz_yaw_deg:
   - 0
   - -31.27677

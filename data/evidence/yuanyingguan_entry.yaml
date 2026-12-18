@@ -42,7 +42,7 @@ confidence_scope: 仅评估所述形制，不含绝对尺寸及未知部分
 unresolved: 顶部消失时间及圆饰背部构造。
 conflicts:
 - ../conflicts.md#photo
-status: massing_review
+status: exterior_review
 verification_status: 未校验
 model:
   plate: 14
@@ -150,6 +150,7 @@ model:
     mount: 0.21
     shoulder: 0.33
     top: 0.94
+  surface_stage: 1
   origin_xyz_yaw_deg:
   - 0
   - 13.92173

@@ -9,7 +9,7 @@ if(existsSync(home))process.env.PLAYWRIGHT_BROWSERS_PATH=home
 const {webkit}=await import('playwright')
 const reportFile='../.build/model-tests.json'
 const report=JSON.parse(readFileSync(reportFile,'utf8'))
-const url=pathToFileURL(resolve('../docs/white-model.html')).href
+const url=pathToFileURL(resolve('../docs/model.html')).href
 const browser=await webkit.launch()
 const results={version:browser.version(),screens:[]}
 mkdirSync('../.build/qa',{recursive:true})
@@ -81,7 +81,7 @@ async function exercise(width,height){
     await assertFrame(50,'远瀛观正面')
     if(state==='ready'){
       await page.waitForSelector('#canvas[data-drawn]',{state:'attached'})
-      assert.equal(await el('canvas').getAttribute('data-nodes'),'36')
+      assert.equal(await el('canvas').getAttribute('data-nodes'),String(report.states['mobile/restored'].meshes+report.states['mobile/ruins'].meshes))
       await page.locator('#colors + .track').click()
       assert(await el('legend').isVisible())
       await click('whole')

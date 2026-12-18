@@ -44,7 +44,7 @@ unresolved: 分圈、材质、是否按座计及外露高度未核。
 conflicts:
 - ../conflicts.md#jets
 verification_status: 未校验
-status: massing_review
+status: exterior_review
 model:
   plate: 15
   reference_part: 外圈单根铜管的外部占位
@@ -129,6 +129,7 @@ model:
   inferred_counts:
     inner: 8
     outer: 36
+  surface_stage: 1
   additional_dimensions:
     内圈外露高:
       metres: 0.83781

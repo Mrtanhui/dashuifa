@@ -60,7 +60,7 @@ try {
       rect(pair,0,0,pair.canvas.width,pair.canvas.height,paper)
       word(pair,'第 '+plate+' 幅   /   '+d.name+'正面',ext,67,39,ink,serif,600)
       word(pair,'1786    清宫西洋楼铜版画',ext,116,25,muted,sans)
-      word(pair,'复原白模    /    同机位渲染',ext+pw+gap,67,39,ink,serif,600)
+      word(pair,'复原模型    /    同机位渲染',ext+pw+gap,67,39,ink,serif,600)
       word(pair,'外部体量    ·    含 D 级推演复原',ext+pw+gap,116,25,muted,sans)
       pair.drawImage(a,ext,142,pw,ph)
       pair.drawImage(b,ext+pw+gap,142,pw,ph)

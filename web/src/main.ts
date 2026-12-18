@@ -72,12 +72,12 @@ function unlock(){
 }
 function changeState(keepPlate=false){
   render.src=pic(camera.plate,f.mode)
-  render.alt=titles[camera.plate]+(f.mode==='ruins'?' · 残迹白模':' · 复原白模')
+  render.alt=titles[camera.plate]+(f.mode==='ruins'?' · 残迹模型':' · 复原模型')
   if(!keepPlate&&pct()===100)blend(0)
   update()
 }
 const notes:Record<number,[string,string,string]>={
-  15:['记载分歧','喷水铜管有 44 根和 88 根两种记载。白模暂依园方说明，<strong>每塔取 44 根</strong>。','查看两种记载'],
+  15:['记载分歧','喷水铜管有 44 根和 88 根两种记载。模型暂依园方说明，<strong>每塔取 44 根</strong>。','查看两种记载'],
   14:['尺度待核','远瀛观正面轮廓取自第十四幅。庭院宽度约 <strong>'+cameras[1].reference.metres.toFixed(2)+' 米</strong>，由地图与示意图转接，属 D 级推演复原。','查看尺度依据'],
   16:['实物标尺','观水法以中央石屏为标尺。文献记载屏心宽 <strong>'+cameras[2].reference.metres.toFixed(2)+' 米</strong>，指中间一件，不含台座。','查看石屏依据'],
 }
@@ -148,7 +148,7 @@ function fallback(){
   viewer=undefined
   f.only=f.colored=false
   get('canvas').hidden=true
-  get('gesture').textContent='三维暂不可用 · 可切换白模和叠图'
+  get('gesture').textContent='三维暂不可用 · 可切换模型和叠图'
   document.body.dataset.state='flat'
   position(false,pct())
 }

@@ -40,7 +40,7 @@ confidence_scope: 仅评估所述形制，不含绝对尺寸及未知部分
 unresolved: 栏板厚度、榫接及消失段做法。
 conflicts:
 - ../conflicts.md#plans
-status: massing_review
+status: exterior_review
 verification_status: 未校验
 model:
   plate: 14
@@ -182,6 +182,7 @@ model:
     - -2.47976
     - 0.0
   stair_rule: D 级。引栏各点取图上横纵坐标，以翼栏高乘 curve_rise 和第三列的相对标高，用本幅相机射线与该水平面相交。梯口落在上层庭面。进深、栏高及画外段按 ±1/3 试算。
+  surface_stage: 1
   origin_xyz_yaw_deg:
   - 0
   - 13.92173

@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#f8f7f2">
   <meta name="robots" content="noindex,nofollow">
   <link rel="icon" href="data:,">
-  <title>大水法重生 · 白模审阅</title>
+  <title>大水法重生 · 构图对照</title>
 </head>
 <body>
   <header>
@@ -31,14 +31,14 @@
         <div class="caption"><span class="sealmark"></span><span id="series">西洋楼铜版画 · 第十五幅</span></div>
         <h1 id="title">大水法正面</h1>
       </div>
-      <div class="status"><span>白模审阅</span><small id="scope">含 D 级推演复原</small></div>
+      <div class="status"><span>构图对照</span><small id="scope">含 D 级推演复原</small></div>
     </section>
-    <section id="studio" aria-label="白模与铜版画对照">
+    <section id="studio" aria-label="模型与铜版画对照">
       <div class="frame-wrap">
         <div id="frame">
           <div id="sheet">
           <canvas id="canvas" aria-hidden="true"></canvas>
-          <img id="render" alt="白模同机位渲染图" draggable="false">
+          <img id="render" alt="模型同机位渲染图" draggable="false">
           <img id="plate" alt="清宫西洋楼铜版画" draggable="false">
           </div>
           <div id="surface" tabindex="0" role="group" aria-label="模型视窗。可拖动、双指缩放并点选构件，方向键旋转，加减键缩放，Home 恢复机位。"></div>
@@ -46,7 +46,7 @@
         </div>
         <div class="floating">
           <div role="group" aria-label="模型状态" class="states">
-            <button id="restored" aria-pressed="true">复原白模</button>
+            <button id="restored" aria-pressed="true">复原模型</button>
             <button id="ruins" aria-pressed="false">现状残迹</button>
           </div>
           <div id="zoomTools" role="group" aria-label="同机位同步缩放">
@@ -67,7 +67,7 @@
           <output id="percentage" for="opacity">0%</output>
         </div>
         <div class="slider">
-          <button id="modelOnly" aria-label="只看白模">白模</button>
+          <button id="modelOnly" aria-label="只看模型">模型</button>
           <input id="opacity" aria-label="铜版画透明度" type="range" min="0" max="100" value="0" step="1">
           <button id="plateOnly" aria-label="只看铜版画">铜版画</button>
         </div>
@@ -110,7 +110,7 @@
     </div>
     <div id="panelText"></div>
   </dialog>
-  <noscript>请允许 JavaScript，以查看白模和原图叠加。</noscript>
+  <noscript>请允许 JavaScript，以查看模型和原图叠加。</noscript>
   <script type="module" src="./src/main.ts"></script>
 </body>
 </html>

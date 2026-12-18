@@ -29,7 +29,7 @@ for(const path of files){
 }
 assert(roots.every(path=>files.includes(path)))
 const bytes=files.reduce((a,f)=>a+stat('dist/'+f).size,0)
-const pageBytes=stat('../docs/white-model.html').size
+const pageBytes=stat('../docs/model.html').size
 assert(bytes<8000000&&pageBytes<8000000)
 assert.deepEqual(meta.cameras.map(c=>c.plate),[15,14,16])
 assert.deepEqual(Object.keys(materials.cards).sort(),meta.components.map(c=>c.evidence_id).sort())
@@ -108,18 +108,19 @@ for(const tier of ['high','mobile']){
         assert.equal(actual,44)
         outlets.push(actual)
       }
-      if(id==='dashuifa_towers'){
+      if(o.userData.inferred_relief)assert.equal(grade,'D')
+      if(id==='dashuifa_towers'&&!o.userData.inferred_relief){
         assert.equal(o.userData.tier_count,13)
         towerAxes.push(new Box3().setFromObject(o,true).getCenter(new Vector3()).x)
       }
-      if(id==='guanshuifa_screen'){
+      if(id==='guanshuifa_screen'&&!o.userData.inferred_relief){
         const central=card.boxes.central
         const standard=new Vector3(central.width_m,central.height_m,central.depth_m)
         const matches=islands(o).filter(b=>Math.abs(b.getCenter(new Vector3()).x)<.0001&&b.getSize(new Vector3()).distanceTo(standard)<.0001)
         assert.equal(matches.length,1,'Could not identify the single centre screen '+key)
         anchors.stone_whd_m=matches[0].getSize(new Vector3()).toArray().map(measured)
       }
-      if(id==='yuanyingguan_base'&&mode==='restored'){
+      if(id==='yuanyingguan_base'&&mode==='restored'&&!o.userData.inferred_relief){
         const centers=islands(o).map(b=>b.getCenter(new Vector3()).x)
         anchors.court_axis_m=measured(Math.max(...centers)-Math.min(...centers))
         assert(Math.abs(anchors.court_axis_m-card.boxes.outer.width_m)<.0001)
@@ -170,7 +171,7 @@ async function checkBrowser(){
   const {chromium}=await import('playwright')
   const browser=await chromium.launch({args:['--enable-unsafe-swiftshader']})
   const dist=resolve('dist')
-  const standalone=pathToFileURL(resolve('../docs/white-model.html')).href
+  const standalone=pathToFileURL(resolve('../docs/model.html')).href
   const mime={'.html':'text/html','.css':'text/css','.js':'text/javascript','.glb':'model/gltf-binary','.webp':'image/webp'}
   const directory='../.build/qa'
   mkdir(directory,{recursive:true})
@@ -247,7 +248,7 @@ async function checkBrowser(){
         assert(await p.locator('#render').isVisible())
         await click('#directory');assert.equal(await p.locator('.item').count(),24);await close()
       }else{
-        assert.equal(Number(await attr('nodes')),36)
+        assert.equal(Number(await attr('nodes')),meta.audit['mobile/restored'].meshes+meta.audit['mobile/ruins'].meshes)
         for(const [i,c] of meta.cameras.entries()){
           await click('#view'+(i+1))
           await click('#restored')

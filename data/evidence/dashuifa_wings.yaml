@@ -43,7 +43,7 @@ unresolved: 缺失柱头、背面连接和原装饰细部。
 conflicts:
 - ../conflicts.md#pools
 - ../conflicts.md#remnants
-status: massing_review
+status: exterior_review
 verification_status: 未校验
 model:
   plate: 15
@@ -227,6 +227,23 @@ model:
     - 0.86
   - - 0.8
     - 0.77
+  surface_stage: 1
+  detail:
+    level: D
+    uncertainty: 所有纹样厚度、弧度、重复数及物理着色为 D 级推演复原。外凸深度与纹样尺度按所列比例上下各三分之一试算。雕刻均可通过只看 A/B 隐藏。
+    source: src_0001
+    view:
+    - 931
+    - 640
+    - 1065
+    - 913
+    note: 以第15幅券旁壁柱的浮雕框线、下垂花饰与柱额层次为依据，宽度比照各自的柱面，花叶与阴影深度为推演。
+    ratios:
+      bead: 0.024
+      frame: 0.68
+      stud: 0.118
+      cornice: 0.037
+      folds: 9
   additional_dimensions:
     左侧壁柱残高:
       label: 左侧壁柱残高

@@ -45,7 +45,7 @@ unresolved: 乾隆时的准确间距、背面及石屏与顶部的连接。
 conflicts:
 - ../conflicts.md#photo
 - ../conflicts.md#remnants
-status: massing_review
+status: exterior_review
 verification_status: 未校验
 model:
   plate: 16
@@ -220,6 +220,7 @@ model:
     - 18
   counts:
     panels: 5
+  surface_stage: 1
   additional_dimensions:
     内侧屏中心距中轴:
       label: 内侧屏中心距中轴

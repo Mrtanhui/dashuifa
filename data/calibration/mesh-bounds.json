@@ -19,6 +19,25 @@
         ]
       ]
     },
+    "dashuifa_arch.relief": {
+      "id": "dashuifa_arch",
+      "level": "D",
+      "plate": 15,
+      "xyz_min_max_m": [
+        [
+          -3.4389,
+          3.4389
+        ],
+        [
+          6.99268,
+          7.27915
+        ],
+        [
+          2.62897,
+          11.953
+        ]
+      ]
+    },
     "dashuifa_basins": {
       "id": "dashuifa_basins",
       "level": "C",
@@ -54,6 +73,25 @@
         [
           9.33797,
           15.58835
+        ]
+      ]
+    },
+    "dashuifa_crown.relief": {
+      "id": "dashuifa_crown",
+      "level": "D",
+      "plate": 15,
+      "xyz_min_max_m": [
+        [
+          -6.56498,
+          6.56498
+        ],
+        [
+          7.0379,
+          7.53955
+        ],
+        [
+          10.02398,
+          15.43843
         ]
       ]
     },
@@ -228,6 +266,25 @@
         ]
       ]
     },
+    "dashuifa_towers.relief": {
+      "id": "dashuifa_towers",
+      "level": "D",
+      "plate": 15,
+      "xyz_min_max_m": [
+        [
+          -22.38731,
+          22.38731
+        ],
+        [
+          -12.39416,
+          -9.21182
+        ],
+        [
+          0.6001,
+          13.6805
+        ]
+      ]
+    },
     "dashuifa_towers.west": {
       "id": "dashuifa_towers",
       "level": "B",
@@ -263,6 +320,25 @@
         [
           0.0,
           9.40371
+        ]
+      ]
+    },
+    "dashuifa_wings.relief": {
+      "id": "dashuifa_wings",
+      "level": "D",
+      "plate": 15,
+      "xyz_min_max_m": [
+        [
+          -7.55137,
+          7.55137
+        ],
+        [
+          6.73335,
+          7.08791
+        ],
+        [
+          2.55896,
+          9.42192
         ]
       ]
     },

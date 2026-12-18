@@ -24,7 +24,7 @@ def dimensions(scene,records,report):
     stone=site['stone']
     drawings=get('observations')
     lines=['# 构件尺寸与误差登记','',
-      '[白模审阅](white-model.html) · [标定方法](methodology.md) · [可筛选 CSV](../data/calibration/dimensions.csv) · [原始读数](../data/calibration/massing.yaml) · [冲突处理](../data/conflicts.md)','',
+      '[模型审阅](model.html) · [标定方法](methodology.md) · [可筛选 CSV](../data/calibration/dimensions.csv) · [原始读数](../data/calibration/massing.yaml) · [冲突处理](../data/conflicts.md)','',
       f"""本版用 {report['modelled']} 组构件卡、{report['boxes']} 个控制框共 {sum(levels.values())} 个宽高深参数。A 实物读数 {levels['A']} 个，B 级图像推导 {levels['B']} 个，D 级推演复原 {levels['D']} 个。另列 19 个现状照片比例换算量，及铜管内圈高度和四个半径。形制、构件数量和尺寸分别判级。""",'',
       '**读法**　各项依次列出等级、建模取值和括号中的试算范围，单位为米。小数位保留计算结果，不代表实测精度。B 是可读的图像关系，第 15、14 幅另经 D 级比例转接。A 也有取边误差。范围是情景试算，真实偏差可能超出。','',
       '控制框表示零件的设计范围或读图参考。镜像组以一侧为例，个别合宽另注。左右间距、多件合并后的实际外包、退进和简化轮廓不等于单个控制框。[逐网格坐标范围](../data/calibration/mesh-bounds.json)单列 Blender 世界坐标的最小和最大值，仅供工程核对。','',
@@ -143,21 +143,21 @@ def error_note(px, width=2360):
 def compare(scene,records,report):
     draws=get('observations')
     stats=get('registration')
-    lines=['# 西洋楼三幅铜版画与白模对照','',
-        '先打开[离线审阅页](../white-model.html)，默认进入第 15 幅。点击「叠加 50%」或拖动滑块，放大后可以同步平移两层。表内百分比均取该幅图像宽度为分母，图像坐标以原图像素计。所有原幅叠图均以同尺寸的复原渲染为底，铜版画置顶，不做局部变形、裁切或二次平移。','',
+    lines=['# 西洋楼三幅铜版画与模型对照','',
+        '先打开[离线审阅页](../model.html)，默认进入第 15 幅。点击「叠加 50%」或拖动滑块，放大后可以同步平移两层。表内百分比均取该幅图像宽度为分母，图像坐标以原图像素计。所有原幅叠图均以同尺寸的复原渲染为底，铜版画置顶，不做局部变形、裁切或二次平移。','',
         '[方法](../methodology.md) · [逐项尺寸与误差](../dimensions.md) · [相机矩阵](../../data/scene.json) · [投影点](../../data/calibration/registration.json)','',
         '## 对照索引','',
         '| 机位 | 画幅 | 渲染 | 对照 | 标定 | 八点均方根偏差 / 最大偏差 |',
         '| --- | --- | --- | --- | --- | --- |']
     for i,cam in enumerate(scene['cameras'],1):
         k=cam['plate']; row=records[cam['source']];d=stats[str(k)]
-        lines.append(f'| {i} | [{k} · {cam["name"]}]({row["url"]}) | [复原]({k}-render.png) · [残迹]({k}-ruins.png) | [并排]({k}-pair.jpg) · [50% 叠图]({k}-overlay.png) · [交互](../white-model.html#{k}-50) | [取点]({k}-calibration.jpg) · [fSpy](../../data/calibration/plate-{k}.fspy) | {error_note(d["rms_px"],d["size"][0])} / {error_note(d["max_px"],d["size"][0])} |')
-    lines+=['','八个取点参与了拟合。残差衡量白模在原画画面中的对齐，不能代替独立测绘或遮挡区的验证。标定图的红色方点和延长线表示进深边，绿线标出地平线、轴线和标尺。编号红点为读图目标，十字是高精度 GLB 的实际投影。']
+        lines.append(f'| {i} | [{k} · {cam["name"]}]({row["url"]}) | [复原]({k}-render.png) · [残迹]({k}-ruins.png) | [并排]({k}-pair.jpg) · [50% 叠图]({k}-overlay.png) · [交互](../model.html#{k}-50) | [取点]({k}-calibration.jpg) · [fSpy](../../data/calibration/plate-{k}.fspy) | {error_note(d["rms_px"],d["size"][0])} / {error_note(d["max_px"],d["size"][0])} |')
+    lines+=['','八个取点参与了拟合。残差衡量模型在原画画面中的对齐，不能代替独立测绘或遮挡区的验证。标定图的红色方点和延长线表示进深边，绿线标出地平线、轴线和标尺。编号红点为读图目标，十字是高精度 GLB 的实际投影。']
     for i,cam in enumerate(scene['cameras'],1):
         k=str(cam['plate']); record=records[cam['source']]
         c=draws[k]; d=stats[k]; f=get('plate-'+k)
         lines+=['',f'## 机位 {i} · 第 {k} 幅 {cam["name"]}正面','',
-          f'![第 {k} 幅铜版画与复原白模]({k}-pair.jpg)','',
+          f'![第 {k} 幅铜版画与复原模型]({k}-pair.jpg)','',
           f'[{record["title"]} · 公有领域原图]({record["url"]})，{record["width"]} × {record["height"]} 像素。{c["description"]}','',
           f'图像落点以左上为原点，向右为横坐标，向下为纵坐标。消失点 ({f["vp_px"][0]:.2f}, {f["vp_px"][1]:.2f})，主点 ({cam["principal"][0]:.2f}, {cam["principal"][1]:.2f})。焦距 {cam["focal_px"]} px，36 mm 画幅宽下约 {cam["lens_mm"]:.2f} mm。','',
           f'{c["focus_note"]} 焦距另试 {span(c["focus_test_px"],0)} px。{c["alignment_note"]}','',
@@ -200,10 +200,10 @@ def review(scene,report):
         *sorted((ROOT/'blender').glob('*.py')),
         *[ROOT/'scripts/model'/name for name in ['cards.py','fspy.cjs','survey.py','photo_refs.py','sidepool.py']],
         ROOT/'web/compress.mjs',
-        *[CAL/name for name in ['survey.json','picks.json','ties.json','observations.json','massing.yaml','photo-references.json','photo-checks.json','edge-picks-15.json']]]
+        *[CAL/name for name in ['survey.json','picks.json','ties.json','observations.json','massing.yaml','surface.yaml','photo-references.json','photo-checks.json','edge-picks-15.json']]]
     report['inputs']={f.relative_to(ROOT).as_posix():digest(f) for f in inputs}
     report['artifacts']={}
-    files=[ROOT/'docs/white-model.html',DATA/'scene.json',CAL/'dimensions.csv',CAL/'registration.json',CAL/'mesh-bounds.json',CAL/'review-15-initial.json',CAL/'review-15-interim.json']
+    files=[ROOT/'docs/model.html',DATA/'scene.json',CAL/'dimensions.csv',CAL/'registration.json',CAL/'mesh-bounds.json',CAL/'review-15-initial.json',CAL/'review-15-interim.json']
     for group in ('mobile','high'):files.extend((DATA/'models'/group).glob('*.glb'))
     files.extend((DATA/'models/high').glob('*.blend'))
     files.extend(CAL.glob('*.fspy'))
@@ -211,8 +211,8 @@ def review(scene,report):
     for f in sorted(files):
         report['artifacts'][f.relative_to(ROOT).as_posix()]={'bytes':f.stat().st_size,'sha256':digest(f)}
     (CAL/'validation.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
-    lines=['# 白模技术复核','',
-        '[打开白模](white-model.html) · [机位与图像](compare/README.md) · [判级方法](methodology.md) · [机器可读结果与文件校验值](../data/calibration/validation.json)','',
+    lines=['# 模型技术复核','',
+        '[打开模型](model.html) · [机位与图像](compare/README.md) · [判级方法](methodology.md) · [机器可读结果与文件校验值](../data/calibration/validation.json)','',
         '本表由本地文件和浏览器实测汇总。验证范围止于体块与配准，未作建筑测绘认证。','',
         '## 交付网格','',
         '| 版本 | 状态 | 网格 | 构件组 | A / B / C / D 网格 | 三角形 | GLB 字节 |',
@@ -224,7 +224,7 @@ def review(scene,report):
         lines.append(f'| {labels[tier]} | [{labels[mode]}](../data/models/{key}.glb) | {d["meshes"]} | {d["ids"]} | {counts} | {d["faces"]:,} | {d["bytes"]:,} |')
     lines+=['',
         f'- 移动版合计 {report["mobileTriangles"]:,} 个三角形，上限 300,000。已用网页相同的 Meshopt 解码器回读两种状态，核对各级别、来源、变换矩阵及节点绑定。每塔从实际三角网格分出 44 个实心标记。高精度工程中 {report["markers_on_plane"]} 个标记均接触对应池面，未与池沿或塔身相交。残迹状态无管端。',
-        f'- 两份 Blender 工程共 {sum(report["solids"].values())} 个分立体块。逐块检查非流形边、退化三角形和接地连接，悬空组 {report["detached_groups"]}。按同一机位内的接触关系检查，容差 0.1 毫米只用于浮点计算。白模允许体块相交，不作结构分析或加工。',
+        f'- 两份 Blender 工程共 {sum(report["solids"].values())} 个分立体块。逐块检查非流形边、退化三角形和接地连接，悬空组 {report["detached_groups"]}。按同一机位内的接触关系检查，容差 0.1 毫米只用于浮点计算。模型允许体块相交，不作结构分析或加工。',
         '- [Khronos glTF-Validator](https://github.com/KhronosGroup/glTF-Validator) 复核四个文件，错误和警告均为 0。其 2.0.0-dev.3.10 版本不识别 Meshopt 扩展，压缩文件各有两条提示。用网页同款解码器从交付件重建无压缩缓冲，再验几何和三角面计数，均无提示。',
         f'- 核对 {report["cards"]} 张证据卡和 {report["records"]} 条来源，入模 {report["modelled"]} 组。控制框及补充量共 [登记 {report["dimensions_csv_rows"]} 行](../data/calibration/dimensions.csv)。',
         f'- 静态站所有文件共 {report["bytes"]:,} 字节。直接打开的离线 HTML 含所有模型及图像，共 {report["standalone"]:,} 字节。按十进制 8,000,000 字节计。','',
@@ -233,7 +233,7 @@ def review(scene,report):
         '| --- | --- | ---: | ---: | ---: |']
     for k,d in report['images'].items():
         lines.append(f'| [{k}](compare/{k}-overlay.png) | {" × ".join(map(str,d["frame_size"]))} | {error_note(d["rms_px"],d["frame_size"][0])} | {error_note(d["max_px"],d["frame_size"][0])} | {d["overlay_mean_error"]:.3f} / {d["overlay_peak_error"]:.1f} |')
-    lines+=['','投影偏差在每幅八个构图点上计算。通道差是 0–255 的 sRGB 通道值与原图、白模各半算术平均值的绝对差，含浏览器合成取整。fSpy 文件的头部、原图 SHA-256、相机矩阵和标尺距离已回读。','',
+    lines+=['','投影偏差在每幅八个构图点上计算。通道差是 0–255 的 sRGB 通道值与原图、模型各半算术平均值的绝对差，含浏览器合成取整。fSpy 文件的头部、原图 SHA-256、相机矩阵和标尺距离已回读。','',
         f'第 15 幅另用[横向和纵向轮廓图](compare/15-edges.jpg)查验高精度与移动版。高精度 28 个横坐标均方根偏差 {error_note(report["edge_high"]["rms_x_px"])}，12 个池前缘纵坐标 {error_note(report["edge_high"]["rms_y_px"])}。移动版分别为 {error_note(report["edge_mobile"]["rms_x_px"])} 和 {error_note(report["edge_mobile"]["rms_y_px"])}。两档模型 40 个位置的投影相差最多 {error_note(report["edge_mobile"]["max_shift_px"])}。见[逐项对照](compare/README.md)。','',
         '## 浏览器','']
     if report['views']:
@@ -253,7 +253,7 @@ def review(scene,report):
         stats=report['webkit']
         lines+=['',f'另以 Playwright WebKit {stats["version"]} 在 macOS 打开本地文件，拦截所有 HTTP(S) 请求，实测页面加载和交互均未请求外部资源。'+
             '、'.join(str(e['width'])+' × '+str(e['height'])+'（'+('WebGL 2' if e['state']=='ready' else '静态后备')+'）' for e in stats['screens'])+' 通过三机位、两状态、滑块和来源面板测试。']
-    lines+=['','未核验安卓微信、iOS Safari 真机、弱网帧率与现场尺寸。研究用图、外链正文和历史测试方块均不在网页包内。未部署。']
+    lines+=['','未核验安卓微信、iOS Safari 真机、弱网帧率与现场尺寸。研究用图、外链正文和历史测试方块均不在网页包内。']
     (DOC/'review-checks.md').write_text(table(lines))
 if __name__=='__main__':
     result=check()

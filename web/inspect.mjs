@@ -7,7 +7,7 @@ try{
   const p=await browser.newPage({offline:true,viewport:{width:1440,height:960}})
   p.on('pageerror',e=>console.log('error',String(e).slice(0,300)))
   p.on('console',e=>console.log(e.type(),e.text().slice(0,200)))
-  await p.goto(pathToFileURL(resolve('../docs/white-model.html')).href)
+  await p.goto(pathToFileURL(resolve('../docs/model.html')).href)
   await p.locator('body[data-state]').waitFor({timeout:12000})
   const shot=async (name,selector='body')=>{
     await p.evaluate(()=>Promise.all([...document.images].map(i=>i.decode())))

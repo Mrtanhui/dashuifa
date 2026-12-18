@@ -42,7 +42,7 @@ def prepare():
         assert row['id']==c['evidence_id']
         cards[row['id']]=dict(name=row['name_zh'],plate=model['plate'],level=row['reconstruction']['evidence_level'],
             shape=row['reconstruction']['geometry'],present=row['current_state'],main=row['primary_source'],
-            confidence=row['confidence'],unknown=row['unresolved'],sources=row['sources'],assumption=model['assumption'],
+            confidence=row['confidence'],unknown=row['unresolved'],sources=row['sources'],assumption=model['assumption']+(' '+model['detail']['note']+' '+model['detail']['uncertainty'] if model.get('detail') else ''),
             dims=row['reconstruction']['dimensions'],boxes=model['boxes'],extra=model.get('additional_dimensions',{}),
             ruin_note=model.get('ruin_note',''))
     refs={key:{a:str(r.get(a) or '') for a in ('title','url','locator','creator','evidence_level','license_label')}

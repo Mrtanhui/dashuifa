@@ -75,7 +75,7 @@ def main():
     if not (WEB/'node_modules/.bin/vite').exists():
         raise SystemExit('请先在 web 中执行 npm ci --ignore-scripts --legacy-peer-deps')
     find_blender()
-    print('本地白模复核' if args.check else '本地白模重建', '·', interp, flush=True)
+    print('本地模型复核' if args.check else '本地模型重建', '·', interp, flush=True)
     py('-m', 'unittest', 'discover', '-s', 'scraper')
     if args.check:
         load_saved(py)
@@ -102,7 +102,7 @@ def main():
     py('scripts/check_research.py')
     if args.browser:
         run('node', 'check-gallery.mjs', cwd=WEB)
-    print('PASS ·', ROOT / 'docs/white-model.html')
+    print('PASS ·', ROOT / 'docs/model.html')
 
 
 if __name__ == '__main__':

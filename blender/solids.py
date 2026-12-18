@@ -124,7 +124,7 @@ class Group:
         source=tags.pop('primary_source_override',self.card['primary_source'])
         if self.ruin and self.model.get('ruin_level'):level=self.model['ruin_level']
         properties=dict(evidence_id=self.name,evidence_level=level or self.card['reconstruction']['evidence_level'],
-                        shape_level=self.card['reconstruction']['evidence_level'],plate=self.plate,stage='white_mass',
+                        shape_level=self.card['reconstruction']['evidence_level'],plate=self.plate,stage='exterior',
                         state=self.mode,dimension_assumptions='D',primary_source=source,**tags)
         for k,v in properties.items():
             obj[k]=v

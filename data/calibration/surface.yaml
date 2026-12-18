@@ -1,0 +1,24 @@
+# Unknown small dimensions are fractions of the assigned envelope. Geometry remains D.
+stage: 1
+uncertainty: 所有纹样厚度、弧度、重复数及物理着色为 D 级推演复原。外凸深度与纹样尺度按所列比例上下各三分之一试算。雕刻均可通过只看 A/B 隐藏。
+parts:
+  dashuifa_arch:
+    source: src_0001
+    view: [1062,554,1294,895]
+    note: 第15幅石券外侧有卷草、内侧有多重收口与垂花。保留原净口和起拱线，比例取券总宽，分层断面和叶瓣数推演。
+    ratios: {bead: 0.014, fascia: 0.036, volute: 0.102, ribs: [0.505,0.592,0.846,0.963], pendant: 0.178, bead_count: 17}
+  dashuifa_crown:
+    source: src_0001
+    view: [1101,462,1255,614]
+    note: 主冠构成按展开扇贝、双向涡卷和中央下垂花饰概括。左右对称和各道瓣脊为推演。尺度取冠饰宽度。
+    ratios: {bead: 0.023, leaf: 0.092, blades: 7, shoulder: 0.22, scroll: 0.184}
+  dashuifa_wings:
+    source: src_0001
+    view: [931,640,1065,913]
+    note: 以第15幅券旁壁柱的浮雕框线、下垂花饰与柱额层次为依据，宽度比照各自的柱面，花叶与阴影深度为推演。
+    ratios: {bead: 0.024, frame: 0.68, stud: 0.118, cornice: 0.037, folds: 9}
+  dashuifa_towers:
+    source: src_0001
+    view: [181,510,397,1115]
+    note: 以第15幅两塔台座外框、方塔各级压边及小龛式雕面为依据。十三层沿用塔卡，重复纹样、背面和凸度为推演。暗部不推为内部孔洞。
+    ratios: {bead: 0.019, frame: 0.75, sill: 0.14, shell: 0.165, upper_motif: 0.61, relief: 0.042, apex_spokes: 8}

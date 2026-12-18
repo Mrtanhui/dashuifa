@@ -39,7 +39,7 @@ confidence_scope: 形制依据，不覆盖数量争议与尺寸推演
 unresolved: 树种、后排位置和原树高度未核。
 conflicts: []
 verification_status: 未校验
-status: massing_review
+status: exterior_review
 model:
   plate: 14
   reference_part: 单个前庭树列体块
@@ -114,6 +114,7 @@ model:
   - - -15.80345
     - 7.63042
     - 0.93
+  surface_stage: 1
   origin_xyz_yaw_deg:
   - 0
   - 13.92173

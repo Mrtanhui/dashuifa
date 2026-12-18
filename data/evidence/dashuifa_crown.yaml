@@ -43,7 +43,7 @@ unresolved: 饰面凿刻深度、背面及固定方式。
 conflicts:
 - ../conflicts.md#photo
 - ../conflicts.md#plates
-status: massing_review
+status: exterior_review
 verification_status: 未校验
 model:
   plate: 15
@@ -148,6 +148,23 @@ model:
     - 0.27
   - - 1
     - 0.12
+  surface_stage: 1
+  detail:
+    level: D
+    uncertainty: 所有纹样厚度、弧度、重复数及物理着色为 D 级推演复原。外凸深度与纹样尺度按所列比例上下各三分之一试算。雕刻均可通过只看 A/B 隐藏。
+    source: src_0001
+    view:
+    - 1101
+    - 462
+    - 1255
+    - 614
+    note: 主冠构成按展开扇贝、双向涡卷和中央下垂花饰概括。左右对称和各道瓣脊为推演。尺度取冠饰宽度。
+    ratios:
+      bead: 0.023
+      leaf: 0.092
+      blades: 7
+      shoulder: 0.22
+      scroll: 0.184
   origin_xyz_yaw_deg:
   - 0
   - -10.80299

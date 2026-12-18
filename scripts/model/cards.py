@@ -7,6 +7,7 @@ from photo_refs import evaluate
 from sidepool import propose
 
 SPEC=yaml.safe_load((CAL/'massing.yaml').read_text())
+SURFACE=yaml.safe_load((CAL/'surface.yaml').read_text())
 SOURCE={r['id']:r for r in map(json.loads,(ROOT/'data/sources.jsonl').read_text().splitlines())}
 PHOTOS=get('observations')
 FIELD=get('survey')
@@ -124,7 +125,7 @@ def export_cards():
         src=o['source']
         extra=['src_0043','src_0015'] if k=='16' else ['src_0047','src_0048']
         c['sources']=plus(c['sources']+[src]+s['refs']+extra)
-        c['status']='massing_review'
+        c['status']='exterior_review'
         boxes={key:readbox(name,key,raw,cam,tests[k]) for key,raw in s['boxes'].items()}
         model={'plate':int(k),'reference_part':s['title'],'image':src,'boxes':boxes,
            'method':('D 级推演复原。' if s.get('all_d') else 'B 级图像推导。')+('中央屏心取 A 级公开数字。' if k=='16' else '地图点至建筑的比例转接为 D 级。'),
@@ -175,6 +176,11 @@ def export_cards():
         if 'placements' in s:
             model['placements_px']=s['placements']
             model['placements_m']=[[rounded(i) for i in cam.ground(x,y)[:2]]+[arg] for x,y,arg in s['placements']]
+        model['surface_stage']=SURFACE['stage']
+        spec=SURFACE['parts'].get(name)
+        if spec and SURFACE['stage']>=spec.get('stage',1):
+            assert spec['source'] in c['sources']
+            model['detail']={'level':'D','uncertainty':SURFACE['uncertainty'],**spec}
         c['model']=model
         cards[name]=c
     def box(i,q):return cards[i]['model']['boxes'][q]
