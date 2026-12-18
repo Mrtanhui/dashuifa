@@ -35,6 +35,19 @@ def snapshot(stage,link):
         screen_sha256=sha(folder/'index.jpg'),frames=len(capture['frames']),mobile_mesh_triangles=model['mobileTriangles'],
         live_geometry=flow,ground_triangles=2,max_triangles=total,including_point_quads=conservative,first_load_by_width=dict(transfer),standalone=model['standalone'],
         all_static_assets=model['bytes'],registration_sha256=sha(folder/'independent.json'),webkit=model['webkit'])
+    if stage=='04-complete':
+        # Compare all six page loads to the files read back from the static hosts.
+        expect={f['path']:{'bytes':f['bytes'],'sha256':f['sha256']} for f in reports[0]['assets'] if f['path']!='THIRD_PARTY_NOTICES.txt'}
+        assert len(expect)==17 and len(transfer)==2
+        outcomes=[]
+        for endpoint in ('cf','gh','lan'):
+            for engine in ('chromium','webkit'):
+                v=read(cache/'qa'/f'online-{endpoint}-{engine}.json')
+                assert v['service']==endpoint and v['engine']==engine and len(v['tests'])==10
+                assert v['assets_sha256']==expect and v['first_bytes']==dict(transfer)[390]
+                assert v['viewport']=={'width':390,'height':844} and v['dpr']==2
+                outcomes.append({k:v[k] for k in ['service','engine','version','viewport','dpr','tests','first_bytes','assets']})
+        proof['mobile_emulation']=outcomes
     (folder/'build.json').write_text(json.dumps(proof,ensure_ascii=False,indent=2)+'\n')
     print('PASS',stage,commit[:7],total,transfer,len(proof['assets_read_back']))
 if __name__=='__main__':snapshot(*sys.argv[1:])

@@ -1,0 +1,310 @@
+{
+  "stage": "04-complete",
+  "branch": "gh-pages",
+  "commit": "f87d9178ae5b3f702fb6d2073af5099fd3cb001e",
+  "preview": "https://d256b094.dashuifa.pages.dev",
+  "assets_read_back": [
+    {
+      "path": "index.html",
+      "bytes": 6690,
+      "sha256": "47283e6d13bc169bdd211c0973eb0c5b8954a2d1347ac2893425523d1803b753",
+      "status": 200
+    },
+    {
+      "path": "assets/index-Dq812tnY.css",
+      "bytes": 19103,
+      "sha256": "8a97e4be94e67e305a03554e63909e4ea1e99ffc8192ff761cbee59b5e8032c2",
+      "status": 200
+    },
+    {
+      "path": "assets/index-FJ3u5ZyJ.js",
+      "bytes": 754745,
+      "sha256": "31dd92da2d01cfe5e31eb52f26af9f0aec783616d45395e2359e095129a008b8",
+      "status": 200
+    },
+    {
+      "path": "models/restored.glb",
+      "bytes": 3911492,
+      "sha256": "77cce4dcdea5c70259c27d11092a2b2eaecda3ee0d5b2ca357089dc43fc4fcdc",
+      "status": 200
+    },
+    {
+      "path": "models/ruins.glb",
+      "bytes": 83836,
+      "sha256": "5758d5246d373674862e7c7aa8cf38f16f02083ec68f1ed20150156c817cd2ce",
+      "status": 200
+    },
+    {
+      "path": "images/14-plate.webp",
+      "bytes": 958902,
+      "sha256": "ae1294a9cd0b98a3f23d31b20c441c08765e969c144fa5b0dafdd3f2a8eedd67",
+      "status": 200
+    },
+    {
+      "path": "images/14-restored.webp",
+      "bytes": 202118,
+      "sha256": "fcef718eee257badae3b27131f215cd0f5d043973c0393af0c7efda8d038eb84",
+      "status": 200
+    },
+    {
+      "path": "images/14-ruins.webp",
+      "bytes": 58178,
+      "sha256": "3e37b1a7f59e5525304e184f0fbfb39fb33b1c5a68c6a1d6f177b9cc6ac5dd95",
+      "status": 200
+    },
+    {
+      "path": "images/14-thumb.webp",
+      "bytes": 20500,
+      "sha256": "4ad44e52ee4be0d58223519830ec3fcfe55d790df114f6c7a47617dec0e7c0b5",
+      "status": 200
+    },
+    {
+      "path": "images/15-plate.webp",
+      "bytes": 725002,
+      "sha256": "f927bac07198320f71d811f0c16432e6378b5aeca52835818126477ef253421f",
+      "status": 200
+    },
+    {
+      "path": "images/15-restored.webp",
+      "bytes": 213790,
+      "sha256": "f3b819a332aa743cd9a49aa45d601e5fa1ff328b3c6ec77b3e993cafd7ab2876",
+      "status": 200
+    },
+    {
+      "path": "images/15-ruins.webp",
+      "bytes": 43080,
+      "sha256": "9edf782e57c9ab5f6fb97c74dc844f57857ab688b715d7b2a5fbdb5b51da2347",
+      "status": 200
+    },
+    {
+      "path": "images/15-thumb.webp",
+      "bytes": 17556,
+      "sha256": "cf46041839b697bcfe5ba338f9038930c8a47b9fba2f914ad65fb42c1c1accd4",
+      "status": 200
+    },
+    {
+      "path": "images/16-plate.webp",
+      "bytes": 761752,
+      "sha256": "fff3f40127ec73391436c3eeef34e6bffd067c6a9549f128b795aa3c6cf8e308",
+      "status": 200
+    },
+    {
+      "path": "images/16-restored.webp",
+      "bytes": 159442,
+      "sha256": "5e6c168e0dabb26d24916816ea4e696804a9b6325594a01244c461e75fca0a88",
+      "status": 200
+    },
+    {
+      "path": "images/16-ruins.webp",
+      "bytes": 35562,
+      "sha256": "2dc43d45d5b876e27d9387e9d3790713c0117969050df4ba27e9d0336b0dafcf",
+      "status": 200
+    },
+    {
+      "path": "images/16-thumb.webp",
+      "bytes": 18198,
+      "sha256": "fa9f34a9f01c089ac5ee00f45242ebef05daaed9e1271a729da4700fe8371514",
+      "status": 200
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.txt",
+      "bytes": 2161,
+      "sha256": "6f81a918eb5a03bbbb7084c1f54aa4ca9be97e9c2a6c6c076b9f7a93448f14e6",
+      "status": 200
+    }
+  ],
+  "checked_endpoints": [
+    "https://mrtanhui.github.io/dashuifa/",
+    "https://dashuifa.pages.dev/",
+    "LAN"
+  ],
+  "browser": "149.0.7827.55",
+  "screen_sha256": "7183e654a65251f470ebfc1b9a1377d9ee59fd998e01b3dfff86e0c9da28da87",
+  "frames": 9,
+  "mobile_mesh_triangles": 210964,
+  "live_geometry": {
+    "triangles": 50980,
+    "streams": 222,
+    "points": 3774,
+    "pool_faces": 98,
+    "counts": {
+      "outlets": 88,
+      "towers": 24,
+      "lion": 1,
+      "basins": 91,
+      "deer": 8,
+      "hounds": 10
+    }
+  },
+  "ground_triangles": 2,
+  "max_triangles": 261946,
+  "including_point_quads": 269494,
+  "first_load_by_width": {
+    "1280": 5770912,
+    "390": 5770912
+  },
+  "standalone": 7313828,
+  "all_static_assets": 7992107,
+  "registration_sha256": "e7f994a1a8a2e86437477db6bfb1a7a76f06be71806cf94bb1dfe36380dce045",
+  "webkit": {
+    "version": "26.5",
+    "screens": [
+      {
+        "width": 1280,
+        "height": 800,
+        "state": "ready"
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "state": "ready"
+      }
+    ]
+  },
+  "mobile_emulation": [
+    {
+      "service": "cf",
+      "engine": "chromium",
+      "version": "149.0.7827.55",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "dpr": 2,
+      "tests": [
+        "first-view",
+        "water",
+        "15-three-opacity-modes-and-ruins",
+        "14-three-opacity-modes-and-ruins",
+        "16-three-opacity-modes-and-ruins",
+        "jet-conflict",
+        "screen-citation",
+        "shape-filter",
+        "whole-axis",
+        "reset"
+      ],
+      "first_bytes": 5770912,
+      "assets": 17
+    },
+    {
+      "service": "cf",
+      "engine": "webkit",
+      "version": "26.5",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "dpr": 2,
+      "tests": [
+        "first-view",
+        "water",
+        "15-three-opacity-modes-and-ruins",
+        "14-three-opacity-modes-and-ruins",
+        "16-three-opacity-modes-and-ruins",
+        "jet-conflict",
+        "screen-citation",
+        "shape-filter",
+        "whole-axis",
+        "reset"
+      ],
+      "first_bytes": 5770912,
+      "assets": 17
+    },
+    {
+      "service": "gh",
+      "engine": "chromium",
+      "version": "149.0.7827.55",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "dpr": 2,
+      "tests": [
+        "first-view",
+        "water",
+        "15-three-opacity-modes-and-ruins",
+        "14-three-opacity-modes-and-ruins",
+        "16-three-opacity-modes-and-ruins",
+        "jet-conflict",
+        "screen-citation",
+        "shape-filter",
+        "whole-axis",
+        "reset"
+      ],
+      "first_bytes": 5770912,
+      "assets": 17
+    },
+    {
+      "service": "gh",
+      "engine": "webkit",
+      "version": "26.5",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "dpr": 2,
+      "tests": [
+        "first-view",
+        "water",
+        "15-three-opacity-modes-and-ruins",
+        "14-three-opacity-modes-and-ruins",
+        "16-three-opacity-modes-and-ruins",
+        "jet-conflict",
+        "screen-citation",
+        "shape-filter",
+        "whole-axis",
+        "reset"
+      ],
+      "first_bytes": 5770912,
+      "assets": 17
+    },
+    {
+      "service": "lan",
+      "engine": "chromium",
+      "version": "149.0.7827.55",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "dpr": 2,
+      "tests": [
+        "first-view",
+        "water",
+        "15-three-opacity-modes-and-ruins",
+        "14-three-opacity-modes-and-ruins",
+        "16-three-opacity-modes-and-ruins",
+        "jet-conflict",
+        "screen-citation",
+        "shape-filter",
+        "whole-axis",
+        "reset"
+      ],
+      "first_bytes": 5770912,
+      "assets": 17
+    },
+    {
+      "service": "lan",
+      "engine": "webkit",
+      "version": "26.5",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "dpr": 2,
+      "tests": [
+        "first-view",
+        "water",
+        "15-three-opacity-modes-and-ruins",
+        "14-three-opacity-modes-and-ruins",
+        "16-three-opacity-modes-and-ruins",
+        "jet-conflict",
+        "screen-citation",
+        "shape-filter",
+        "whole-axis",
+        "reset"
+      ],
+      "first_bytes": 5770912,
+      "assets": 17
+    }
+  ]
+}

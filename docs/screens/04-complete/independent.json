@@ -1,0 +1,150 @@
+{
+  "build": "04-complete",
+  "sha256": "f52f4bee2d1969e01a1a499ba465f0331682154c5ee0092fb65723beff9dc27a",
+  "stone_m": [
+    1.14,
+    2.2,
+    0.63
+  ],
+  "plates": {
+    "15": {
+      "width": 2360,
+      "points": 17,
+      "max_pct": 0.417455,
+      "samples": 89,
+      "mean_pct": 0.146318,
+      "blend_channel_MAE": 2.287,
+      "parts": [
+        {
+          "part": "双塔轴线和顶饰",
+          "points": 6,
+          "max_pct": 0.330907,
+          "samples": 22,
+          "mean_pct": 0.118307,
+          "max_edge_mean_pct": 0.197076,
+          "passed": true
+        },
+        {
+          "part": "中央石券外弧",
+          "points": 4,
+          "max_pct": 0.331367,
+          "samples": 13,
+          "mean_pct": 0.11223,
+          "max_edge_mean_pct": 0.11223,
+          "passed": true
+        },
+        {
+          "part": "中池凹口和两侧池沿",
+          "points": 3,
+          "max_pct": 0.235238,
+          "samples": 32,
+          "mean_pct": 0.227217,
+          "max_edge_mean_pct": 0.268644,
+          "passed": true
+        },
+        {
+          "part": "前景十字甬道与石板边",
+          "points": 4,
+          "max_pct": 0.417455,
+          "samples": 22,
+          "mean_pct": 0.076803,
+          "max_edge_mean_pct": 0.188136,
+          "passed": true
+        }
+      ]
+    },
+    "14": {
+      "width": 2360,
+      "points": 21,
+      "max_pct": 0.614815,
+      "samples": 72,
+      "mean_pct": 0.133159,
+      "blend_channel_MAE": 2.336,
+      "parts": [
+        {
+          "part": "正殿和两翼顶线",
+          "points": 7,
+          "max_pct": 0.377143,
+          "samples": 18,
+          "mean_pct": 0.15413,
+          "max_edge_mean_pct": 0.255844,
+          "passed": true
+        },
+        {
+          "part": "中门券顶与两脚",
+          "points": 4,
+          "max_pct": 0.406596,
+          "samples": 9,
+          "mean_pct": 0.228696,
+          "max_edge_mean_pct": 0.228696,
+          "passed": true
+        },
+        {
+          "part": "院坪和台口边界",
+          "points": 4,
+          "max_pct": 0.614815,
+          "samples": 22,
+          "mean_pct": 0.067002,
+          "max_edge_mean_pct": 0.073853,
+          "passed": true
+        },
+        {
+          "part": "前栏、弧梯与引栏",
+          "points": 6,
+          "max_pct": 0.465891,
+          "samples": 23,
+          "mean_pct": 0.142644,
+          "max_edge_mean_pct": 0.25012,
+          "passed": true
+        }
+      ]
+    },
+    "16": {
+      "width": 2328,
+      "points": 25,
+      "max_pct": 0.814812,
+      "samples": 92,
+      "mean_pct": 0.201327,
+      "blend_channel_MAE": 2.148,
+      "parts": [
+        {
+          "part": "屏风两端与侧塔",
+          "points": 8,
+          "max_pct": 0.570646,
+          "samples": 17,
+          "mean_pct": 0.190821,
+          "max_edge_mean_pct": 0.342892,
+          "passed": true
+        },
+        {
+          "part": "两侧门券内弧",
+          "points": 6,
+          "max_pct": 0.495104,
+          "samples": 18,
+          "mean_pct": 0.3031,
+          "max_edge_mean_pct": 0.310476,
+          "passed": true
+        },
+        {
+          "part": "弧形甬路双边",
+          "points": 4,
+          "max_pct": 0.266457,
+          "samples": 38,
+          "mean_pct": 0.121186,
+          "max_edge_mean_pct": 0.190044,
+          "passed": true
+        },
+        {
+          "part": "正面曲阶与两翼台栏",
+          "points": 7,
+          "max_pct": 0.814812,
+          "samples": 19,
+          "mean_pct": 0.274593,
+          "max_edge_mean_pct": 0.44363,
+          "passed": true
+        }
+      ]
+    }
+  },
+  "numeric_pass": true
+}

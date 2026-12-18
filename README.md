@@ -2,17 +2,19 @@
 
 **[打开当前模型](docs/model.html)**　[通过版白模](docs/white-model.html)　[第 15 幅 50% 叠图](docs/compare/15-overlay.png)　[三幅并排比较](docs/compare/README.md)　[第 15 幅轮廓复核](docs/compare/15-edges.jpg)　[尺寸与误差](docs/dimensions.md)　[技术复核](docs/review-checks.md)
 
-[Cloudflare Pages](https://dashuifa.pages.dev/) · [GitHub Pages](https://mrtanhui.github.io/dashuifa/) · [构图复审](docs/review-composition.md) · [两轮调整](docs/composition-iterations.md) · [来源和许可](docs/sources_report.md)
+[Cloudflare Pages](https://dashuifa.pages.dev/) · [GitHub Pages](https://mrtanhui.github.io/dashuifa/) · [构图复审](docs/review-composition.md) · [四次细化与九图](docs/review-refinements.md) · [两轮调整](docs/composition-iterations.md) · [来源和许可](docs/sources_report.md)
 
 取乾隆朝西洋楼铜版画第 15、14、16 幅为三个独立机位。可见外表面白模通过构图复审后，依次完成雕刻、石材、水景与其余构件。63 个关键点、253 个轮廓采样点及三档网页叠图可复核。项目展示复原假设，不可作为工程实测。
 
 <img src="docs/qr.png" width="156" alt="Cloudflare Pages 入口">　<img src="docs/qr-github.png" width="156" alt="GitHub Pages 入口">
 
-从左到右为 Cloudflare Pages、GitHub Pages。手机可在微信内长按识别。
+从左到右为 Cloudflare Pages、GitHub Pages。手机可在微信内长按识别。另见[微信试用步骤与反馈模板](docs/wechat-test.md)。
+
+![大水法、远瀛观和观水法的模型、半透明叠图与原画](docs/screens/04-complete/index.jpg)
 
 ## 审阅构图
 
-网页的复原版加入了中央石券与双塔的外观纹饰。第 15 幅可读到的框线、卷饰和重叠压边用于确定纹样所在区域，精确曲率、花瓣数量、浮雕厚度按 D 级处理，见[比例与依据](data/calibration/surface.yaml)。石纹、配色和水流均为 D 级推演复原。第 15 幅可点水滴开关检查喷泉。开启系统「减少动态效果」时水流定格，开启「只看 A/B」后回到无推演配色的结构图。静态对照图保留水流关闭状态，实际网页水景请见审阅截图。
+网页的复原版加入了中央石券与双塔的外观纹饰。第 15 幅可读到的框线、卷饰和重叠压边用于确定纹样所在区域，精确曲率、花瓣数量、浮雕厚度按 D 级处理，见[比例与依据](data/calibration/surface.yaml)。石纹、配色和水流均为 D 级推演复原。第 15 幅可点水滴开关检查喷泉。开启系统「减少动态效果」时水流定格，开启「只看 A/B」后回到无推演配色的结构图。静态对照图保留水流关闭状态，实际网页水景请见审阅截图。其余外表面包括狮首与七层水盘、鹿犬、远瀛观外檐和前庭、观水法石屏、门券与座台。
 
 下载到本机后，直接在浏览器打开当前版本 `docs/model.html` 或审阅留档 `docs/white-model.html`，不需要安装或启动服务器。审阅用的移动模型、版画和渲染已内嵌。来源链接需要联网。离线单页的两态模型经 gzip 无损压缩，浏览器需要支持 DecompressionStream 才能在本地转动模型。在线版按需加载，首次进入只读取当前机位的大图。
 
@@ -72,6 +74,8 @@ node web/qr-sheet.mjs
 ### 复核构图
 
 完成下方 Python 与网页依赖安装后，运行 `.venv/bin/python3 scripts/review_composition.py 04-complete` 可直接从仓库中的网格、屏心尺寸和截图独立复核。复核已封存的白模时将参数换成 `white`。脚本会更新相应版本的 independent.json。若已完成本地建模，还可用 `node web/composition.mjs 04-complete` 刷新逐点投影明细。照片取点和几何拟合使用相同图源，结果限于图像构图。
+
+运行 `python3 scripts/review_refinements.py` 可核对四批上线存档与全部 36 张细化截图的摘要，并重新生成细化报告。直接访问已部署页面的触屏复测使用 `node web/remote-mobile.mjs cf webkit` 或 `node web/remote-mobile.mjs gh chromium`，需先有同一版本的本地构建与测试记录。
 
 ## 在其他环境准备依赖
 

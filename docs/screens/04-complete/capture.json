@@ -1,0 +1,203 @@
+{
+  "build": "04-complete",
+  "browser": "149.0.7827.55",
+  "url": "https://dashuifa.pages.dev/",
+  "frames": [
+    {
+      "plate": 15,
+      "n": 0,
+      "width": 995.25,
+      "height": 562.984375,
+      "x": 63,
+      "y": 213.53125,
+      "flow": "still",
+      "coincident": true,
+      "render": true,
+      "opacity": 0,
+      "source": [
+        2360,
+        1335
+      ],
+      "label": "同机位渲染",
+      "controls": true,
+      "filename": "15-0.jpg",
+      "sha256": "383af38a104d1001dca8df335d9e548e108133435c2a46964a0e9fad15575c81"
+    },
+    {
+      "plate": 15,
+      "n": 50,
+      "width": 995.25,
+      "height": 562.984375,
+      "x": 63,
+      "y": 213.53125,
+      "flow": "still",
+      "coincident": true,
+      "render": true,
+      "opacity": 0.5,
+      "source": [
+        2360,
+        1335
+      ],
+      "label": "同机位叠图",
+      "controls": true,
+      "filename": "15-50.jpg",
+      "sha256": "f471ec0611d1e953c8801f23ddc0cba512f3f741c281f4367b9432293d55674f"
+    },
+    {
+      "plate": 15,
+      "n": 100,
+      "width": 995.25,
+      "height": 562.984375,
+      "x": 63,
+      "y": 213.53125,
+      "flow": "off",
+      "coincident": true,
+      "render": true,
+      "opacity": 1,
+      "source": [
+        2360,
+        1335
+      ],
+      "label": "铜版画原图",
+      "controls": true,
+      "filename": "15-100.jpg",
+      "sha256": "b92af41f7d5a8d1a8da6bd40b9a16687466485a73b06997055cfb907161a2487"
+    },
+    {
+      "plate": 14,
+      "n": 0,
+      "width": 995.25,
+      "height": 567.625,
+      "x": 63,
+      "y": 213.53125,
+      "flow": "off",
+      "coincident": true,
+      "render": true,
+      "opacity": 0,
+      "source": [
+        2360,
+        1346
+      ],
+      "label": "同机位渲染",
+      "controls": true,
+      "filename": "14-0.jpg",
+      "sha256": "7e0914fe596015f5493a300f48e85fba47315b8de7b242c5bf789ad6e43ded2a"
+    },
+    {
+      "plate": 14,
+      "n": 50,
+      "width": 995.25,
+      "height": 567.625,
+      "x": 63,
+      "y": 213.53125,
+      "flow": "off",
+      "coincident": true,
+      "render": true,
+      "opacity": 0.5,
+      "source": [
+        2360,
+        1346
+      ],
+      "label": "同机位叠图",
+      "controls": true,
+      "filename": "14-50.jpg",
+      "sha256": "ffaf3e060fab8632ac233caaae6d204ddbefc8c1adca82afa56b4dadf9e53ede"
+    },
+    {
+      "plate": 14,
+      "n": 100,
+      "width": 995.25,
+      "height": 567.625,
+      "x": 63,
+      "y": 213.53125,
+      "flow": "off",
+      "coincident": true,
+      "render": true,
+      "opacity": 1,
+      "source": [
+        2360,
+        1346
+      ],
+      "label": "铜版画原图",
+      "controls": true,
+      "filename": "14-100.jpg",
+      "sha256": "f2df8ad82557670d0e8b292a4de7f791d01c81de96c85d75d75562644eafb3b1"
+    },
+    {
+      "plate": 16,
+      "n": 0,
+      "width": 995.25,
+      "height": 564.3125,
+      "x": 63,
+      "y": 213.53125,
+      "flow": "off",
+      "coincident": true,
+      "render": true,
+      "opacity": 0,
+      "source": [
+        2328,
+        1320
+      ],
+      "label": "同机位渲染",
+      "controls": true,
+      "filename": "16-0.jpg",
+      "sha256": "2ee12482fc91ee086273f0e43caf5972badb3f3d10c71aeee93386b93790328a"
+    },
+    {
+      "plate": 16,
+      "n": 50,
+      "width": 995.25,
+      "height": 564.3125,
+      "x": 63,
+      "y": 213.53125,
+      "flow": "off",
+      "coincident": true,
+      "render": true,
+      "opacity": 0.5,
+      "source": [
+        2328,
+        1320
+      ],
+      "label": "同机位叠图",
+      "controls": true,
+      "filename": "16-50.jpg",
+      "sha256": "32ca396e780306eebd07562209aaa72ad3c8bc279ef08bdb3a8baa83d98031e5"
+    },
+    {
+      "plate": 16,
+      "n": 100,
+      "width": 995.25,
+      "height": 564.3125,
+      "x": 63,
+      "y": 213.53125,
+      "flow": "off",
+      "coincident": true,
+      "render": true,
+      "opacity": 1,
+      "source": [
+        2328,
+        1320
+      ],
+      "label": "铜版画原图",
+      "controls": true,
+      "filename": "16-100.jpg",
+      "sha256": "ce27504cb9051e8b3b19273ccf406a6967db8a667268f8ee2cb3cd8811fa92f0"
+    }
+  ],
+  "http_sha256": {
+    "index.html": "47283e6d13bc169bdd211c0973eb0c5b8954a2d1347ac2893425523d1803b753",
+    "assets/index-Dq812tnY.css": "8a97e4be94e67e305a03554e63909e4ea1e99ffc8192ff761cbee59b5e8032c2",
+    "assets/index-FJ3u5ZyJ.js": "31dd92da2d01cfe5e31eb52f26af9f0aec783616d45395e2359e095129a008b8",
+    "images/15-thumb.webp": "cf46041839b697bcfe5ba338f9038930c8a47b9fba2f914ad65fb42c1c1accd4",
+    "images/15-plate.webp": "f927bac07198320f71d811f0c16432e6378b5aeca52835818126477ef253421f",
+    "images/14-thumb.webp": "4ad44e52ee4be0d58223519830ec3fcfe55d790df114f6c7a47617dec0e7c0b5",
+    "images/15-restored.webp": "f3b819a332aa743cd9a49aa45d601e5fa1ff328b3c6ec77b3e993cafd7ab2876",
+    "models/ruins.glb": "5758d5246d373674862e7c7aa8cf38f16f02083ec68f1ed20150156c817cd2ce",
+    "models/restored.glb": "77cce4dcdea5c70259c27d11092a2b2eaecda3ee0d5b2ca357089dc43fc4fcdc",
+    "images/16-thumb.webp": "fa9f34a9f01c089ac5ee00f45242ebef05daaed9e1271a729da4700fe8371514",
+    "images/14-plate.webp": "ae1294a9cd0b98a3f23d31b20c441c08765e969c144fa5b0dafdd3f2a8eedd67",
+    "images/14-restored.webp": "fcef718eee257badae3b27131f215cd0f5d043973c0393af0c7efda8d038eb84",
+    "images/16-plate.webp": "fff3f40127ec73391436c3eeef34e6bffd067c6a9549f128b795aa3c6cf8e308",
+    "images/16-restored.webp": "5e6c168e0dabb26d24916816ea4e696804a9b6325594a01244c461e75fca0a88"
+  }
+}
