@@ -1,0 +1,482 @@
+{
+  "bytes": 4949618,
+  "standalone": 6358831,
+  "states": {
+    "high/restored": {
+      "format": {
+        "validator": "2.0.0-dev.3.10",
+        "file": {
+          "errors": 0,
+          "warnings": 0,
+          "info": [],
+          "triangles": 279476
+        },
+        "geometry": {
+          "errors": 0,
+          "warnings": 0,
+          "info": [],
+          "triangles": 279476
+        }
+      },
+      "anchors": {
+        "court_axis_m": 39.57035,
+        "stone_whd_m": [
+          1.14,
+          2.2,
+          0.63
+        ],
+        "tower_axis_m": 41.59228
+      },
+      "faces": 279476,
+      "meshes": 27,
+      "ids": 24,
+      "bytes": 5663796,
+      "counts": {
+        "A": 6,
+        "B": 15,
+        "C": 4,
+        "D": 2
+      },
+      "outlets": [
+        44,
+        44
+      ]
+    },
+    "high/ruins": {
+      "format": {
+        "validator": "2.0.0-dev.3.10",
+        "file": {
+          "errors": 0,
+          "warnings": 0,
+          "info": [],
+          "triangles": 8888
+        },
+        "geometry": {
+          "errors": 0,
+          "warnings": 0,
+          "info": [],
+          "triangles": 8888
+        }
+      },
+      "anchors": {
+        "stone_whd_m": [
+          1.14,
+          2.2,
+          0.63
+        ]
+      },
+      "faces": 8888,
+      "meshes": 9,
+      "ids": 9,
+      "bytes": 274444,
+      "counts": {
+        "A": 7,
+        "B": 0,
+        "C": 0,
+        "D": 2
+      },
+      "outlets": []
+    },
+    "mobile/restored": {
+      "format": {
+        "validator": "2.0.0-dev.3.10",
+        "file": {
+          "errors": 0,
+          "warnings": 0,
+          "info": [
+            "UNSUPPORTED_EXTENSION",
+            "UNUSED_OBJECT"
+          ],
+          "triangles": 56932
+        },
+        "geometry": {
+          "errors": 0,
+          "warnings": 0,
+          "info": [],
+          "triangles": 56932
+        }
+      },
+      "anchors": {
+        "court_axis_m": 39.57035,
+        "stone_whd_m": [
+          1.14,
+          2.2,
+          0.63
+        ],
+        "tower_axis_m": 41.59228
+      },
+      "faces": 56932,
+      "meshes": 27,
+      "ids": 24,
+      "bytes": 856912,
+      "counts": {
+        "A": 6,
+        "B": 15,
+        "C": 4,
+        "D": 2
+      },
+      "outlets": [
+        44,
+        44
+      ]
+    },
+    "mobile/ruins": {
+      "format": {
+        "validator": "2.0.0-dev.3.10",
+        "file": {
+          "errors": 0,
+          "warnings": 0,
+          "info": [
+            "UNSUPPORTED_EXTENSION",
+            "UNUSED_OBJECT"
+          ],
+          "triangles": 3096
+        },
+        "geometry": {
+          "errors": 0,
+          "warnings": 0,
+          "info": [],
+          "triangles": 3096
+        }
+      },
+      "anchors": {
+        "stone_whd_m": [
+          1.14,
+          2.2,
+          0.63
+        ]
+      },
+      "faces": 3096,
+      "meshes": 9,
+      "ids": 9,
+      "bytes": 79352,
+      "counts": {
+        "A": 7,
+        "B": 0,
+        "C": 0,
+        "D": 2
+      },
+      "outlets": []
+    }
+  },
+  "mobileTriangles": 60028,
+  "views": [
+    {
+      "kind": "file",
+      "width": 1440,
+      "height": 980,
+      "network_requests_bytes": 0
+    },
+    {
+      "kind": "file",
+      "width": 390,
+      "height": 844,
+      "network_requests_bytes": 0
+    },
+    {
+      "kind": "dist",
+      "width": 1280,
+      "height": 800,
+      "network_requests_bytes": 2695693
+    },
+    {
+      "kind": "file",
+      "width": 768,
+      "height": 1024,
+      "network_requests_bytes": 0
+    },
+    {
+      "kind": "file",
+      "width": 320,
+      "height": 690,
+      "network_requests_bytes": 0
+    },
+    {
+      "kind": "fallback",
+      "width": 390,
+      "height": 844,
+      "network_requests_bytes": 0
+    }
+  ],
+  "edge_high": {
+    "rms_x_px": 4.88,
+    "rms_y_px": 7.35,
+    "max_shift_px": 0,
+    "max_x_px": 9.32,
+    "max_y_px": 14.44
+  },
+  "edge_mobile": {
+    "rms_x_px": 4.77,
+    "rms_y_px": 7.31,
+    "max_shift_px": 1.15
+  },
+  "chromium": "149.0.7827.55",
+  "touch": {
+    "pinch": true,
+    "pick": true,
+    "slider_percent": 70,
+    "pan": true,
+    "reset": true,
+    "landscape": [
+      [
+        844,
+        390
+      ],
+      [
+        667,
+        375
+      ],
+      [
+        568,
+        320
+      ]
+    ]
+  },
+  "webkit": {
+    "version": "26.5",
+    "screens": [
+      {
+        "width": 1280,
+        "height": 800,
+        "state": "ready"
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "state": "ready"
+      }
+    ]
+  },
+  "markers_on_plane": 88,
+  "solids": {
+    "restored": 655,
+    "ruins": 75
+  },
+  "detached_groups": 0,
+  "records": 51,
+  "cards": 25,
+  "modelled": 24,
+  "boxes": 71,
+  "levels": {
+    "B": 139,
+    "D": 71,
+    "A": 3
+  },
+  "images": {
+    "15": {
+      "overlay_mean_error": 0.4834,
+      "overlay_peak_error": 1.5,
+      "frame_size": [
+        2360,
+        1335
+      ],
+      "rms_px": 3.83,
+      "max_px": 5.55,
+      "field_points": 8
+    },
+    "14": {
+      "overlay_mean_error": 0.5009,
+      "overlay_peak_error": 1.5,
+      "frame_size": [
+        2360,
+        1346
+      ],
+      "rms_px": 5.97,
+      "max_px": 9.67,
+      "field_points": 8
+    },
+    "16": {
+      "overlay_mean_error": 0.4927,
+      "overlay_peak_error": 1.5,
+      "frame_size": [
+        2328,
+        1320
+      ],
+      "rms_px": 4.28,
+      "max_px": 8.94,
+      "field_points": 8
+    }
+  },
+  "photo_dimensions": 19,
+  "dimensions_csv_rows": 237,
+  "inputs": {
+    "data/sources.jsonl": "5002d57941c9a18a2e22bf9f80836faadc3d8a7a57c913ee439b425af9363289",
+    "data/evidence/dashuifa_arch.yaml": "c9025a86d976bacd043bd101f47e82b40da734726ac559b993da9e5b565f1b2d",
+    "data/evidence/dashuifa_basins.yaml": "4302f58a20033ce7f66e146591674748c4616d9cfa52bd6f56d04f350e11b95f",
+    "data/evidence/dashuifa_crown.yaml": "5df01992852b844d4914d10bf0e345ebc954ebae322abbc711ef60a68b6dc758",
+    "data/evidence/dashuifa_curled_animals.yaml": "3f9210b8620d646654422af6fbb28724d5df6af1d872c8499dfe24b8e18469b8",
+    "data/evidence/dashuifa_deer.yaml": "ac3b5c16236fc9860c34c67027478a4e42ac6d8c7225e754d48406c09a464f3e",
+    "data/evidence/dashuifa_garden.yaml": "8fae4624f278d9f90bf3f29b97e5a4609b74724e2500f4fae7459480487d5822",
+    "data/evidence/dashuifa_hounds.yaml": "1e89bcc9c167fd11c8b1ff191a9d670177ba4b76b4978bee57aaefb87d0bf884",
+    "data/evidence/dashuifa_lion.yaml": "1ad652e353d699b7bee4458f86cbf6a0485f9f10635563a618041174b2dc5b81",
+    "data/evidence/dashuifa_outlets.yaml": "e959a8d57ecd738a8b41c76108c857caa4bffe4dcde1ee8fd53906b27757f538",
+    "data/evidence/dashuifa_pool.yaml": "07fc67ce8262c186d427a0f4c4ac81fdd317fee2feee9af5c3c7d38a0a5f9582",
+    "data/evidence/dashuifa_side_pools.yaml": "261eaffc3de3c8c26530648a060812649ae0cd7f74b8b5a85b3c685380934b52",
+    "data/evidence/dashuifa_towers.yaml": "580fe154027fa223eb1c2dfcb0a695f300a44d765bce27bfe5d760e596fbcba3",
+    "data/evidence/dashuifa_wings.yaml": "a6235a4d42fdc42d486d6af7094cf3cbd36888d7f13d7e843b9c69a32da18ce1",
+    "data/evidence/guanshuifa_garden.yaml": "99ad2ab42c301e15f987078785e4f6d12bf09b98c86db56289ac6d7cb1836ab2",
+    "data/evidence/guanshuifa_gates.yaml": "0accaf4682d83201cb179d03461aa316183db43018da9a9309bd364ce43e19e4",
+    "data/evidence/guanshuifa_screen.yaml": "cb6f5010eb1fa833ee3687dc91a3ea73f32bf2984fe7996bab3b27fe28b129df",
+    "data/evidence/guanshuifa_steps.yaml": "2b6ce106e499d44a7ce4c3295ac7f0241fc42843c6fa22b5e5eb93f1c0b9b5b5",
+    "data/evidence/guanshuifa_throne.yaml": "184e54d4014b3092e98eadbfb1c3a6cdcd3b3450eac517e8ae551a3d30f7db74",
+    "data/evidence/guanshuifa_top.yaml": "7e0224d44e6c4522eec00049542c8cb3f4b7ed89be488d4fd6991498119c423f",
+    "data/evidence/yuanyingguan_base.yaml": "4923205473029d046768707f4d37ef82d69d1e5ef32d43f9ff71a471a310d067",
+    "data/evidence/yuanyingguan_columns.yaml": "2823527f5f794c949bc153c3682597c53e64c9441d4408d1f6ae5b1e8a1ce977",
+    "data/evidence/yuanyingguan_entry.yaml": "c27fe6e6fa8b0bd8351beea88cbdf2354ccc315de5afb85c61fab6d3300c2303",
+    "data/evidence/yuanyingguan_facade.yaml": "0d76ca3f15f85568bf159c41c97495325ef489b4d5ac4b86db3a045685b121da",
+    "data/evidence/yuanyingguan_garden.yaml": "0eeccfca9aefc20ee9e813e3dc217968b26b16a3538bc6bfc9958055dd7c2374",
+    "data/evidence/yuanyingguan_rail.yaml": "a96185d2b14674656993b35cfc30a278e5fa2a1fbfbc4383d3643f00865f8618",
+    "blender/audit.py": "a419f735395021e7e40ed96da160eb6ae62d767cf02155190069a03a9a1ed03c",
+    "blender/build.py": "0111c2b5f70b55d44129df605c4f199e2f806cb86a64471f8d9b5af3624c533b",
+    "blender/fountain.py": "0cee71412039b1a09787a69de9816655c24cc7e375022da7e7bf747a201890da",
+    "blender/palace.py": "9e8e2125244ffe9a958f18d8aca9108a1dadf444322ae7f5fe9f4cba7cc2d28b",
+    "blender/probe.py": "6d1c8806c5825f49f4c6509afcc133368d77ce1e78c2cccd91f65ba40eaaf9af",
+    "blender/render.py": "dca73a5f45c6d90ecb62aea58a21057803dd16812a36dd77897c7c58e893e6f2",
+    "blender/screen.py": "651d033b0c62ad3b654c1e8e7ab614c55ed75e0598a8ec6c887a90b0e11f99ca",
+    "blender/solids.py": "2c9e6f5745d3d19a35067f3cd0f1ce885c080da789a72fd6700d660a9348ba26",
+    "scripts/model/cards.py": "6c9728086eb799846bd0d8a82e22b475fa8a27ab63044b1f023febba831c3c2d",
+    "scripts/model/fspy.cjs": "01ef7e800591d82f9653138d0baf1d37932e0c9bc969e750949a994cd7f79727",
+    "scripts/model/survey.py": "9325597c4f9ff26caf348f5826625de8d10d669df0110582b79e801b28d26f03",
+    "scripts/model/photo_refs.py": "605b35b8e4fee5458ecf42c06b58bad869ea5439f4b6e5089940f2dad70fb787",
+    "scripts/model/sidepool.py": "aafabd530be6c55ee7ddde3ddc2c94460240f450272fcbbc7f933c1738f89981",
+    "web/compress.mjs": "3dfde90f254bd8b39b25c27a105e43118bdfc7263852017178649201bd1c93d3",
+    "data/calibration/survey.json": "b89dcdbfbc3bc7702a814f6f4b1e34134cc91dc0e1bfe1ef389ffe360a22aacc",
+    "data/calibration/picks.json": "6583fdd68c3cf85686441be7e519e24f9cf7a634c9239477638d43eb2b3d7477",
+    "data/calibration/ties.json": "b3a95c73b0e701773063a9fee0ab919f50b1c31f5df01d405bb83bee3ec91eb0",
+    "data/calibration/observations.json": "e84d5418e00248774d4e621bc9d1b8e2d16e475fc99060080b723d2204812ab1",
+    "data/calibration/massing.yaml": "810c93513efe0a2d4b0363217d3f95b30041e8673cf4775fcaf376d8879a27f4",
+    "data/calibration/photo-references.json": "3bd78b9c54a95af583f22987427c78a99dbc29014295007a4f84bda78b0a6743",
+    "data/calibration/photo-checks.json": "f40dfd826399bc761b13f32e9df97a8838d014c3b6c5cf00c9c5bbe098c07561",
+    "data/calibration/edge-picks-15.json": "41e323004d925afca788ddea7e76227ac6466f60688f026f271649b1f8ea3f89"
+  },
+  "artifacts": {
+    "data/calibration/dimensions.csv": {
+      "bytes": 126671,
+      "sha256": "03edac7d7fcbbe214ae1e502d342d35235a453d92f4cd6b6d4682b893e074c98"
+    },
+    "data/calibration/mesh-bounds.json": {
+      "bytes": 11270,
+      "sha256": "5cef351b76bfaa1274a571258aba5d7d8c806493605b02c2b12492abf7677b0c"
+    },
+    "data/calibration/plate-14.fspy": {
+      "bytes": 2832938,
+      "sha256": "3c383e85f1cc61ba0b906b6dee134715212f11cd6562511961e1a629c80b7c97"
+    },
+    "data/calibration/plate-15.fspy": {
+      "bytes": 1245631,
+      "sha256": "4072f3b35a14a848d7d798616b5d0e283b8430374d3a8afeb438db26f32c03ff"
+    },
+    "data/calibration/plate-16.fspy": {
+      "bytes": 2429628,
+      "sha256": "76b1fc954feec3965651da887a8e35794ed793fc64ec8dba941552ccd13a4221"
+    },
+    "data/calibration/registration.json": {
+      "bytes": 13636,
+      "sha256": "183a12a23abb21e9337d5280f51cd22b27eb2d0e608f788a33b642ea6b5fd514"
+    },
+    "data/calibration/review-15-initial.json": {
+      "bytes": 11993,
+      "sha256": "3217c08fe8a56f214eac0d9ede4b414a1ec0f092fc9c67d630cc468118221cc5"
+    },
+    "data/calibration/review-15-interim.json": {
+      "bytes": 10272,
+      "sha256": "b4ca613bc36c03c518c4ad8d490ec84aa983da8db91493b56bba786fbe7bca2f"
+    },
+    "data/models/high/restored.blend": {
+      "bytes": 3265953,
+      "sha256": "711bf6d9e69fe23ff418dcaa8d2b3ed0396da3ac8048dd87946a15f0eb20258a"
+    },
+    "data/models/high/restored.glb": {
+      "bytes": 5663796,
+      "sha256": "023c880cbaf302cbfaf4554408dc23983a52f0054f685d4d3506716bb71b1d43"
+    },
+    "data/models/high/ruins.blend": {
+      "bytes": 191768,
+      "sha256": "ead948094872042ed137e6e53de30cbe2654bf359c6dc68ba6c2389e2055020c"
+    },
+    "data/models/high/ruins.glb": {
+      "bytes": 274444,
+      "sha256": "27683a7dae1cd30b978c8fb019df12120e198865f828956835ac94e463b8e46e"
+    },
+    "data/models/mobile/restored.glb": {
+      "bytes": 856912,
+      "sha256": "bf7d8f378991072787951a08e70e3ac02e57f98f923bed1bb9335d87e648eb20"
+    },
+    "data/models/mobile/ruins.glb": {
+      "bytes": 79352,
+      "sha256": "1ce36b5da9abf5eff7dc65ca04a7660aa336225cfe45d94622f0b1a09c28d268"
+    },
+    "data/scene.json": {
+      "bytes": 19255,
+      "sha256": "bae416e347a9dedc890514eebcc11143927d841167138ae6152d3903c16704be"
+    },
+    "docs/compare/14-calibration.jpg": {
+      "bytes": 1424446,
+      "sha256": "717c911631a715a8582c12089345921abdda9d4c74f3007a3ead8feb8a4d3d9b"
+    },
+    "docs/compare/14-overlay.png": {
+      "bytes": 6947553,
+      "sha256": "45665a3f32fb69ade0ee035cce564bc1b7c0f62beec1acdc89cc1ac3e6efb836"
+    },
+    "docs/compare/14-pair.jpg": {
+      "bytes": 680406,
+      "sha256": "ef405fda26e5128693b16edaa0ec133bc7b959a5d2943c107cfc1455da07a3f7"
+    },
+    "docs/compare/14-render.png": {
+      "bytes": 2752584,
+      "sha256": "4090e499456357f892cdb502b0cf06ba26cf675c0b879c0fd1f6eef9139a1d8a"
+    },
+    "docs/compare/14-ruins.png": {
+      "bytes": 2511650,
+      "sha256": "843993ad8bc5e5702c6506fc832bca192b31cfd9597b287de94c0c39d18e5ec5"
+    },
+    "docs/compare/15-calibration.jpg": {
+      "bytes": 1214582,
+      "sha256": "5d2cda290684db354a943cdacf02efd870ff626ef043a96a9a51c2ee17be03a9"
+    },
+    "docs/compare/15-edges.jpg": {
+      "bytes": 1340479,
+      "sha256": "bf4c92b5073cb45284241f2f69c2a400f73684acc7a98fc3c7d87d60132a90c1"
+    },
+    "docs/compare/15-overlay.png": {
+      "bytes": 5948951,
+      "sha256": "fb61c8f41cd625c6a99f1a54231cdadf942ffaa81ee2ac6a6ed1f49c538ff061"
+    },
+    "docs/compare/15-pair.jpg": {
+      "bytes": 635534,
+      "sha256": "4eebacc891a8698f9f4b7c334730b447ca84d833d974298fe4c48f9e9dfce746"
+    },
+    "docs/compare/15-render.png": {
+      "bytes": 2754709,
+      "sha256": "388dc4e67f3c6239ccb0ef3bc6ae67afa994014f958edff194c76519d8747b4d"
+    },
+    "docs/compare/15-ruins.png": {
+      "bytes": 2521441,
+      "sha256": "4dcfc8de112416a6ed2fb12c2d274bd5375759b6105e3b1fdca50f635eb494b9"
+    },
+    "docs/compare/16-calibration.jpg": {
+      "bytes": 1196517,
+      "sha256": "7721538a3c25b3a5b1334925f5c4120b3af23542a34eaf71e19fcc2c5384cc29"
+    },
+    "docs/compare/16-overlay.png": {
+      "bytes": 6465647,
+      "sha256": "62b374537de66f4d93bb859db74dfe5d61134d01730366071054c246f0875b00"
+    },
+    "docs/compare/16-pair.jpg": {
+      "bytes": 637365,
+      "sha256": "322457f39d671ff6d5e389167153964dc229d682a593275a7abda536e8796d87"
+    },
+    "docs/compare/16-render.png": {
+      "bytes": 2627841,
+      "sha256": "9823038e757d3b3a63e3ff2570beaad6657c6d9784e5c8a5e9c520b5ee865bd6"
+    },
+    "docs/compare/16-ruins.png": {
+      "bytes": 2475609,
+      "sha256": "cd2db8506af4a2917597cf82fcf1199f1b810ff5571bdcb11636ecea5f1f1dda"
+    },
+    "docs/white-model.html": {
+      "bytes": 6358831,
+      "sha256": "6f3468f8b009ee91d20425a9954ae0e9328e28809ee40837c3b9b6caef0f2a56"
+    }
+  }
+}

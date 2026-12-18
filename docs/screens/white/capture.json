@@ -1,0 +1,178 @@
+{
+  "build": "white",
+  "browser": "149.0.7827.55",
+  "html_sha256": "6f3468f8b009ee91d20425a9954ae0e9328e28809ee40837c3b9b6caef0f2a56",
+  "frames": [
+    {
+      "plate": 15,
+      "n": 0,
+      "width": 995.25,
+      "height": 562.984375,
+      "x": 63,
+      "y": 213.53125,
+      "coincident": true,
+      "render": true,
+      "opacity": 0,
+      "source": [
+        2360,
+        1335
+      ],
+      "label": "同机位渲染",
+      "controls": true,
+      "filename": "15-0.jpg",
+      "sha256": "0c64f9c9fca072ee80a9c851b6dcf5c094385e0027e7c14ed9363b1eb8029b83"
+    },
+    {
+      "plate": 15,
+      "n": 50,
+      "width": 995.25,
+      "height": 562.984375,
+      "x": 63,
+      "y": 213.53125,
+      "coincident": true,
+      "render": true,
+      "opacity": 0.5,
+      "source": [
+        2360,
+        1335
+      ],
+      "label": "同机位叠图",
+      "controls": true,
+      "filename": "15-50.jpg",
+      "sha256": "1f33e9e729598b9b1711e7ba502fac28f64c08a0aee8011f1d19e363b58b1446"
+    },
+    {
+      "plate": 15,
+      "n": 100,
+      "width": 995.25,
+      "height": 562.984375,
+      "x": 63,
+      "y": 213.53125,
+      "coincident": true,
+      "render": true,
+      "opacity": 1,
+      "source": [
+        2360,
+        1335
+      ],
+      "label": "铜版画原图",
+      "controls": true,
+      "filename": "15-100.jpg",
+      "sha256": "1d938eef0c0b14392fc296562237f924bd978666dba45f37fac6a46413008d59"
+    },
+    {
+      "plate": 14,
+      "n": 0,
+      "width": 995.25,
+      "height": 567.625,
+      "x": 63,
+      "y": 213.53125,
+      "coincident": true,
+      "render": true,
+      "opacity": 0,
+      "source": [
+        2360,
+        1346
+      ],
+      "label": "同机位渲染",
+      "controls": true,
+      "filename": "14-0.jpg",
+      "sha256": "b6d520f9196809a3ccc72c794f07156fff199519fd52b587e1620141eb5aa6e8"
+    },
+    {
+      "plate": 14,
+      "n": 50,
+      "width": 995.25,
+      "height": 567.625,
+      "x": 63,
+      "y": 213.53125,
+      "coincident": true,
+      "render": true,
+      "opacity": 0.5,
+      "source": [
+        2360,
+        1346
+      ],
+      "label": "同机位叠图",
+      "controls": true,
+      "filename": "14-50.jpg",
+      "sha256": "652ad8d66cd0f2ab90f0b38b309521c1d6b0393fab1588fb3981214c83782f1f"
+    },
+    {
+      "plate": 14,
+      "n": 100,
+      "width": 995.25,
+      "height": 567.625,
+      "x": 63,
+      "y": 213.53125,
+      "coincident": true,
+      "render": true,
+      "opacity": 1,
+      "source": [
+        2360,
+        1346
+      ],
+      "label": "铜版画原图",
+      "controls": true,
+      "filename": "14-100.jpg",
+      "sha256": "416d17003047d7a36a74e676238945c1e1c9eb52923de23fbb83389512d9b7de"
+    },
+    {
+      "plate": 16,
+      "n": 0,
+      "width": 995.25,
+      "height": 564.3125,
+      "x": 63,
+      "y": 213.53125,
+      "coincident": true,
+      "render": true,
+      "opacity": 0,
+      "source": [
+        2328,
+        1320
+      ],
+      "label": "同机位渲染",
+      "controls": true,
+      "filename": "16-0.jpg",
+      "sha256": "40caae67d425639de08aec12739161f427307ed9d2557334547b2135de3361f6"
+    },
+    {
+      "plate": 16,
+      "n": 50,
+      "width": 995.25,
+      "height": 564.3125,
+      "x": 63,
+      "y": 213.53125,
+      "coincident": true,
+      "render": true,
+      "opacity": 0.5,
+      "source": [
+        2328,
+        1320
+      ],
+      "label": "同机位叠图",
+      "controls": true,
+      "filename": "16-50.jpg",
+      "sha256": "35f2f431e808ec3bea7edb491db297ec9eb745ceba7156c627beebf4a9fdc1da"
+    },
+    {
+      "plate": 16,
+      "n": 100,
+      "width": 995.25,
+      "height": 564.3125,
+      "x": 63,
+      "y": 213.53125,
+      "coincident": true,
+      "render": true,
+      "opacity": 1,
+      "source": [
+        2328,
+        1320
+      ],
+      "label": "铜版画原图",
+      "controls": true,
+      "filename": "16-100.jpg",
+      "sha256": "192f7c162e4baa6b08292f4f51d8f910112cdec08483fa26aa5084165432378e"
+    }
+  ]
+}

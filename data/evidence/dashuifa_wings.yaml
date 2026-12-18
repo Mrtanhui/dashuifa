@@ -1,0 +1,341 @@
+---
+id: dashuifa_wings
+name_zh: 壁柱残段与两侧涡卷
+current_state: 可见竖向石作与向外下卷的曲线石构件。
+reconstruction:
+  geometry: 按现存卷曲方向、壁柱与中央残券相对位置记录左右两侧。
+  dimensions:
+    width_m: 23.83547
+    height_m: 9.5348
+    depth_m: 1.26328
+    levels:
+      width_m: B
+      height_m: B
+      depth_m: D
+    scenario_m:
+      width_m:
+      - 17.15652
+      - 42.24125
+      height_m:
+      - 6.871
+      - 16.73297
+      depth_m:
+      - 0.6062
+      - 2.98505
+    source: src_0001
+    method: B 级图像推导，分轴见 levels，误差见 scenario_m
+    scope: 两侧壁柱与涡卷合宽
+    scale_transfer: D
+  material: 石质可见，石种与原色未核。
+  evidence_level: A
+sources:
+- src_0011
+- src_0012
+- src_0016
+- src_0007
+- src_0001
+- src_0047
+- src_0048
+primary_source: src_0011
+confidence: 0.9
+confidence_scope: 仅评估所述形制，不含绝对尺寸及未知部分
+unresolved: 缺失柱头、背面连接和原装饰细部。
+conflicts:
+- ../conflicts.md#pools
+- ../conflicts.md#remnants
+status: massing_review
+verification_status: 未校验
+model:
+  plate: 15
+  reference_part: 两侧壁柱与涡卷合宽
+  image: src_0001
+  boxes:
+    envelope:
+      x_m: 0.00237
+      y_m: 17.79527
+      z_m: 0.0
+      width_m: 23.83547
+      height_m: 9.5348
+      depth_m: 1.26328
+      levels:
+        width_m: B
+        height_m: B
+        depth_m: D
+      scenario_m:
+        width_m:
+        - 17.15652
+        - 42.24125
+        height_m:
+        - 6.871
+        - 16.73297
+        depth_m:
+        - 0.6062
+        - 2.98505
+      pick_px:
+      - 815
+      - 1540
+      - 649
+      - 939
+      - 939
+      - 0.053
+    pier:
+      x_m: -6.03203
+      y_m: 17.79527
+      z_m: 1.57958
+      width_m: 2.95821
+      height_m: 7.82413
+      depth_m: 1.36078
+      levels:
+        width_m: B
+        height_m: B
+        depth_m: D
+      scenario_m:
+        width_m:
+        - 1.87618
+        - 5.84525
+        height_m:
+        - 5.43778
+        - 14.3279
+        depth_m:
+        - 0.57536
+        - 3.58509
+      pick_px:
+      - 949
+      - 1039
+      - 653
+      - 891
+      - 939
+      - 0.46
+    connector:
+      x_m: -3.79687
+      y_m: 17.79527
+      z_m: 1.6449
+      width_m: 1.90654
+      height_m: 3.18919
+      depth_m: 1.20112
+      levels:
+        width_m: B
+        height_m: B
+        depth_m: D
+      scenario_m:
+        width_m:
+        - 1.1066
+        - 4.01164
+        height_m:
+        - 2.04541
+        - 6.24758
+        depth_m:
+        - 0.46477
+        - 3.36977
+      pick_px:
+      - 1033
+      - 1091
+      - 792
+      - 889
+      - 939
+      - 0.63
+    wing:
+      x_m: -9.45017
+      y_m: 17.79527
+      z_m: 1.2186
+      width_m: 5.65286
+      height_m: 4.43811
+      depth_m: 1.41321
+      levels:
+        width_m: B
+        height_m: B
+        depth_m: D
+      scenario_m:
+        width_m:
+        - 3.8479
+        - 10.54363
+        height_m:
+        - 2.95955
+        - 8.42487
+        depth_m:
+        - 0.64131
+        - 3.51455
+      pick_px:
+      - 804
+      - 976
+      - 767
+      - 902
+      - 939
+      - 0.25
+    foundation:
+      x_m: -6.73867
+      y_m: 17.79527
+      z_m: 0.0
+      width_m: 7.78998
+      height_m: 2.07289
+      depth_m: 2.25909
+      levels:
+        width_m: B
+        height_m: B
+        depth_m: D
+      scenario_m:
+        width_m:
+        - 5.41207
+        - 14.26932
+        height_m:
+        - 1.26132
+        - 4.15925
+        depth_m:
+        - 1.04633
+        - 5.51747
+      pick_px:
+      - 854
+      - 1091
+      - 876
+      - 939
+      - 939
+      - 0.29
+  method: B 级图像推导。地图点至建筑的比例转接为 D 级。
+  assumption: 左右轮廓对读，卷曲段按左侧弧边拟合折线。两侧厚度取同券框。残态按照片左低右高，现状不对称。用两翼合宽和实物轮廓约束残高，左侧柱头缺失，右柱脚体块约占其残高的 36%。
+  assumption_level: D
+  ratio_rule: 所有未直接定尺的比例、点位及补全均为推演复原。无独立读数的外形尺寸作上下各三分之一敏感性试算。
+  evidence:
+  - src_0001
+  - src_0011
+  - src_0012
+  - src_0016
+  - src_0047
+  - src_0048
+  ratios:
+    foot: 0.37
+    cap: 0.095
+    landing: 0.29
+    top: 1.07
+    shaft: 0.82
+    step: 0.055
+    end_radius: 0.132
+    thickness: 0.27
+    front: 0.12
+    ruin_foot: 0.36
+  profile:
+  - - 0
+    - 0.04
+  - - 0.14
+    - 0.12
+  - - 0.27
+    - 0.33
+  - - 0.43
+    - 0.64
+  - - 0.58
+    - 0.82
+  - - 0.74
+    - 0.86
+  - - 0.8
+    - 0.77
+  additional_dimensions:
+    左侧壁柱残高:
+      label: 左侧壁柱残高
+      metres: 3.85825
+      scenario_m:
+      - 1.24831
+      - 10.23421
+      level: D
+      source_level: A
+      state: ruins
+      sources:
+      - src_0012
+      - src_0011
+      - src_0001
+      - src_0047
+      - src_0048
+      ratios:
+        src_0012:
+        - 0.16187
+        - 0.14269
+        - 0.18171
+        src_0011:
+        - 0.13212
+        - 0.10914
+        - 0.15608
+      expression: src_0012 的 135 / 834 × 第 15 幅两翼合宽。两次取边包络随图尺变化，非共面另作 ±1/3 试算。
+    右侧壁柱残高:
+      label: 右侧壁柱残高
+      metres: 6.77333
+      scenario_m:
+      - 2.84489
+      - 17.24006
+      level: D
+      source_level: A
+      state: ruins
+      sources:
+      - src_0012
+      - src_0011
+      - src_0001
+      - src_0047
+      - src_0048
+      ratios:
+        src_0012:
+        - 0.28417
+        - 0.26297
+        - 0.3061
+        src_0011:
+        - 0.27461
+        - 0.24873
+        - 0.30159
+      expression: src_0012 的 237 / 834 × 第 15 幅两翼合宽。两次取边包络随图尺变化，非共面另作 ±1/3 试算。
+    低联系段顶高:
+      label: 低联系段顶高
+      metres: 3.02949
+      scenario_m:
+      - 1.1902
+      - 8.49274
+      level: D
+      source_level: A
+      state: ruins
+      sources:
+      - src_0012
+      - src_0011
+      - src_0001
+      - src_0047
+      - src_0048
+      ratios:
+        src_0012:
+        - 0.1271
+        - 0.10849
+        - 0.14634
+        src_0011:
+        - 0.12694
+        - 0.10406
+        - 0.15079
+      expression: src_0012 的 106 / 834 × 第 15 幅两翼合宽。两次取边包络随图尺变化，非共面另作 ±1/3 试算。
+    翼端涡卷顶高:
+      label: 翼端涡卷顶高
+      metres: 3.97266
+      scenario_m:
+      - 1.68603
+      - 11.32403
+      level: D
+      source_level: A
+      state: ruins
+      sources:
+      - src_0012
+      - src_0011
+      - src_0001
+      - src_0047
+      - src_0048
+      ratios:
+        src_0012:
+        - 0.16667
+        - 0.14741
+        - 0.18659
+        src_0011:
+        - 0.17617
+        - 0.15228
+        - 0.20106
+      expression: src_0012 的 139 / 834 × 第 15 幅两翼合宽。两次取边包络随图尺变化，非共面另作 ±1/3 试算。
+  ruin_keys:
+    left: 左侧壁柱残高
+    right: 右侧壁柱残高
+    join: 低联系段顶高
+    curl: 翼端涡卷顶高
+  ruin_note: 两翼总宽暂沿用第 15 幅的控制框，柱残高由两张 CC 现状照的比例限定。左低右高，台脚只示可见部分。
+  origin_xyz_yaw_deg:
+  - 0
+  - -10.80299
+  - 0
+  - 0

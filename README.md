@@ -1,0 +1,99 @@
+# 大水法重生
+
+**[打开白模审阅页](docs/white-model.html)**　[第 15 幅 50% 叠图](docs/compare/15-overlay.png)　[三幅并排比较](docs/compare/README.md)　[第 15 幅轮廓复核](docs/compare/15-edges.jpg)　[尺寸与误差](docs/dimensions.md)　[技术复核](docs/review-checks.md)
+
+[Cloudflare Pages](https://dashuifa.pages.dev/) · [GitHub Pages](https://mrtanhui.github.io/dashuifa/) · [构图复审](docs/review-composition.md) · [两轮调整](docs/composition-iterations.md) · [来源和许可](docs/sources_report.md)
+
+取乾隆朝西洋楼铜版画第 15、14、16 幅为三个独立机位。可见外表面白模已通过构图复审。63 个关键点、253 个轮廓采样点及三档网页叠图可复核。项目展示复原假设，不可作为工程实测。
+
+<img src="docs/qr.png" width="156" alt="Cloudflare Pages 入口">　<img src="docs/qr-github.png" width="156" alt="GitHub Pages 入口">
+
+从左到右为 Cloudflare Pages、GitHub Pages。手机可在微信内长按识别。
+
+## 审阅构图
+
+直接在浏览器打开 `docs/white-model.html`，不需要安装或启动服务器。审阅用的移动模型、版画和渲染已内嵌。来源链接需要联网。
+
+1. 默认是机位 1，大水法正面。按“叠加 50%”或拖动“铜版画透明度”。先看双塔、中央券顶、两侧层树与池前缘。滑块 0% 显示白模，100% 显示版画。
+2. 选择“现状残迹”检查留下的部分。切回“复原白模”后可拖动旋转、滚轮或双指缩放，点选体块查看来源。转动后操作透明度滑块会重新锁定原画机位。用放大审阅中的加减键能同步放大两层，并可拖动看局部。
+3. 依次选择第 14 幅远瀛观、第 16 幅观水法，或用“全轴线”查看三者相对位置。允许 WebGL 2 时能实时转动，无法启动三维时仍可看固定机位对照并浏览构件目录。
+4. “标定与尺度”可查 fSpy 机位、八点偏差和定尺条件。第 15 幅还可展开 40 处轮廓偏差，查看双塔、侧池、树干和步道。“只看 A/B”按网格形制筛选。某件实物外形可辨，厚度、间距或绝对比例仍可能取 D 级推演值。
+
+也可以从 [第 15 幅](docs/white-model.html#15-50)、[第 14 幅](docs/white-model.html#14-50)、[第 16 幅](docs/white-model.html#16-50)直接进入 50% 叠图。文件地址末尾使用 `#15-ruins` 可查看同机位残迹。
+
+## 交付物
+
+| 项目 | 入口 |
+| --- | --- |
+| 移动模型 | [复原](data/models/mobile/restored.glb) · [残迹](data/models/mobile/ruins.glb) · 需支持 EXT_meshopt_compression |
+| 高精度白模 | [复原 GLB](data/models/high/restored.glb) · [残迹 GLB](data/models/high/ruins.glb) · Blender 工程按文末说明本地生成 |
+| 相机和现场比例 | [场景](data/scene.json) · [第 15 幅 fSpy](data/calibration/plate-15.fspy) · [第 14 幅](data/calibration/plate-14.fspy) · [第 16 幅](data/calibration/plate-16.fspy) · [读图点](data/calibration/picks.json) |
+| 尺寸和复核 | [逐项 CSV](data/calibration/dimensions.csv) · [体块参数](data/calibration/massing.yaml) · [照片读数](data/calibration/photo-references.json) · [投影误差](data/calibration/registration.json) · [结果和文件摘要](data/calibration/validation.json) |
+| 资料 | [可商用 B 级图录](docs/gallery.html) · [51 条资料](docs/sources_report.md) · [来源 JSONL](data/sources.jsonl) · [25 组构件卡](docs/coverage.md) · [冲突台账](data/conflicts.md) |
+| 项目 | [方法与范围](docs/methodology.md) · [计划](docs/plan.md) · [进展](docs/progress.md) · [待定项](docs/open_questions.md) · [选型](docs/stack.md) · [原始任务书](AGENTS.md) |
+
+24 组卡片生成网格，卷尾兽暂缓。形制等级与尺寸等级分开。观水法中央屏心采用公开实物读数。大水法和远瀛观缺可靠的现场建筑边长，使用 OpenStreetMap 景点间距经示意图转接，米制换算属 D 级。三幅利用 fSpy 官方求解器校准投影。复原状态保留画中比例，残迹状态参考现状照片。两态的差异包含绘画、遮挡和复位误差。铜管暂按每塔 44 个实心标记，88 根异说和分圈假设在网页可查。
+
+## 在本机复现
+
+下列命令在 `dashuifa/` 根目录执行，不会上传或部署。当前机器已具备所需依赖和获准的本地原图。
+
+```sh
+python3 scripts/run.py --browser
+```
+
+重建会从读数生成标尺与 fSpy 工程，重新计算 YAML 卡片的 model、尺寸及相关引用，读取卡片建模，覆盖派生的工程、模型、六帧渲染、对照图、网页和报告。修改读图点或比例时先改 [标定输入](data/calibration/)，保留原始证据与异议。日志在 `.build/blender-*.log`，成功后可直接打开离线页。静态站在 `web/dist/`，仅将该目录作为本地预览根目录。
+
+```sh
+# 复用上次通过检查的工程和渲染，检查输入摘要并重新完成投影、页面和报告
+python3 scripts/run.py --check --browser
+
+# 在本地浏览静态站，按 Ctrl+C 停止
+python3 -m http.server 4173 --bind 127.0.0.1 --directory web/dist
+```
+
+在浏览器访问 `http://127.0.0.1:4173/`。省略 `--browser` 会跳过交互回归，合成图像仍使用断网 Chromium。复用模式在建模输入改变时会要求执行完整重建，避免用旧渲染配新参数。
+
+## 在其他环境准备依赖
+
+已验证 macOS、Python 3.12、Node 24 和 npm 11、Ruby、Git、[Blender 4.5 LTS](https://download.blender.org/release/Blender4.5/)。需要可用的中文字体。Blender 后台运行仍需可用图形服务。可用 `BLENDER_BIN` 指定程序，用 `DASHUIFA_PYTHON` 指定计算用解释器，用 `FSPY_SOURCE` 指定 fSpy 源码绝对路径。首次准备可能需要联网。
+
+```sh
+python3.12 -m venv .venv
+.venv/bin/python3 -m pip install -r scripts/model/requirements.txt
+(cd web && npm ci --ignore-scripts --legacy-peer-deps --no-audit --no-fund && npx playwright install chromium)
+git clone https://github.com/stuffmatic/fSpy.git .tools/fSpy
+git -C .tools/fSpy checkout --detach 702189ec5acbbd2c8ba492db0e52ecb5fc908f5c
+```
+
+如需复核 WebKit，在根目录执行以下命令。指定目录就绪后，`--browser` 会自动多测一次。测试拦截全部 HTTP(S) 请求，核查本地文件能否独立显示。Playwright 的桌面和触屏视口不代替真机验收。
+
+```sh
+(cd web && PLAYWRIGHT_BROWSERS_PATH="$PWD/../.tools/pw-webkit" ./node_modules/.bin/playwright install webkit)
+```
+
+原件目录 `data/raw/` 默认不提交。缺少原件时先按[采集说明](scraper/README.md)核对，再执行 `.venv/bin/python3 scraper/archive.py`，仅恢复逐项授权的清单，需 curl 和 macOS sips。若许可、修订号或摘要变化，须重新查证。没有原始文件也能直接阅读已经生成的离线白模。
+
+### 独立复核
+
+```sh
+.venv/bin/python3 scripts/check_research.py
+.venv/bin/python3 -m unittest discover -s scraper
+(cd web && node check-gallery.mjs)
+python3 scripts/phase0.py --browser
+python3 scripts/test_run.py -v
+```
+
+资料检查核对文件 SHA-256、感知哈希、许可、异版及每十条报告。阶段 0 测试方块只在 `web/probe/` 与 `.build/` 的测试路径中运行。它不会替换正式网页。技术仓库核查另见[快照](docs/github.json)、[仓库列表](scripts/repositories.txt)和[快照脚本](scripts/github_snapshot.py)。
+
+## 来源、致谢与联系
+
+感谢清宫铜版画与历史照片的收藏和数字化机构、Wikimedia Commons 贡献者、圆明园遗址公园与相关研究者。网页采用三张已核准的公有领域版画、项目生成的几何和渲染图。研究用原图、当代照片不随网页分发。地图数据来自 [© OpenStreetMap 贡献者](https://www.openstreetmap.org/copyright)，ODbL 1.0。Chumwa 绘制的[平面示意图](https://commons.wikimedia.org/wiki/File:Gartenplan_der_Xiyang_Lou.png)按 CC BY-SA 2.5 登记，仅用于研究取点。各文件适用的版本与署名见[资料报告](docs/sources_report.md)。感谢 fSpy、Blender、three.js、meshoptimizer、Vite、TypeScript 和 Playwright 社区。
+
+维护与勘误请访问 [Mrtanhui/dashuifa](https://github.com/Mrtanhui/dashuifa)。公开版采集器使用 `Dashuifa-Rebirth/1.0 (+https://github.com/Mrtanhui/dashuifa)`。运行者可用 `DASHUIFA_CONTACT_EMAIL` 补充获准公开的联系邮箱。
+
+## 文件分发
+
+对外只提供经检查的代码、证据目录、对应许可允许的衍生图与导出模型。原始资料不整包分发。每个源文件的获取地址、原始文件名、许可和校验值见 [资料目录](data/sources.jsonl) 与 [授权清单](scraper/approved.json)。仅取 `usable_in_product=true` 且具有明确再使用条件的指定版本，按目录中的 `local_path` 放回。遇到站点禁止访问时停止。不得用其他版本覆盖后绕过哈希校验。
+
+单个超过 50 MB 的文件、Blender 工程、备份和中间缓存均不入库。按上文准备依赖和已许可原件后运行 `python3 scripts/run.py --browser` 即可再生成 `data/models/high/{restored,ruins}.blend`，两份工程包含机位和完整网格。线上预览只加载移动级模型。

@@ -1,0 +1,690 @@
+{
+  "restored": {
+    "dashuifa_arch": {
+      "id": "dashuifa_arch",
+      "level": "A",
+      "plate": 15,
+      "xyz_min_max_m": [
+        [
+          -3.8066,
+          3.8066
+        ],
+        [
+          7.0752,
+          8.82186
+        ],
+        [
+          0.0,
+          11.99683
+        ]
+      ]
+    },
+    "dashuifa_basins": {
+      "id": "dashuifa_basins",
+      "level": "C",
+      "plate": 15,
+      "xyz_min_max_m": [
+        [
+          -2.15869,
+          2.15869
+        ],
+        [
+          5.16529,
+          7.49667
+        ],
+        [
+          0.89004,
+          7.77872
+        ]
+      ]
+    },
+    "dashuifa_crown": {
+      "id": "dashuifa_crown",
+      "level": "B",
+      "plate": 15,
+      "xyz_min_max_m": [
+        [
+          -6.82,
+          6.82
+        ],
+        [
+          6.99228,
+          8.42211
+        ],
+        [
+          9.33797,
+          15.58835
+        ]
+      ]
+    },
+    "dashuifa_deer": {
+      "id": "dashuifa_deer",
+      "level": "C",
+      "plate": 15,
+      "xyz_min_max_m": [
+        [
+          -1.59204,
+          1.59204
+        ],
+        [
+          -1.14627,
+          1.14627
+        ],
+        [
+          0.0,
+          2.99548
+        ]
+      ]
+    },
+    "dashuifa_garden": {
+      "id": "dashuifa_garden",
+      "level": "B",
+      "plate": 15,
+      "xyz_min_max_m": [
+        [
+          -29.84801,
+          29.84801
+        ],
+        [
+          -23.96057,
+          12.76952
+        ],
+        [
+          0.0,
+          18.64595
+        ]
+      ]
+    },
+    "dashuifa_hounds": {
+      "id": "dashuifa_hounds",
+      "level": "C",
+      "plate": 15,
+      "xyz_min_max_m": [
+        [
+          -5.76546,
+          5.76546
+        ],
+        [
+          -4.15293,
+          4.83969
+        ],
+        [
+          0.21225,
+          1.31666
+        ]
+      ]
+    },
+    "dashuifa_lion": {
+      "id": "dashuifa_lion",
+      "level": "C",
+      "plate": 15,
+      "xyz_min_max_m": [
+        [
+          -0.60963,
+          0.60963
+        ],
+        [
+          6.6095,
+          7.53615
+        ],
+        [
+          7.74576,
+          8.8333
+        ]
+      ]
+    },
+    "dashuifa_outlets.east": {
+      "id": "dashuifa_outlets",
+      "level": "D",
+      "plate": 15,
+      "xyz_min_max_m": [
+        [
+          15.23794,
+          26.35434
+        ],
+        [
+          -18.08457,
+          -3.52141
+        ],
+        [
+          0.16271,
+          1.00052
+        ]
+      ]
+    },
+    "dashuifa_outlets.west": {
+      "id": "dashuifa_outlets",
+      "level": "D",
+      "plate": 15,
+      "xyz_min_max_m": [
+        [
+          -26.35434,
+          -15.23794
+        ],
+        [
+          -18.08457,
+          -3.52141
+        ],
+        [
+          0.16271,
+          1.00052
+        ]
+      ]
+    },
+    "dashuifa_pool": {
+      "id": "dashuifa_pool",
+      "level": "B",
+      "plate": 15,
+      "xyz_min_max_m": [
+        [
+          -11.23658,
+          11.23658
+        ],
+        [
+          -7.44566,
+          7.20254
+        ],
+        [
+          0.0,
+          0.37902
+        ]
+      ]
+    },
+    "dashuifa_side_pools": {
+      "id": "dashuifa_side_pools",
+      "level": "B",
+      "plate": 15,
+      "xyz_min_max_m": [
+        [
+          -27.80101,
+          27.80101
+        ],
+        [
+          -18.79435,
+          -2.81163
+        ],
+        [
+          0.0,
+          0.40677
+        ]
+      ]
+    },
+    "dashuifa_towers.east": {
+      "id": "dashuifa_towers",
+      "level": "B",
+      "plate": 15,
+      "xyz_min_max_m": [
+        [
+          19.23159,
+          22.36069
+        ],
+        [
+          -12.36753,
+          -9.23845
+        ],
+        [
+          0.0,
+          13.89398
+        ]
+      ]
+    },
+    "dashuifa_towers.west": {
+      "id": "dashuifa_towers",
+      "level": "B",
+      "plate": 15,
+      "xyz_min_max_m": [
+        [
+          -22.36069,
+          -19.23159
+        ],
+        [
+          -12.36753,
+          -9.23845
+        ],
+        [
+          0.0,
+          13.89398
+        ]
+      ]
+    },
+    "dashuifa_wings": {
+      "id": "dashuifa_wings",
+      "level": "A",
+      "plate": 15,
+      "xyz_min_max_m": [
+        [
+          -12.2766,
+          12.2766
+        ],
+        [
+          6.91063,
+          9.52246
+        ],
+        [
+          0.0,
+          9.40371
+        ]
+      ]
+    },
+    "guanshuifa_garden": {
+      "id": "guanshuifa_garden",
+      "level": "B",
+      "plate": 16,
+      "xyz_min_max_m": [
+        [
+          -15.30667,
+          15.30667
+        ],
+        [
+          -34.73691,
+          -22.98302
+        ],
+        [
+          0.0,
+          5.44695
+        ]
+      ]
+    },
+    "guanshuifa_gates": {
+      "id": "guanshuifa_gates",
+      "level": "B",
+      "plate": 16,
+      "xyz_min_max_m": [
+        [
+          -11.78034,
+          11.78034
+        ],
+        [
+          -32.58491,
+          -28.07899
+        ],
+        [
+          0.0,
+          4.26431
+        ]
+      ]
+    },
+    "guanshuifa_screen": {
+      "id": "guanshuifa_screen",
+      "level": "A",
+      "plate": 16,
+      "xyz_min_max_m": [
+        [
+          -4.26404,
+          4.26404
+        ],
+        [
+          -32.11559,
+          -30.59243
+        ],
+        [
+          0.0,
+          4.96912
+        ]
+      ]
+    },
+    "guanshuifa_steps": {
+      "id": "guanshuifa_steps",
+      "level": "A",
+      "plate": 16,
+      "xyz_min_max_m": [
+        [
+          -4.32076,
+          4.32076
+        ],
+        [
+          -32.09547,
+          -28.42932
+        ],
+        [
+          0.0,
+          1.19847
+        ]
+      ]
+    },
+    "guanshuifa_throne": {
+      "id": "guanshuifa_throne",
+      "level": "B",
+      "plate": 16,
+      "xyz_min_max_m": [
+        [
+          -1.02761,
+          1.02761
+        ],
+        [
+          -31.09377,
+          -29.80843
+        ],
+        [
+          0.64192,
+          3.71598
+        ]
+      ]
+    },
+    "guanshuifa_top": {
+      "id": "guanshuifa_top",
+      "level": "B",
+      "plate": 16,
+      "xyz_min_max_m": [
+        [
+          -4.05797,
+          4.05797
+        ],
+        [
+          -31.95164,
+          -30.46289
+        ],
+        [
+          4.34026,
+          6.03361
+        ]
+      ]
+    },
+    "guanshuifa_top.markers": {
+      "id": "guanshuifa_top",
+      "level": "B",
+      "plate": 16,
+      "xyz_min_max_m": [
+        [
+          -5.78206,
+          5.78206
+        ],
+        [
+          -32.14263,
+          -31.27679
+        ],
+        [
+          0.0,
+          3.57879
+        ]
+      ]
+    },
+    "yuanyingguan_base": {
+      "id": "yuanyingguan_base",
+      "level": "A",
+      "plate": 14,
+      "xyz_min_max_m": [
+        [
+          -20.05821,
+          20.05821
+        ],
+        [
+          8.72065,
+          49.94455
+        ],
+        [
+          0.0,
+          6.57906
+        ]
+      ]
+    },
+    "yuanyingguan_columns": {
+      "id": "yuanyingguan_columns",
+      "level": "A",
+      "plate": 14,
+      "xyz_min_max_m": [
+        [
+          -4.48118,
+          4.48118
+        ],
+        [
+          27.79074,
+          29.8851
+        ],
+        [
+          5.30237,
+          11.79245
+        ]
+      ]
+    },
+    "yuanyingguan_entry": {
+      "id": "yuanyingguan_entry",
+      "level": "B",
+      "plate": 14,
+      "xyz_min_max_m": [
+        [
+          -3.65781,
+          3.65781
+        ],
+        [
+          28.58982,
+          29.76815
+        ],
+        [
+          5.47419,
+          16.84437
+        ]
+      ]
+    },
+    "yuanyingguan_facade": {
+      "id": "yuanyingguan_facade",
+      "level": "B",
+      "plate": 14,
+      "xyz_min_max_m": [
+        [
+          -15.41579,
+          15.41579
+        ],
+        [
+          25.20567,
+          49.48417
+        ],
+        [
+          5.1215,
+          22.0913
+        ]
+      ]
+    },
+    "yuanyingguan_garden": {
+      "id": "yuanyingguan_garden",
+      "level": "B",
+      "plate": 14,
+      "xyz_min_max_m": [
+        [
+          -17.78465,
+          17.78465
+        ],
+        [
+          16.59406,
+          22.87714
+        ],
+        [
+          4.50428,
+          10.14823
+        ]
+      ]
+    },
+    "yuanyingguan_rail": {
+      "id": "yuanyingguan_rail",
+      "level": "B",
+      "plate": 14,
+      "xyz_min_max_m": [
+        [
+          -17.92064,
+          17.92064
+        ],
+        [
+          6.25516,
+          13.73441
+        ],
+        [
+          0.0,
+          6.3414
+        ]
+      ]
+    }
+  },
+  "ruins": {
+    "dashuifa_arch": {
+      "id": "dashuifa_arch",
+      "level": "A",
+      "plate": 15,
+      "xyz_min_max_m": [
+        [
+          -2.94368,
+          2.94368
+        ],
+        [
+          7.0752,
+          8.82186
+        ],
+        [
+          0.0,
+          8.30649
+        ]
+      ]
+    },
+    "dashuifa_pool": {
+      "id": "dashuifa_pool",
+      "level": "D",
+      "plate": 15,
+      "xyz_min_max_m": [
+        [
+          -11.23658,
+          11.23658
+        ],
+        [
+          -6.78649,
+          6.03068
+        ],
+        [
+          0.0,
+          0.29564
+        ]
+      ]
+    },
+    "dashuifa_side_pools": {
+      "id": "dashuifa_side_pools",
+      "level": "D",
+      "plate": 15,
+      "xyz_min_max_m": [
+        [
+          -27.4134,
+          27.80101
+        ],
+        [
+          -18.79435,
+          -2.81163
+        ],
+        [
+          0.0,
+          0.16271
+        ]
+      ]
+    },
+    "dashuifa_wings": {
+      "id": "dashuifa_wings",
+      "level": "A",
+      "plate": 15,
+      "xyz_min_max_m": [
+        [
+          -11.91774,
+          11.91774
+        ],
+        [
+          6.91063,
+          9.25137
+        ],
+        [
+          0.0,
+          6.77333
+        ]
+      ]
+    },
+    "guanshuifa_screen": {
+      "id": "guanshuifa_screen",
+      "level": "A",
+      "plate": 16,
+      "xyz_min_max_m": [
+        [
+          -6.74594,
+          6.74594
+        ],
+        [
+          -32.09547,
+          -30.73111
+        ],
+        [
+          0.0,
+          5.57262
+        ]
+      ]
+    },
+    "guanshuifa_steps": {
+      "id": "guanshuifa_steps",
+      "level": "A",
+      "plate": 16,
+      "xyz_min_max_m": [
+        [
+          -4.32076,
+          4.32076
+        ],
+        [
+          -32.09547,
+          -28.42932
+        ],
+        [
+          0.0,
+          0.64192
+        ]
+      ]
+    },
+    "guanshuifa_top.markers": {
+      "id": "guanshuifa_top",
+      "level": "A",
+      "plate": 16,
+      "xyz_min_max_m": [
+        [
+          7.03391,
+          7.89975
+        ],
+        [
+          -32.14263,
+          -31.27679
+        ],
+        [
+          0.0,
+          3.57879
+        ]
+      ]
+    },
+    "yuanyingguan_base": {
+      "id": "yuanyingguan_base",
+      "level": "A",
+      "plate": 14,
+      "xyz_min_max_m": [
+        [
+          -19.78518,
+          19.78518
+        ],
+        [
+          8.72065,
+          49.94455
+        ],
+        [
+          0.0,
+          5.16669
+        ]
+      ]
+    },
+    "yuanyingguan_columns": {
+      "id": "yuanyingguan_columns",
+      "level": "A",
+      "plate": 14,
+      "xyz_min_max_m": [
+        [
+          -13.4814,
+          12.5722
+        ],
+        [
+          30.04392,
+          46.39188
+        ],
+        [
+          5.16669,
+          11.344
+        ]
+      ]
+    }
+  }
+}

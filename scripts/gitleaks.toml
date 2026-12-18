@@ -1,0 +1,11 @@
+title = "Dashuifa public corpus"
+[extend]
+useDefault = true
+
+# Literal bibliographic work identifier. Do not exempt a whole file, line or rule.
+[[allowlists]]
+description = "Siren's 1922 Yuanyingguan photo catalogue slug"
+condition = "AND"
+paths = ['''(^|/)data/sources\.jsonl$''']
+regexTarget = "secret"
+regexes = ['''^siren-yuanyingguan-1922$''']

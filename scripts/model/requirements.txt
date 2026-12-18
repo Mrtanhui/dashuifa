@@ -1,0 +1,5 @@
+# Python 3.12, including local archive and evidence checks.
+numpy==2.5.5
+Pillow==13.0.0
+PyYAML==6.0.5
+lxml==6.1.1

@@ -1,0 +1,22 @@
+{
+  "name": "dashuifa-web",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "check": "node check.mjs"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.180.0",
+    "gltf-validator": "2.0.0-dev.3.10",
+    "meshoptimizer": "0.22.0",
+    "playwright": "1.61.1",
+    "typescript": "6.0.3",
+    "vite": "8.1.0"
+  }
+}

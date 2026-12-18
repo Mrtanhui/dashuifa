@@ -1,0 +1,139 @@
+---
+id: dashuifa_hounds
+name_zh: 猎犬群喷泉
+current_state: 所核现状照片中未见原位犬群。
+reconstruction:
+  geometry: 资料支持十犬向鹿喷水。组数来自文字，版画只辅助辨认水景布局。
+  dimensions:
+    width_m: 1.90305
+    height_m: 1.10441
+    depth_m: 0.58995
+    levels:
+      width_m: B
+      height_m: B
+      depth_m: D
+    scenario_m:
+      width_m:
+      - 1.1706
+      - 3.79216
+      height_m:
+      - 0.58894
+      - 2.37059
+      depth_m:
+      - 0.24193
+      - 1.56743
+    source: src_0001
+    method: B 级图像推导，分轴见 levels，误差见 scenario_m
+    scope: 单犬站位包络
+    scale_transfer: D
+  material: 园方称铜制，表面处理及原色未核。
+  evidence_level: C
+sources:
+- src_0021
+- src_0034
+- src_0032
+- src_0001
+- src_0011
+- src_0043
+- src_0047
+- src_0048
+primary_source: src_0021
+confidence: 0.55
+confidence_scope: 仅评估所述形制，不含绝对尺寸及未知部分
+unresolved: 各犬姿态、高低、分组角度与落点。
+conflicts:
+- ../conflicts.md#animals
+status: massing_review
+verification_status: 未校验
+model:
+  plate: 15
+  reference_part: 单犬站位包络
+  image: src_0001
+  boxes:
+    body:
+      x_m: -3.19952
+      y_m: 7.69712
+      z_m: 0.0
+      width_m: 1.90305
+      height_m: 1.10441
+      depth_m: 0.58995
+      levels:
+        width_m: B
+        height_m: B
+        depth_m: D
+      scenario_m:
+        width_m:
+        - 1.1706
+        - 3.79216
+        height_m:
+        - 0.58894
+        - 2.37059
+        depth_m:
+        - 0.24193
+        - 1.56743
+      pick_px:
+      - 1027
+      - 1096
+      - 977
+      - 1017
+      - 1017
+      - 0.31
+  method: B 级图像推导。地图点至建筑的比例转接为 D 级。
+  assumption: 依据第15幅左右组团和每侧五犬。按池缘分置五个轮廓重心，朝向、进深、身首位置参照同画犬形，头心距取站位宽的 0.286，以保持白模连续，均为 D 级。
+  assumption_level: D
+  ratio_rule: 所有未直接定尺的比例、点位及补全均为推演复原。无独立读数的外形尺寸作上下各三分之一敏感性试算。
+  evidence:
+  - src_0001
+  - src_0021
+  - src_0043
+  - src_0047
+  - src_0048
+  ratios:
+    leg: 0.38
+    span: 0.62
+    body: 0.44
+    neck: 0.35
+    head: 0.28
+    heel: 0.22
+    rise: 0.23
+    snout: 0.286
+    foot: 0.18
+  counts:
+    per_side: 5
+  placements_px:
+  - - 1067
+    - 1023
+    - -12
+  - - 1013
+    - 995
+    - -4
+  - - 1008
+    - 972
+    - 9
+  - - 1064
+    - 957
+    - 23
+  - - 1100
+    - 978
+    - 34
+  placements_m:
+  - - -3.01075
+    - 7.05651
+    - -12
+  - - -4.75339
+    - 10.20545
+    - -4
+  - - -5.15417
+    - 13.09097
+    - 9
+  - - -3.57327
+    - 15.13932
+    - 23
+  - - -2.32489
+    - 12.30665
+    - 34
+  origin_xyz_yaw_deg:
+  - 0
+  - -10.80299
+  - 0
+  - 0

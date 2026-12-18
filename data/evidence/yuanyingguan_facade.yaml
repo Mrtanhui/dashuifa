@@ -1,0 +1,481 @@
+---
+id: yuanyingguan_facade
+name_zh: 远瀛观主体立面与屋顶
+current_state: 正面已不见版画所示完整楼体。
+reconstruction:
+  geometry: 第 14 幅显示中部突出、两翼和屋顶。开间解释来自 src_0022 研究。
+  dimensions:
+    width_m: 30.30675
+    height_m: 16.36615
+    depth_m: 23.2999
+    levels:
+      width_m: B
+      height_m: B
+      depth_m: D
+    scenario_m:
+      width_m:
+      - 22.07204
+      - 52.82267
+      height_m:
+      - 11.81052
+      - 28.77998
+      depth_m:
+      - 10.88484
+      - 56.26437
+    source: src_0002
+    method: B 级图像推导，分轴见 levels，误差见 scenario_m
+    scope: 主殿正面合宽与总高
+    scale_transfer: D
+  material: 材质及原色未核
+  evidence_level: B
+sources:
+- src_0002
+- src_0005
+- src_0006
+- src_0022
+- src_0026
+- src_0034
+- src_0044
+- src_0046
+- src_0047
+- src_0048
+- src_0049
+primary_source: src_0002
+confidence: 0.75
+confidence_scope: 仅评估所述形制，不含绝对尺寸及未知部分
+unresolved: 背立面、屋架体系、瓦作与内部分隔。
+conflicts:
+- ../conflicts.md#plans
+- ../conflicts.md#plates
+status: massing_review
+verification_status: 未校验
+model:
+  plate: 14
+  reference_part: 主殿正面合宽与总高
+  image: src_0002
+  boxes:
+    front:
+      x_m: 0.00764
+      y_m: 11.77324
+      z_m: 0.48084
+      width_m: 30.30675
+      height_m: 16.36615
+      depth_m: 23.2999
+      levels:
+        width_m: B
+        height_m: B
+        depth_m: D
+      scenario_m:
+        width_m:
+        - 22.07204
+        - 52.82267
+        height_m:
+        - 11.81052
+        - 28.77998
+        depth_m:
+        - 10.88484
+        - 56.26437
+      pick_px:
+      - 608
+      - 1743
+      - 344
+      - 957
+      - 975
+      - 0.51
+      adjustments:
+        depth_m:
+          measured_projection: 15.45644
+          rule: 地样上图南北长 / 东西宽 × 第14幅主殿面宽，两翼前面为起点，背墙取齐。
+          sources:
+          - src_0002
+          - src_0049
+          prior_scenario:
+          - 7.50449
+          - 35.91941
+          prior_level: D
+    centre:
+      x_m: 0.00157
+      y_m: 15.79065
+      z_m: 0.61722
+      width_m: 14.42564
+      height_m: 7.02296
+      depth_m: 19.28249
+      levels:
+        width_m: B
+        height_m: B
+        depth_m: D
+      scenario_m:
+        width_m:
+        - 10.26681
+        - 25.83274
+        height_m:
+        - 4.86618
+        - 12.89291
+        depth_m:
+        - 9.00806
+        - 46.56317
+      pick_px:
+      - 930
+      - 1421
+      - 671
+      - 910
+      - 931
+      - 0.79
+      adjustments:
+        depth_m:
+          measured_projection: 11.39626
+          rule: 地样上图南北长 / 东西宽 × 第14幅主殿面宽，两翼前面为起点，背墙取齐。
+          sources:
+          - src_0002
+          - src_0049
+          prior_scenario:
+          - 5.40719
+          - 27.21048
+          prior_level: D
+    eave:
+      x_m: 0.00129
+      y_m: 15.79065
+      z_m: 8.31588
+      width_m: 13.01236
+      height_m: 2.20315
+      depth_m: 19.28249
+      levels:
+        width_m: B
+        height_m: B
+        depth_m: D
+      scenario_m:
+        width_m:
+        - 9.23445
+        - 23.3643
+        height_m:
+        - 1.35006
+        - 4.46753
+        depth_m:
+        - 9.00806
+        - 46.56317
+      pick_px:
+      - 954
+      - 1397
+      - 573
+      - 648
+      - 931
+      - 0.78
+      adjustments:
+        depth_m:
+          measured_projection: 10.14964
+          rule: 地样上图南北长 / 东西宽 × 第14幅主殿面宽，两翼前面为起点，背墙取齐。
+          sources:
+          - src_0002
+          - src_0049
+          prior_scenario:
+          - 4.80191
+          - 24.29887
+          prior_level: D
+    ridge:
+      x_m: 0.00084
+      y_m: 15.79065
+      z_m: 10.95963
+      width_m: 10.42668
+      height_m: 3.84737
+      depth_m: 8.34134
+      levels:
+        width_m: B
+        height_m: B
+        depth_m: D
+      scenario_m:
+        width_m:
+        - 7.34803
+        - 18.84458
+        height_m:
+        - 2.54923
+        - 7.34225
+        depth_m:
+        - 3.91895
+        - 20.10088
+      pick_px:
+      - 998
+      - 1353
+      - 427
+      - 558
+      - 931
+      - 0.8
+    finial:
+      x_m: 6.0e-05
+      y_m: 19.25842
+      z_m: 14.70457
+      width_m: 2.37596
+      height_m: 2.88245
+      depth_m: 2.13836
+      levels:
+        width_m: B
+        height_m: B
+        depth_m: D
+      scenario_m:
+        width_m:
+        - 1.44457
+        - 4.87544
+        height_m:
+        - 1.81117
+        - 5.77145
+        depth_m:
+        - 0.86675
+        - 5.85052
+      pick_px:
+      - 1138
+      - 1213
+      - 344
+      - 435
+      - 899
+      - 0.9
+    wing:
+      x_m: -11.34351
+      y_m: 11.77324
+      z_m: 0.72585
+      width_m: 7.33744
+      height_m: 7.3147
+      depth_m: 23.2999
+      levels:
+        width_m: B
+        height_m: B
+        depth_m: D
+      scenario_m:
+        width_m:
+        - 5.16265
+        - 13.21108
+        height_m:
+        - 5.1479
+        - 13.16898
+        depth_m:
+        - 10.88484
+        - 56.26437
+      pick_px:
+      - 613
+      - 888
+      - 674
+      - 948
+      - 975
+      - near: 975
+        far: 829
+      adjustments:
+        depth_m:
+          measured_projection: 17.36908
+          rule: 地样上图南北长 / 东西宽 × 第14幅主殿面宽，两翼前面为起点，背墙取齐。
+          sources:
+          - src_0002
+          - src_0049
+          prior_scenario:
+          - 8.21079
+          - 48.78117
+          prior_level: B
+    lantern:
+      x_m: -11.11138
+      y_m: 13.4145
+      z_m: 8.98081
+      width_m: 3.36003
+      height_m: 2.69464
+      depth_m: 3.36003
+      levels:
+        width_m: B
+        height_m: B
+        depth_m: D
+      scenario_m:
+        width_m:
+        - 2.21841
+        - 6.40717
+        height_m:
+        - 1.73118
+        - 5.25209
+        depth_m:
+        - 1.47894
+        - 8.54289
+      pick_px:
+      - 715
+      - 836
+      - 536
+      - 633
+      - 956
+      - 1
+    spire:
+      x_m: -11.01915
+      y_m: 13.59512
+      z_m: 11.50279
+      width_m: 4.09941
+      height_m: 2.78957
+      depth_m: 4.09941
+      levels:
+        width_m: B
+        height_m: B
+        depth_m: D
+      scenario_m:
+        width_m:
+        - 2.75806
+        - 7.6972
+        height_m:
+        - 1.79886
+        - 5.42278
+        depth_m:
+        - 1.83871
+        - 10.26293
+      pick_px:
+      - 707
+      - 854
+      - 442
+      - 542
+      - 954
+      - 1
+    window:
+      x_m: -11.1967
+      y_m: 11.77324
+      z_m: 1.95406
+      width_m: 2.45463
+      height_m: 4.1113
+      depth_m: 0.98185
+      levels:
+        width_m: B
+        height_m: B
+        depth_m: D
+      scenario_m:
+        width_m:
+        - 1.57031
+        - 4.7872
+        height_m:
+        - 2.79022
+        - 7.64367
+        depth_m:
+        - 0.41875
+        - 2.55317
+      pick_px:
+      - 710
+      - 802
+      - 748
+      - 902
+      - 975
+      - 0.4
+    door:
+      x_m: -4.94972
+      y_m: 15.79065
+      z_m: 0.9717
+      width_m: 2.34968
+      height_m: 4.46607
+      depth_m: 0.82239
+      levels:
+        width_m: B
+        height_m: B
+        depth_m: D
+      scenario_m:
+        width_m:
+        - 1.45676
+        - 4.72399
+        height_m:
+        - 3.001
+        - 8.42275
+        depth_m:
+        - 0.33991
+        - 2.20453
+      pick_px:
+      - 967
+      - 1047
+      - 746
+      - 898
+      - 931
+      - 0.35
+    wingCap:
+      x_m: -11.19415
+      y_m: 11.77324
+      z_m: 7.96046
+      width_m: 6.5088
+      height_m: 1.54793
+      depth_m: 23.2999
+      levels:
+        width_m: B
+        height_m: B
+        depth_m: D
+      scenario_m:
+        width_m:
+        - 4.5524
+        - 11.78246
+        height_m:
+        - 0.90341
+        - 3.22262
+        depth_m:
+        - 10.88484
+        - 56.26437
+      pick_px:
+      - 634
+      - 878
+      - 619
+      - 677
+      - 975
+      - 0.92
+      adjustments:
+        depth_m:
+          measured_projection: 5.9881
+          rule: 地样上图南北长 / 东西宽 × 第14幅主殿面宽，两翼前面为起点，背墙取齐。
+          sources:
+          - src_0002
+          - src_0049
+          prior_scenario:
+          - 2.79214
+          - 14.45315
+          prior_level: D
+  method: B 级图像推导。地图点至建筑的比例转接为 D 级。
+  assumption: 中部后退、外翼前出，以图中窗、檐、门为分界。屋面进深比照本幅庑殿投影和侧廊，侧墙厚度及窗面凹进为 D，后面无室内。山面和背墙进深按地样上图与正面合宽的比例推演，另存原始投影试值。翼亭与尖顶取中线落地点，因位于檐后，落地行按亭深的一半估算。中央顶饰取脊深中部。文字所记明殿内宽只用于检查。
+  assumption_level: D
+  ratio_rule: 所有未直接定尺的比例、点位及补全均为推演复原。无独立读数的外形尺寸作上下各三分之一敏感性试算。
+  evidence:
+  - src_0002
+  - src_0005
+  - src_0006
+  - src_0022
+  - src_0044
+  - src_0046
+  - src_0049
+  - src_0047
+  - src_0048
+  plan_ratio:
+    source: src_0049
+    plate: 故宫刊页 013 图 5 上幅，页面渲染到 1340 × 1776 像素，原点左上。仅手录外沿相对读数。
+    page_width_px: 1340
+    west_east:
+    - 815
+    - 1174
+    north_south:
+    - 983
+    - 1259
+    outer_wing:
+    - 815
+    - 905
+    central_return:
+    - 1186
+    - 1259
+    middle_room:
+    - 914
+    - 1074
+    side_room_width:
+    - 1100
+    - 1157
+    side_room_depth:
+    - 1010
+    - 1238
+    pick_each_pm_px: 3
+    note: 两份分隔方案的主体轮廓近似。按上图最外沿高度/宽度估进深。中室、侧室只作独立数量级检查，对应 src_0044 的净尺寸不能直接当作台基外界。
+  ratios:
+    cap: 0.15
+    inset: 0.11
+    base: 0.035
+    upper: 0.57
+    hip: 0.17
+    slim: 0.26
+    eave: 0.11
+    window_open: 0.67
+    arch_rise: 0.19
+    thickness: 0.105
+    half_slope: 0.43
+    ledge: 0.042
+    sill: 0.095
+    blank: 0.55
+  origin_xyz_yaw_deg:
+  - 0
+  - 13.92173
+  - 4.50428
+  - 0

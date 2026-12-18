@@ -1,0 +1,211 @@
+---
+id: dashuifa_side_pools
+name_zh: 两侧塔池及环形喷水带
+current_state: 可见前景零散石作，未凭照片指定每段池壁归属。
+reconstruction:
+  geometry: 第 15 幅两侧塔下可见弧线池界与环列水柱。
+  dimensions:
+    width_m: 13.76328
+    height_m: 0.40677
+    depth_m: 18.07347
+    levels:
+      width_m: D
+      height_m: B
+      depth_m: B
+    scenario_m:
+      width_m:
+      - 6.7666
+      - 31.17212
+      height_m:
+      - 0.12859
+      - 1.05688
+      depth_m:
+      - 9.48538
+      - 43.07362
+    source: src_0001
+    method: B 级图像推导，分轴见 levels，误差见 scenario_m
+    scope: 单座侧池
+    scale_transfer: D
+  material: 铜管据 src_0021、0032，池面颜色未定。
+  evidence_level: B
+sources:
+- src_0001
+- src_0021
+- src_0032
+- src_0011
+- src_0016
+- src_0047
+- src_0048
+primary_source: src_0001
+confidence: 0.75
+confidence_scope: 仅评估所述形制，不含绝对尺寸及未知部分
+unresolved: 喷管数、环列间距、真实水柱高度和压力。
+conflicts:
+- ../conflicts.md#jets
+- ../conflicts.md#pools
+status: massing_review
+verification_status: 未校验
+model:
+  plate: 15
+  reference_part: 单座侧池
+  image: src_0001
+  boxes:
+    pool:
+      x_m: -20.83039
+      y_m: 0.0
+      z_m: 0.0
+      width_m: 13.76328
+      height_m: 0.40677
+      depth_m: 18.07347
+      levels:
+        width_m: D
+        height_m: B
+        depth_m: B
+      scenario_m:
+        width_m:
+        - 6.7666
+        - 31.17212
+        height_m:
+        - 0.12859
+        - 1.05688
+        depth_m:
+        - 9.48538
+        - 43.07362
+      pick_px:
+      - 0
+      - 585
+      - 1083
+      - 1100
+      - 1100
+      - near: 1225
+        far: 997
+      rules:
+        width_m:
+          rule: 两侧外缘超出原画，以朝向中轴一侧的半宽估算，未将图框当作可见池边。
+          sources:
+          - src_0001
+  method: B 级图像推导。地图点至建筑的比例转接为 D 级。
+  assumption: 两外缘被裁，控制宽度按塔轴至侧缘约两倍估计，属 D。取左池朝中轴一侧与近沿共九个位置，对比不同宽深、斜向伸缩及浅波起伏，右池镜像。进深按前后沿图距推导。池形、分瓣、镜像和断口均为 D 级推演复原。
+  assumption_level: D
+  ratio_rule: 所有未直接定尺的比例、点位及补全均为推演复原。无独立读数的外形尺寸作上下各三分之一敏感性试算。
+  evidence:
+  - src_0001
+  - src_0021
+  - src_0011
+  - src_0047
+  - src_0048
+  ratios:
+    rim: 0.045
+    lip: 0.24
+    water: 0.4
+    remnant: 0.23
+    radius_x: 0.49
+    radius_y: 0.43
+    amplitude: 0.02
+    tilt_deg: -20
+    diagonal: 0.12
+  counts:
+    lobes: 8
+  ruin_level: D
+  ruin_note: 侧池轮廓用于表示遗址相对位置，断口和石段归属无法核定。
+  profile_fit:
+    level: D
+    source: src_0001
+    grid:
+      segments: 96
+      radius_x:
+      - 0.46
+      - 0.47
+      - 0.48
+      - 0.49
+      - 0.5
+      - 0.51
+      radius_y:
+      - 0.42
+      - 0.43
+      - 0.44
+      - 0.45
+      - 0.46
+      amplitude:
+      - 0.02
+      - 0.04
+      - 0.06
+      tilt_deg:
+      - -20
+      - -15
+      - -10
+      - -5
+      - 0
+      - 5
+      - 10
+      - 15
+      - 20
+      diagonal:
+      - 0
+      - 0.04
+      - 0.08
+      - 0.12
+    n: 3240
+    within_reading: 755
+    chosen:
+      radius_x: 0.49
+      radius_y: 0.43
+      amplitude: 0.02
+      tilt_deg: -20
+      diagonal: 0.12
+    similar:
+      radius_x:
+      - 0.46
+      - 0.51
+      radius_y:
+      - 0.42
+      - 0.46
+      amplitude:
+      - 0.02
+      - 0.06
+      tilt_deg:
+      - -20
+      - 20
+      diagonal:
+      - 0.04
+      - 0.12
+    rule: 按左池内侧三个横坐标和前缘六个纵坐标，取九个方向偏差的均方根最小方案。右池关于中轴镜像。近似方案范围取均方根增加不超过 5 px 的候选。
+    picked_y_x:
+    - - 1084
+      - 574
+      - 1785
+    - - 1100
+      - 572
+      - 1788
+    - - 1120
+      - 566
+      - 1795
+    picked_x_y:
+    - - 46
+      - 1209
+    - - 217
+      - 1220
+    - - 360
+      - 1202
+    - - 411
+      - 1204
+    - - 490
+      - 1175
+    - - 525
+      - 1146
+    residual_px:
+    - 5.021
+    - 3.259
+    - 2.823
+    - -0.067
+    - 3.089
+    - 1.458
+    - -14.438
+    - -9.678
+    - 5.993
+    rms_px: 6.612
+  origin_xyz_yaw_deg:
+  - 0
+  - -10.80299
+  - 0
+  - 0

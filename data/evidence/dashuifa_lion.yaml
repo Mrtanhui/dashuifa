@@ -1,0 +1,95 @@
+---
+id: dashuifa_lion
+name_zh: 中券下狮首吐水口
+current_state: 现状正面未识别出完整狮首。
+reconstruction:
+  geometry: 园方与故宫讲座均提到狮首喷水，定位在中券下部。
+  dimensions:
+    width_m: 1.21927
+    height_m: 1.08754
+    depth_m: 0.92665
+    levels:
+      width_m: B
+      height_m: B
+      depth_m: D
+    scenario_m:
+      width_m:
+      - 0.60276
+      - 2.81629
+      height_m:
+      - 0.5064
+      - 2.58647
+      depth_m:
+      - 0.3054
+      - 2.85384
+    source: src_0001
+    method: B 级图像推导，分轴见 levels，误差见 scenario_m
+    scope: 狮首位置体块
+    scale_transfer: D
+  material: 材质及原色未核
+  evidence_level: C
+sources:
+- src_0021
+- src_0031
+- src_0032
+- src_0001
+- src_0011
+- src_0047
+- src_0048
+primary_source: src_0021
+confidence: 0.55
+confidence_scope: 仅评估所述形制，不含绝对尺寸及未知部分
+unresolved: 兽面细节、口径、衬套与出水角。
+conflicts: []
+status: massing_review
+verification_status: 未校验
+model:
+  plate: 15
+  reference_part: 狮首位置体块
+  image: src_0001
+  boxes:
+    head:
+      x_m: 1.0e-05
+      y_m: 17.94995
+      z_m: 7.74576
+      width_m: 1.21927
+      height_m: 1.08754
+      depth_m: 0.92665
+      levels:
+        width_m: B
+        height_m: B
+        depth_m: D
+      scenario_m:
+        width_m:
+        - 0.60276
+        - 2.81629
+        height_m:
+        - 0.5064
+        - 2.58647
+        depth_m:
+        - 0.3054
+        - 2.85384
+      pick_px:
+      - 1159
+      - 1196
+      - 670
+      - 703
+      - 938
+      - 0.76
+  method: B 级图像推导。地图点至建筑的比例转接为 D 级。
+  assumption: 按狮首与券洞宽之比取圆块，出挑暂比同龛水盘。无五官、口腔或喷嘴。
+  assumption_level: D
+  ratio_rule: 所有未直接定尺的比例、点位及补全均为推演复原。无独立读数的外形尺寸作上下各三分之一敏感性试算。
+  evidence:
+  - src_0001
+  - src_0021
+  - src_0031
+  - src_0047
+  - src_0048
+  ratios:
+    offset: 0.08
+  origin_xyz_yaw_deg:
+  - 0
+  - -10.80299
+  - 0
+  - 0

@@ -1,0 +1,133 @@
+---
+id: dashuifa_deer
+name_zh: 鹿形喷泉
+current_state: 所核现状照片中未见原位铜鹿。
+reconstruction:
+  geometry: 文字共同指向池中一鹿。园方描述角部喷水，具体水线未获实测。
+  dimensions:
+    width_m: 1.44083
+    height_m: 2.32345
+    depth_m: 2.2765
+    levels:
+      width_m: B
+      height_m: B
+      depth_m: D
+    scenario_m:
+      width_m:
+      - 0.80535
+      - 3.07244
+      height_m:
+      - 1.49421
+      - 4.44989
+      depth_m:
+      - 0.8483
+      - 6.4726
+    source: src_0001
+    method: B 级图像推导，分轴见 levels，误差见 scenario_m
+    scope: 鹿的站位包络
+    scale_transfer: D
+  material: 园方称铜制，具体合金与表面处理未核。
+  evidence_level: C
+sources:
+- src_0021
+- src_0034
+- src_0032
+- src_0001
+- src_0011
+- src_0047
+- src_0048
+primary_source: src_0021
+confidence: 0.55
+confidence_scope: 仅评估所述形制，不含绝对尺寸及未知部分
+unresolved: 姿态、鹿角细部和内部水路。
+conflicts:
+- ../conflicts.md#animals
+status: massing_review
+verification_status: 未校验
+model:
+  plate: 15
+  reference_part: 鹿的站位包络
+  image: src_0001
+  boxes:
+    body:
+      x_m: 1.0e-05
+      y_m: 11.17086
+      z_m: 0.0
+      width_m: 1.44083
+      height_m: 2.32345
+      depth_m: 2.2765
+      levels:
+        width_m: B
+        height_m: B
+        depth_m: D
+      scenario_m:
+        width_m:
+        - 0.80535
+        - 3.07244
+        height_m:
+        - 1.49421
+        - 4.44989
+        depth_m:
+        - 0.8483
+        - 6.4726
+      pick_px:
+      - 1153
+      - 1202
+      - 908
+      - 987
+      - 987
+      - 1.58
+    plinth:
+      x_m: 5.0e-05
+      y_m: 10.80299
+      z_m: 0.0
+      width_m: 3.18409
+      height_m: 0.67203
+      depth_m: 2.29254
+      levels:
+        width_m: B
+        height_m: B
+        depth_m: D
+      scenario_m:
+        width_m:
+        - 2.09881
+        - 6.04868
+        height_m:
+        - 0.25447
+        - 1.67579
+        depth_m:
+        - 1.00743
+        - 5.80673
+      pick_px:
+      - 1123
+      - 1232
+      - 967
+      - 990
+      - 990
+      - 0.72
+  method: B 级图像推导。地图点至建筑的比例转接为 D 级。
+  assumption: 体轴依版画正面站位，按同画鹿身与座宽比例补进深。仅示动物体量，不画角部细节。
+  assumption_level: D
+  ratio_rule: 所有未直接定尺的比例、点位及补全均为推演复原。无独立读数的外形尺寸作上下各三分之一敏感性试算。
+  evidence:
+  - src_0001
+  - src_0021
+  - src_0047
+  - src_0048
+  ratios:
+    barrel: 0.64
+    chest: 0.4
+    height: 0.36
+    neck: 0.24
+    head: 0.38
+    front: 0.35
+    brow: 0.74
+    legs: 0.15
+    leg_gap: 0.19
+    rise: 0.54
+    heel: 0.26
+  origin_xyz_yaw_deg:
+  - 0
+  - -10.80299
+  - 0
+  - 0

@@ -1,0 +1,824 @@
+{
+  "schema_version": "0.3",
+  "site_id": "dashuifa",
+  "status": "white_mass_review",
+  "units": "metres",
+  "basis": "Blender X east, local Y along axis towards Yuanyingguan, Z up. glTF X, Z, -Y. Row-major matrices.",
+  "models": {
+    "mobile": {
+      "ruins": "models/mobile/ruins.glb",
+      "restored": "models/mobile/restored.glb"
+    },
+    "high": {
+      "ruins": "models/high/ruins.glb",
+      "restored": "models/high/restored.glb"
+    }
+  },
+  "components": [
+    {
+      "evidence_id": "dashuifa_arch",
+      "name_zh": "大水法中央残券",
+      "plate": 15,
+      "evidence_level": "A",
+      "card": "evidence/dashuifa_arch.yaml",
+      "primary_source": "src_0011",
+      "per_axis": {
+        "width_m": "B",
+        "height_m": "B",
+        "depth_m": "D"
+      },
+      "confidence": 0.9
+    },
+    {
+      "evidence_id": "dashuifa_wings",
+      "name_zh": "壁柱残段与两侧涡卷",
+      "plate": 15,
+      "evidence_level": "A",
+      "card": "evidence/dashuifa_wings.yaml",
+      "primary_source": "src_0011",
+      "per_axis": {
+        "width_m": "B",
+        "height_m": "B",
+        "depth_m": "D"
+      },
+      "confidence": 0.9
+    },
+    {
+      "evidence_id": "dashuifa_crown",
+      "name_zh": "石龛上部与冠饰",
+      "plate": 15,
+      "evidence_level": "B",
+      "card": "evidence/dashuifa_crown.yaml",
+      "primary_source": "src_0001",
+      "per_axis": {
+        "width_m": "B",
+        "height_m": "B",
+        "depth_m": "D"
+      },
+      "confidence": 0.75
+    },
+    {
+      "evidence_id": "dashuifa_lion",
+      "name_zh": "中券下狮首吐水口",
+      "plate": 15,
+      "evidence_level": "C",
+      "card": "evidence/dashuifa_lion.yaml",
+      "primary_source": "src_0021",
+      "per_axis": {
+        "width_m": "B",
+        "height_m": "B",
+        "depth_m": "D"
+      },
+      "confidence": 0.55
+    },
+    {
+      "evidence_id": "dashuifa_basins",
+      "name_zh": "狮首下承水盘",
+      "plate": 15,
+      "evidence_level": "C",
+      "card": "evidence/dashuifa_basins.yaml",
+      "primary_source": "src_0021",
+      "per_axis": {
+        "width_m": "B",
+        "height_m": "B",
+        "depth_m": "D"
+      },
+      "confidence": 0.55
+    },
+    {
+      "evidence_id": "dashuifa_pool",
+      "name_zh": "中央鹿犬池与池沿",
+      "plate": 15,
+      "evidence_level": "B",
+      "card": "evidence/dashuifa_pool.yaml",
+      "primary_source": "src_0001",
+      "per_axis": {
+        "width_m": "B",
+        "height_m": "B",
+        "depth_m": "B"
+      },
+      "confidence": 0.75
+    },
+    {
+      "evidence_id": "dashuifa_side_pools",
+      "name_zh": "两侧塔池及环形喷水带",
+      "plate": 15,
+      "evidence_level": "B",
+      "card": "evidence/dashuifa_side_pools.yaml",
+      "primary_source": "src_0001",
+      "per_axis": {
+        "width_m": "D",
+        "height_m": "B",
+        "depth_m": "B"
+      },
+      "confidence": 0.75
+    },
+    {
+      "evidence_id": "dashuifa_towers",
+      "name_zh": "东西两座塔形喷水装置",
+      "plate": 15,
+      "evidence_level": "B",
+      "card": "evidence/dashuifa_towers.yaml",
+      "primary_source": "src_0001",
+      "per_axis": {
+        "width_m": "B",
+        "height_m": "B",
+        "depth_m": "D"
+      },
+      "confidence": 0.75
+    },
+    {
+      "evidence_id": "dashuifa_outlets",
+      "name_zh": "两塔外露铜管占位",
+      "plate": 15,
+      "evidence_level": "C",
+      "card": "evidence/dashuifa_outlets.yaml",
+      "primary_source": "src_0021",
+      "per_axis": {
+        "width_m": "D",
+        "height_m": "D",
+        "depth_m": "D"
+      },
+      "confidence": 0.55
+    },
+    {
+      "evidence_id": "dashuifa_deer",
+      "name_zh": "鹿形喷泉",
+      "plate": 15,
+      "evidence_level": "C",
+      "card": "evidence/dashuifa_deer.yaml",
+      "primary_source": "src_0021",
+      "per_axis": {
+        "width_m": "B",
+        "height_m": "B",
+        "depth_m": "D"
+      },
+      "confidence": 0.55
+    },
+    {
+      "evidence_id": "dashuifa_hounds",
+      "name_zh": "猎犬群喷泉",
+      "plate": 15,
+      "evidence_level": "C",
+      "card": "evidence/dashuifa_hounds.yaml",
+      "primary_source": "src_0021",
+      "per_axis": {
+        "width_m": "B",
+        "height_m": "B",
+        "depth_m": "D"
+      },
+      "confidence": 0.55
+    },
+    {
+      "evidence_id": "dashuifa_garden",
+      "name_zh": "池畔植栽与远景围合",
+      "plate": 15,
+      "evidence_level": "B",
+      "card": "evidence/dashuifa_garden.yaml",
+      "primary_source": "src_0001",
+      "per_axis": {
+        "width_m": "B",
+        "height_m": "B",
+        "depth_m": "D"
+      },
+      "confidence": 0.75
+    },
+    {
+      "evidence_id": "yuanyingguan_base",
+      "name_zh": "远瀛观夯土台基及围护",
+      "plate": 14,
+      "evidence_level": "A",
+      "card": "evidence/yuanyingguan_base.yaml",
+      "primary_source": "src_0013",
+      "per_axis": {
+        "width_m": "B",
+        "height_m": "D",
+        "depth_m": "D"
+      },
+      "confidence": 0.9
+    },
+    {
+      "evidence_id": "yuanyingguan_facade",
+      "name_zh": "远瀛观主体立面与屋顶",
+      "plate": 14,
+      "evidence_level": "B",
+      "card": "evidence/yuanyingguan_facade.yaml",
+      "primary_source": "src_0002",
+      "per_axis": {
+        "width_m": "B",
+        "height_m": "B",
+        "depth_m": "D"
+      },
+      "confidence": 0.75
+    },
+    {
+      "evidence_id": "yuanyingguan_entry",
+      "name_zh": "远瀛观正面券门与圆饰",
+      "plate": 14,
+      "evidence_level": "B",
+      "card": "evidence/yuanyingguan_entry.yaml",
+      "primary_source": "src_0005",
+      "per_axis": {
+        "width_m": "B",
+        "height_m": "B",
+        "depth_m": "D"
+      },
+      "confidence": 0.75
+    },
+    {
+      "evidence_id": "yuanyingguan_columns",
+      "name_zh": "远瀛观雕花石柱",
+      "plate": 14,
+      "evidence_level": "A",
+      "card": "evidence/yuanyingguan_columns.yaml",
+      "primary_source": "src_0013",
+      "per_axis": {
+        "width_m": "B",
+        "height_m": "B",
+        "depth_m": "D"
+      },
+      "confidence": 0.9
+    },
+    {
+      "evidence_id": "yuanyingguan_rail",
+      "name_zh": "远瀛观平台前缘栏杆",
+      "plate": 14,
+      "evidence_level": "B",
+      "card": "evidence/yuanyingguan_rail.yaml",
+      "primary_source": "src_0002",
+      "per_axis": {
+        "width_m": "B",
+        "height_m": "B",
+        "depth_m": "D"
+      },
+      "confidence": 0.75
+    },
+    {
+      "evidence_id": "yuanyingguan_garden",
+      "name_zh": "远瀛观前庭树列",
+      "plate": 14,
+      "evidence_level": "B",
+      "card": "evidence/yuanyingguan_garden.yaml",
+      "primary_source": "src_0002",
+      "per_axis": {
+        "width_m": "B",
+        "height_m": "B",
+        "depth_m": "D"
+      },
+      "confidence": 0.75
+    },
+    {
+      "evidence_id": "guanshuifa_screen",
+      "name_zh": "观水法石屏与浮雕",
+      "plate": 16,
+      "evidence_level": "A",
+      "card": "evidence/guanshuifa_screen.yaml",
+      "primary_source": "src_0014",
+      "per_axis": {
+        "width_m": "A",
+        "height_m": "A",
+        "depth_m": "A"
+      },
+      "confidence": 0.9
+    },
+    {
+      "evidence_id": "guanshuifa_top",
+      "name_zh": "屏上装饰与两侧尖塔形构件",
+      "plate": 16,
+      "evidence_level": "B",
+      "card": "evidence/guanshuifa_top.yaml",
+      "primary_source": "src_0003",
+      "per_axis": {
+        "width_m": "B",
+        "height_m": "B",
+        "depth_m": "D"
+      },
+      "confidence": 0.75
+    },
+    {
+      "evidence_id": "guanshuifa_steps",
+      "name_zh": "观水法平台及折线台阶",
+      "plate": 16,
+      "evidence_level": "A",
+      "card": "evidence/guanshuifa_steps.yaml",
+      "primary_source": "src_0014",
+      "per_axis": {
+        "width_m": "B",
+        "height_m": "B",
+        "depth_m": "D"
+      },
+      "confidence": 0.9
+    },
+    {
+      "evidence_id": "guanshuifa_throne",
+      "name_zh": "观水法中央宝座",
+      "plate": 16,
+      "evidence_level": "B",
+      "card": "evidence/guanshuifa_throne.yaml",
+      "primary_source": "src_0003",
+      "per_axis": {
+        "width_m": "B",
+        "height_m": "B",
+        "depth_m": "D"
+      },
+      "confidence": 0.75
+    },
+    {
+      "evidence_id": "guanshuifa_gates",
+      "name_zh": "观水法两侧西洋门",
+      "plate": 16,
+      "evidence_level": "B",
+      "card": "evidence/guanshuifa_gates.yaml",
+      "primary_source": "src_0003",
+      "per_axis": {
+        "width_m": "B",
+        "height_m": "B",
+        "depth_m": "D"
+      },
+      "confidence": 0.75
+    },
+    {
+      "evidence_id": "guanshuifa_garden",
+      "name_zh": "观水法两侧层树与围合",
+      "plate": 16,
+      "evidence_level": "B",
+      "card": "evidence/guanshuifa_garden.yaml",
+      "primary_source": "src_0003",
+      "per_axis": {
+        "width_m": "B",
+        "height_m": "B",
+        "depth_m": "D"
+      },
+      "confidence": 0.75
+    }
+  ],
+  "cameras": [
+    {
+      "plate": 15,
+      "name": "大水法",
+      "source": "src_0001",
+      "image_size": [
+        2360,
+        1335
+      ],
+      "principal": [
+        1179.5,
+        534.5
+      ],
+      "focal_px": 1908,
+      "fov_x_deg": 63.46932478764769,
+      "y_origin_m": -10.80299,
+      "local_datum_z_m": 0,
+      "axis_point": [
+        0,
+        -2.3174658103641832e-7,
+        0
+      ],
+      "distance_trial_m": [
+        26.90793,
+        91.3842
+      ],
+      "id": "view_1",
+      "lens_mm": 29.105085372924805,
+      "sensor_width_mm": 36,
+      "world_blender": [
+        [
+          0.999999463558197,
+          0.0000011129355925731943,
+          -0.0010482162469998002,
+          0.000014878329238854349
+        ],
+        [
+          -0.0010482169454917312,
+          0.0010617526713758707,
+          -0.9999988079071045,
+          -55.72199630737305
+        ],
+        [
+          1.2233391383231762e-11,
+          0.999999463558197,
+          0.001061753137037158,
+          13.36516284942627
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "world_three": [
+        [
+          0.999999463558197,
+          0.0000011129355925731943,
+          -0.0010482162469998002,
+          0.000014878329238854349
+        ],
+        [
+          5.805241010126139e-11,
+          0.999999463558197,
+          0.0010617967927828431,
+          13.365165710449219
+        ],
+        [
+          0.0010482169454917312,
+          -0.0010617963271215558,
+          0.9999988079071045,
+          55.72199630737305
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "projection": [
+        [
+          1.616949200630188,
+          0,
+          0.00042373049654997885,
+          0
+        ],
+        [
+          0,
+          2.858427047729492,
+          -0.1992509663105011,
+          0
+        ],
+        [
+          0,
+          0,
+          -1.000249981880188,
+          -0.10001249611377716
+        ],
+        [
+          0,
+          0,
+          -1,
+          0
+        ]
+      ],
+      "shift": [
+        0.00021186440426390618,
+        -0.056355930864810944
+      ],
+      "clip": [
+        0.05000000074505806,
+        400
+      ],
+      "principal_check_px": 0.0007958415384560514,
+      "layer": 15,
+      "fspy": "calibration/plate-15.fspy"
+    },
+    {
+      "plate": 14,
+      "name": "远瀛观",
+      "source": "src_0002",
+      "image_size": [
+        2360,
+        1346
+      ],
+      "principal": [
+        1177.5,
+        494.32
+      ],
+      "focal_px": 1500,
+      "fov_x_deg": 76.38189964077318,
+      "y_origin_m": 13.92173,
+      "local_datum_z_m": 2.073851318,
+      "axis_point": [
+        0,
+        31.59808621701634,
+        4.50428
+      ],
+      "distance_trial_m": [
+        16.78153,
+        59.85868
+      ],
+      "id": "view_2",
+      "lens_mm": 22.88135528564453,
+      "sensor_width_mm": 36,
+      "world_blender": [
+        [
+          0.9999991059303284,
+          0.0000017787981505534844,
+          -0.0013333297101780772,
+          0.0000192375919141341
+        ],
+        [
+          -0.0013333309907466173,
+          0.001334145083092153,
+          -0.9999982118606567,
+          -14.341545104980469
+        ],
+        [
+          6.03989358527457e-11,
+          0.9999991059303284,
+          0.0013341462472453713,
+          17.39302635192871
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "world_three": [
+        [
+          0.9999991059303284,
+          0.0000017787981505534844,
+          -0.0013333297101780772,
+          0.0000192375919141341
+        ],
+        [
+          1.1868067639753122e-10,
+          0.9999991059303284,
+          0.0013341899029910564,
+          17.39302635192871
+        ],
+        [
+          0.0013333309907466173,
+          -0.0013341887388378382,
+          0.9999982118606567,
+          14.341544151306152
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "projection": [
+        [
+          1.271186351776123,
+          0,
+          0.0021186324302107096,
+          0
+        ],
+        [
+          0,
+          2.228825807571411,
+          -0.26549774408340454,
+          0
+        ],
+        [
+          0,
+          0,
+          -1.000249981880188,
+          -0.10001249611377716
+        ],
+        [
+          0,
+          0,
+          -1,
+          0
+        ]
+      ],
+      "shift": [
+        0.0010593220358714461,
+        -0.07571186125278473
+      ],
+      "clip": [
+        0.05000000074505806,
+        400
+      ],
+      "principal_check_px": 0.0025900337814858815,
+      "layer": 14,
+      "fspy": "calibration/plate-14.fspy"
+    },
+    {
+      "plate": 16,
+      "name": "观水法",
+      "source": "src_0003",
+      "image_size": [
+        2328,
+        1320
+      ],
+      "principal": [
+        1164,
+        779
+      ],
+      "focal_px": 1480,
+      "fov_x_deg": 76.36914428573937,
+      "y_origin_m": -31.27677,
+      "local_datum_z_m": 1.6003846153846153,
+      "axis_point": [
+        0,
+        -31.27677,
+        0
+      ],
+      "distance_trial_m": [
+        10.70567,
+        24.17874
+      ],
+      "id": "view_3",
+      "lens_mm": 22.886598587036133,
+      "sensor_width_mm": 36,
+      "world_blender": [
+        [
+          -0.9999991059303284,
+          -0.000001825906338126515,
+          0.0013512674486264586,
+          -0.0000024421206035185605
+        ],
+        [
+          0.0013512687291949987,
+          -0.001351191895082593,
+          0.999998152256012,
+          -15.055455207824707
+        ],
+        [
+          -8.130111167625742e-11,
+          0.9999991059303284,
+          0.001351193175651133,
+          2.937692403793335
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "world_three": [
+        [
+          -0.9999991059303284,
+          -0.000001825906338126515,
+          0.0013512674486264586,
+          -0.0000024421206035185605
+        ],
+        [
+          -1.4036694029329055e-10,
+          0.9999991059303284,
+          0.001351149519905448,
+          2.9376931190490723
+        ],
+        [
+          -0.0013512687291949987,
+          0.0013511482393369079,
+          -0.999998152256012,
+          15.055455207824707
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "projection": [
+        [
+          1.2714776992797852,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2.242424249649048,
+          0.18030306696891785,
+          0
+        ],
+        [
+          0,
+          0,
+          -1.000249981880188,
+          -0.10001249611377716
+        ],
+        [
+          0,
+          0,
+          -1,
+          0
+        ]
+      ],
+      "shift": [
+        0,
+        0.05111683905124664
+      ],
+      "clip": [
+        0.05000000074505806,
+        400
+      ],
+      "principal_check_px": 0.00042819976806640625,
+      "layer": 16,
+      "fspy": "calibration/plate-16.fspy"
+    }
+  ],
+  "clues": [],
+  "omitted": [
+    "dashuifa_curled_animals"
+  ],
+  "plate_visibility": "Narrative views isolate the group in the corresponding plate. All groups share one site coordinate frame.",
+  "audit": {
+    "mobile/ruins": {
+      "meshes": 9,
+      "triangles": 3096,
+      "source_bytes": 127904,
+      "ids": [
+        "dashuifa_arch",
+        "dashuifa_pool",
+        "dashuifa_side_pools",
+        "dashuifa_wings",
+        "guanshuifa_screen",
+        "guanshuifa_steps",
+        "guanshuifa_top",
+        "yuanyingguan_base",
+        "yuanyingguan_columns"
+      ],
+      "bytes": 79352,
+      "sha256": "1ce36b5da9abf5eff7dc65ca04a7660aa336225cfe45d94622f0b1a09c28d268",
+      "codec": "EXT_meshopt_compression"
+    },
+    "mobile/restored": {
+      "meshes": 27,
+      "triangles": 56932,
+      "source_bytes": 1437832,
+      "ids": [
+        "dashuifa_arch",
+        "dashuifa_basins",
+        "dashuifa_crown",
+        "dashuifa_deer",
+        "dashuifa_garden",
+        "dashuifa_hounds",
+        "dashuifa_lion",
+        "dashuifa_outlets",
+        "dashuifa_pool",
+        "dashuifa_side_pools",
+        "dashuifa_towers",
+        "dashuifa_wings",
+        "guanshuifa_garden",
+        "guanshuifa_gates",
+        "guanshuifa_screen",
+        "guanshuifa_steps",
+        "guanshuifa_throne",
+        "guanshuifa_top",
+        "yuanyingguan_base",
+        "yuanyingguan_columns",
+        "yuanyingguan_entry",
+        "yuanyingguan_facade",
+        "yuanyingguan_garden",
+        "yuanyingguan_rail"
+      ],
+      "bytes": 856912,
+      "sha256": "bf7d8f378991072787951a08e70e3ac02e57f98f923bed1bb9335d87e648eb20",
+      "codec": "EXT_meshopt_compression"
+    },
+    "high/ruins": {
+      "meshes": 9,
+      "triangles": 8888,
+      "source_bytes": 274444,
+      "ids": [
+        "dashuifa_arch",
+        "dashuifa_pool",
+        "dashuifa_side_pools",
+        "dashuifa_wings",
+        "guanshuifa_screen",
+        "guanshuifa_steps",
+        "guanshuifa_top",
+        "yuanyingguan_base",
+        "yuanyingguan_columns"
+      ],
+      "bytes": 274444,
+      "sha256": "27683a7dae1cd30b978c8fb019df12120e198865f828956835ac94e463b8e46e",
+      "codec": "none"
+    },
+    "high/restored": {
+      "meshes": 27,
+      "triangles": 279476,
+      "source_bytes": 5663796,
+      "ids": [
+        "dashuifa_arch",
+        "dashuifa_basins",
+        "dashuifa_crown",
+        "dashuifa_deer",
+        "dashuifa_garden",
+        "dashuifa_hounds",
+        "dashuifa_lion",
+        "dashuifa_outlets",
+        "dashuifa_pool",
+        "dashuifa_side_pools",
+        "dashuifa_towers",
+        "dashuifa_wings",
+        "guanshuifa_garden",
+        "guanshuifa_gates",
+        "guanshuifa_screen",
+        "guanshuifa_steps",
+        "guanshuifa_throne",
+        "guanshuifa_top",
+        "yuanyingguan_base",
+        "yuanyingguan_columns",
+        "yuanyingguan_entry",
+        "yuanyingguan_facade",
+        "yuanyingguan_garden",
+        "yuanyingguan_rail"
+      ],
+      "bytes": 5663796,
+      "sha256": "023c880cbaf302cbfaf4554408dc23983a52f0054f685d4d3506716bb71b1d43",
+      "codec": "none"
+    }
+  }
+}

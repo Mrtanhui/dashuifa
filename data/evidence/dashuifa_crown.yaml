@@ -1,0 +1,155 @@
+---
+id: dashuifa_crown
+name_zh: 石龛上部与冠饰
+current_state: 现状正面未见版画中的完整顶饰。
+reconstruction:
+  geometry: 中央上缘抬高，门上装饰可与奥尔末图注互校。只取正面轮廓。
+  dimensions:
+    width_m: 4.58028
+    height_m: 4.90961
+    depth_m: 1.09927
+    levels:
+      width_m: B
+      height_m: B
+      depth_m: D
+    scenario_m:
+      width_m:
+      - 3.06178
+      - 8.67849
+      height_m:
+      - 3.30279
+      - 9.25282
+      depth_m:
+      - 0.48989
+      - 2.77712
+    source: src_0001
+    method: B 级图像推导，分轴见 levels，误差见 scenario_m
+    scope: 主冠饰包络
+    scale_transfer: D
+  material: 石作背景见 src_0021 所述石龛。原色不明。
+  evidence_level: B
+sources:
+- src_0001
+- src_0008
+- src_0007
+- src_0031
+- src_0021
+- src_0047
+- src_0048
+primary_source: src_0001
+confidence: 0.75
+confidence_scope: 仅评估所述形制，不含绝对尺寸及未知部分
+unresolved: 饰面凿刻深度、背面及固定方式。
+conflicts:
+- ../conflicts.md#photo
+- ../conflicts.md#plates
+status: massing_review
+verification_status: 未校验
+model:
+  plate: 15
+  reference_part: 主冠饰包络
+  image: src_0001
+  boxes:
+    crown:
+      x_m: 0.0001
+      y_m: 17.94995
+      z_m: 10.67874
+      width_m: 4.58028
+      height_m: 4.90961
+      depth_m: 1.09927
+      levels:
+        width_m: B
+        height_m: B
+        depth_m: D
+      scenario_m:
+        width_m:
+        - 3.06178
+        - 8.67849
+        height_m:
+        - 3.30279
+        - 9.25282
+        depth_m:
+        - 0.48989
+        - 2.77712
+      pick_px:
+      - 1108
+      - 1247
+      - 465
+      - 614
+      - 938
+      - 0.24
+    pinnacles:
+      x_m: -6.01482
+      y_m: 17.79527
+      z_m: 9.33797
+      width_m: 1.61037
+      height_m: 4.17423
+      depth_m: 1.41713
+      levels:
+        width_m: B
+        height_m: B
+        depth_m: D
+      scenario_m:
+        width_m:
+        - 0.8898
+        - 3.4954
+        height_m:
+        - 2.76612
+        - 7.96528
+        depth_m:
+        - 0.52201
+        - 4.10127
+      pick_px:
+      - 970
+      - 1019
+      - 528
+      - 655
+      - 939
+      - 0.88
+  method: B 级图像推导。地图点至建筑的比例转接为 D 级。
+  assumption: 以冠上轮廓和两侧瓶形外包为比。厚度参照下方残券比例。省略雕饰和纹样。
+  assumption_level: D
+  ratio_rule: 所有未直接定尺的比例、点位及补全均为推演复原。无独立读数的外形尺寸作上下各三分之一敏感性试算。
+  evidence:
+  - src_0001
+  - src_0008
+  - src_0047
+  - src_0048
+  ratios:
+    foot: 0.72
+    bulb: 0.55
+    neck: 0.41
+    bead: 0.78
+    cap: 0.52
+    seat: 0.16
+    top: 0.88
+  profile:
+  - - 0
+    - 1
+  - - 0.26
+    - 0.99
+  - - 0.36
+    - 0.92
+  - - 0.43
+    - 0.83
+  - - 0.51
+    - 0.84
+  - - 0.58
+    - 0.68
+  - - 0.63
+    - 0.49
+  - - 0.71
+    - 0.44
+  - - 0.8
+    - 0.51
+  - - 0.91
+    - 0.414
+  - - 0.97
+    - 0.27
+  - - 1
+    - 0.12
+  origin_xyz_yaw_deg:
+  - 0
+  - -10.80299
+  - 0
+  - 0

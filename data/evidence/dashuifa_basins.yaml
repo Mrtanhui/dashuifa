@@ -1,0 +1,99 @@
+---
+id: dashuifa_basins
+name_zh: 狮首下承水盘
+current_state: 未能从残券正面辨认完整盘组。
+reconstruction:
+  geometry: 园方说明水经七级盘落下。仅记层级描述，盘组与塔形装置分开。
+  dimensions:
+    width_m: 4.31738
+    height_m: 6.88868
+    depth_m: 2.33138
+    levels:
+      width_m: B
+      height_m: B
+      depth_m: D
+    scenario_m:
+      width_m:
+      - 2.86967
+      - 8.21958
+      height_m:
+      - 4.75107
+      - 12.70416
+      depth_m:
+      - 1.03308
+      - 5.91809
+    source: src_0001
+    method: B 级图像推导，分轴见 levels，误差见 scenario_m
+    scope: 七级承水盘合高
+    scale_transfer: D
+  material: 材质及原色未核
+  evidence_level: C
+sources:
+- src_0021
+- src_0031
+- src_0032
+- src_0001
+- src_0011
+- src_0047
+- src_0048
+primary_source: src_0021
+confidence: 0.55
+confidence_scope: 仅评估所述形制，不含绝对尺寸及未知部分
+unresolved: 逐层出挑、盘径、盘深、固定构造。
+conflicts: []
+status: massing_review
+verification_status: 未校验
+model:
+  plate: 15
+  reference_part: 七级承水盘合高
+  image: src_0001
+  boxes:
+    bowls:
+      x_m: 8.0e-05
+      y_m: 17.94995
+      z_m: 0.89004
+      width_m: 4.31738
+      height_m: 6.88868
+      depth_m: 2.33138
+      levels:
+        width_m: B
+        height_m: B
+        depth_m: D
+      scenario_m:
+        width_m:
+        - 2.86967
+        - 8.21958
+        height_m:
+        - 4.75107
+        - 12.70416
+        depth_m:
+        - 1.03308
+        - 5.91809
+      pick_px:
+      - 1112
+      - 1243
+      - 702
+      - 911
+      - 938
+      - 0.54
+  method: B 级图像推导。地图点至建筑的比例转接为 D 级。
+  assumption: 层数取园方。半圆外挑、等距收分参照第15幅水盘上窄下宽的正投影。
+  assumption_level: D
+  ratio_rule: 所有未直接定尺的比例、点位及补全均为推演复原。无独立读数的外形尺寸作上下各三分之一敏感性试算。
+  evidence:
+  - src_0001
+  - src_0021
+  - src_0047
+  - src_0048
+  ratios:
+    start: 0.37
+    step: 0.21
+    drop: 0.32
+    projection: 0.35
+  counts:
+    trays: 7
+  origin_xyz_yaw_deg:
+  - 0
+  - -10.80299
+  - 0
+  - 0

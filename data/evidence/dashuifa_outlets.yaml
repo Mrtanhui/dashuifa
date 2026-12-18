@@ -1,0 +1,202 @@
+---
+id: dashuifa_outlets
+name_zh: 两塔外露铜管占位
+current_state: 未辨认原位整组外露铜管。
+reconstruction:
+  geometry: 只表达外部管口的个数、圈组和体量。数量有争议。
+  dimensions:
+    width_m: 0.11023
+    height_m: 0.4871
+    depth_m: 0.11023
+    levels:
+      width_m: D
+      height_m: D
+      depth_m: D
+    scenario_m:
+      width_m:
+      - 0.02838
+      - 0.36476
+      height_m:
+      - 0.12585
+      - 1.59873
+      depth_m:
+      - 0.02838
+      - 0.36476
+    source: src_0001
+    method: D 级推演复原
+    scope: 外圈单根铜管的外部占位
+    scale_transfer: D
+  material: 仅白模，不据此定质地或本色。
+  evidence_level: C
+sources:
+- src_0021
+- src_0001
+- src_0032
+- src_0043
+- src_0044
+- src_0045
+- src_0047
+- src_0048
+primary_source: src_0021
+confidence: 0.55
+confidence_scope: 形制依据，不覆盖数量争议与尺寸推演
+unresolved: 分圈、材质、是否按座计及外露高度未核。
+conflicts:
+- ../conflicts.md#jets
+verification_status: 未校验
+status: massing_review
+model:
+  plate: 15
+  reference_part: 外圈单根铜管的外部占位
+  image: src_0001
+  boxes:
+    tip:
+      x_m: -20.09083
+      y_m: -6.78844
+      z_m: 0.0
+      width_m: 0.11023
+      height_m: 0.4871
+      depth_m: 0.11023
+      levels:
+        width_m: D
+        height_m: D
+        depth_m: D
+      scenario_m:
+        width_m:
+        - 0.02838
+        - 0.36476
+        height_m:
+        - 0.12585
+        - 1.59873
+        depth_m:
+        - 0.02838
+        - 0.36476
+      pick_px:
+      - 169
+      - 175
+      - 1177
+      - 1201
+      - 1201
+      - 1
+      adjustments:
+        width_m:
+          measured_projection: 0.11982
+          rule: 按投影线宽 × tip_diameter 作为管端外径，原投影已计入 D 级波动。
+          sources:
+          - src_0001
+          prior_scenario:
+          - 0.03085
+          - 0.39648
+          prior_level: D
+        depth_m:
+          measured_projection: 0.11982
+          rule: 按投影线宽 × tip_diameter 作为管端外径，原投影已计入 D 级波动。
+          sources:
+          - src_0001
+          prior_scenario:
+          - 0.03085
+          - 0.39648
+          prior_level: D
+      rules:
+        height_m:
+          rule: 外露长度按管端占位投影估算，内圈高为其 high 倍，均不含内部。
+          sources:
+          - src_0001
+          - src_0021
+          - src_0043
+          - src_0045
+  method: D 级推演复原。地图点至建筑的比例转接为 D 级。
+  assumption: 园方每塔四周44根作为本版口径。两圈参见颜家珍，内圈8借用另一文献作假设，外圈36为差额。外径取画面线宽的 0.92，内圈高度取外圈的 1.72 倍。沿用塔池外形的斜向比例，按东西、南北截距设两圈。位置、外露长度、直径、分圈数均
+    D。仅画实心外形标记，不画水柱和内部。
+  assumption_level: D
+  ratio_rule: 所有未直接定尺的比例、点位及补全均为推演复原。无独立读数的外形尺寸作上下各三分之一敏感性试算。
+  evidence:
+  - src_0001
+  - src_0021
+  - src_0032
+  - src_0043
+  - src_0044
+  - src_0045
+  - src_0047
+  - src_0048
+  ratios:
+    inner_radius: 0.285
+    outer_radius: 0.39
+    high: 1.72
+    tip_diameter: 0.92
+  counts:
+    per_tower: 44
+  inferred_counts:
+    inner: 8
+    outer: 36
+  additional_dimensions:
+    内圈外露高:
+      metres: 0.83781
+      level: D
+      scenario_m:
+      - 0.14431
+      - 3.66642
+      expression: tip.height_m × high
+      sources:
+      - src_0001
+      - src_0043
+      - src_0045
+      - src_0047
+      - src_0048
+    内圈东西半径:
+      metres: 3.92253
+      level: D
+      scenario_m:
+      - 1.28565
+      - 11.84541
+      expression: pool.width_m × inner_radius
+      sources:
+      - src_0001
+      - src_0043
+      - src_0045
+      - src_0047
+      - src_0048
+    内圈南北半径:
+      metres: 5.15094
+      level: D
+      scenario_m:
+      - 1.80222
+      - 16.36798
+      expression: pool.depth_m × inner_radius
+      sources:
+      - src_0001
+      - src_0043
+      - src_0045
+      - src_0047
+      - src_0048
+    外圈东西半径:
+      metres: 5.36768
+      level: D
+      scenario_m:
+      - 1.75932
+      - 16.2095
+      expression: pool.width_m × outer_radius
+      sources:
+      - src_0001
+      - src_0043
+      - src_0045
+      - src_0047
+      - src_0048
+    外圈南北半径:
+      metres: 7.04865
+      level: D
+      scenario_m:
+      - 2.4662
+      - 22.39828
+      expression: pool.depth_m × outer_radius
+      sources:
+      - src_0001
+      - src_0043
+      - src_0045
+      - src_0047
+      - src_0048
+  origin_xyz_yaw_deg:
+  - 0
+  - -10.80299
+  - 0
+  - 0

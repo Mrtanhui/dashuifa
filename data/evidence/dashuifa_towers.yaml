@@ -1,0 +1,138 @@
+---
+id: dashuifa_towers
+name_zh: 东西两座塔形喷水装置
+current_state: 未见整塔原位留存。
+reconstruction:
+  geometry: 第 15 幅左右各有一座逐层收分的塔形主体。方形与十三级为 C 级文字补充。
+  dimensions:
+    width_m: 3.12909
+    height_m: 13.89398
+    depth_m: 3.12909
+    levels:
+      width_m: B
+      height_m: B
+      depth_m: D
+    scenario_m:
+      width_m:
+      - 2.14335
+      - 5.67835
+      height_m:
+      - 10.46594
+      - 23.11793
+      depth_m:
+      - 1.4289
+      - 7.57113
+    source: src_0001
+    method: B 级图像推导，分轴见 levels，误差见 scenario_m
+    scope: 单塔及方基
+    scale_transfer: D
+  material: 材质及原色未核
+  evidence_level: B
+sources:
+- src_0001
+- src_0034
+- src_0021
+- src_0032
+- src_0039
+- src_0011
+- src_0043
+- src_0047
+- src_0048
+primary_source: src_0001
+confidence: 0.75
+confidence_scope: 仅评估所述形制，不含绝对尺寸及未知部分
+unresolved: 逐层边长、塔顶细节与支承。
+conflicts:
+- ../conflicts.md#jets
+status: massing_review
+verification_status: 未校验
+model:
+  plate: 15
+  reference_part: 单塔及方基
+  image: src_0001
+  boxes:
+    tower:
+      x_m: -20.79614
+      y_m: 0.0
+      z_m: 0.0
+      width_m: 3.12909
+      height_m: 13.89398
+      depth_m: 3.12909
+      levels:
+        width_m: B
+        height_m: B
+        depth_m: D
+      scenario_m:
+        width_m:
+        - 2.14335
+        - 5.67835
+        height_m:
+        - 10.46594
+        - 23.11793
+        depth_m:
+        - 1.4289
+        - 7.57113
+      pick_px:
+      - 227.5
+      - 360.5
+      - 510
+      - 1100
+      - 1100
+      - 1
+    base:
+      x_m: -20.79614
+      y_m: 0.0
+      z_m: 0.0
+      width_m: 3.12909
+      height_m: 3.24379
+      depth_m: 3.12909
+      levels:
+        width_m: B
+        height_m: B
+        depth_m: D
+      scenario_m:
+        width_m:
+        - 2.14335
+        - 5.67835
+        height_m:
+        - 2.27803
+        - 5.75005
+        depth_m:
+        - 1.4289
+        - 7.57113
+      pick_px:
+      - 227.5
+      - 360.5
+      - 962.5
+      - 1100
+      - 1100
+      - 1
+  method: B 级图像推导。地图点至建筑的比例转接为 D 级。
+  assumption: 取第15幅台帽近边宽 138 px，正方形假设下折至中心面约 133 px。顶边从近角 978 行、远角 948 行折算为中心面约 962.5 行。塔身底、顶宽参考 944、545 行的近面外沿向上下端延伸，分别取帽宽的
+    0.76 和 0.21。方形进深和逐级收分均属推演。
+  assumption_level: D
+  ratio_rule: 所有未直接定尺的比例、点位及补全均为推演复原。无独立读数的外形尺寸作上下各三分之一敏感性试算。
+  evidence:
+  - src_0001
+  - src_0021
+  - src_0032
+  - src_0043
+  - src_0047
+  - src_0048
+  ratios:
+    toe: 0.11
+    cap: 0.14
+    foot: 0.92
+    start: 0.76
+    end: 0.21
+    slab: 0.13
+    lip: 1.075
+    summit: 0.04
+  counts:
+    towers: 2
+    tiers: 13
+  origin_xyz_yaw_deg:
+  - 0
+  - -10.80299
+  - 0
+  - 0

@@ -1,0 +1,307 @@
+---
+id: yuanyingguan_base
+name_zh: 远瀛观夯土台基及围护
+current_state: 2013 年可见高台与散件，管理处记录夯土和砖石围护病害。
+reconstruction:
+  geometry: 按遗存识别台基边缘与台上残柱，分开记录前后地势。
+  dimensions:
+    width_m: 39.57035
+    height_m: 4.50428
+    depth_m: 41.2239
+    levels:
+      width_m: B
+      height_m: D
+      depth_m: D
+    scenario_m:
+      width_m:
+      - 29.70936
+      - 66.05328
+      height_m:
+      - 2.07069
+      - 11.0729
+      depth_m:
+      - 19.25827
+      - 99.54708
+    source: src_0002
+    method: B 级图像推导，分轴见 levels，误差见 scenario_m
+    scope: 台基外包（含前庭）
+    scale_transfer: D
+  material: 夯土、砖石据保护工程记录，修缮材料另查。
+  evidence_level: A
+sources:
+- src_0013
+- src_0016
+- src_0020
+- src_0024
+- src_0002
+- src_0046
+- src_0047
+- src_0048
+- src_0049
+- src_0050
+primary_source: src_0013
+confidence: 0.9
+confidence_scope: 仅评估所述形制，不含绝对尺寸及未知部分
+unresolved: 台基标高、围护厚度、后期加固范围。
+conflicts:
+- ../conflicts.md#plans
+status: massing_review
+verification_status: 未校验
+model:
+  plate: 14
+  reference_part: 台基外包（含前庭）
+  image: src_0002
+  boxes:
+    platform:
+      x_m: 0.01507
+      y_m: -5.20108
+      z_m: -4.50428
+      width_m: 39.57035
+      height_m: 4.50428
+      depth_m: 41.2239
+      levels:
+        width_m: B
+        height_m: D
+        depth_m: D
+      scenario_m:
+        width_m:
+        - 29.70936
+        - 66.05328
+        height_m:
+        - 2.07069
+        - 11.0729
+        depth_m:
+        - 19.25827
+        - 99.54708
+      pick_px:
+      - 126
+      - 2225
+      - 1327
+      - 1345
+      - 1330
+      - near: 1330
+        far: 821
+      adjustments:
+        width_m:
+          measured_projection: 32.29613
+          rule: 台基采用两侧外院墙对位的宽度。
+          sources:
+          - src_0002
+          prior_scenario:
+          - 23.94013
+          - 54.34325
+          prior_level: B
+        depth_m:
+          measured_projection: 35.74105
+          rule: 以后墙为界，留两道院墙厚的余量，不复原未知后院。
+          sources:
+          - src_0002
+          - src_0049
+          prior_scenario:
+          - 18.45422
+          - 91.45825
+          prior_level: B
+      rules:
+        height_m:
+          rule: 柱高 × rise_to_column。台基残高受后期剥落影响，按 D 级试算。
+          sources:
+          - src_0013
+          - src_0016
+          - src_0002
+    podium:
+      x_m: 0.00719
+      y_m: 11.60796
+      z_m: 0.0
+      width_m: 30.30675
+      height_m: 0.79809
+      depth_m: 23.94002
+      levels:
+        width_m: B
+        height_m: B
+        depth_m: D
+      scenario_m:
+        width_m:
+        - 22.07204
+        - 52.82267
+        height_m:
+        - 0.3607
+        - 1.87378
+        depth_m:
+        - 11.18388
+        - 57.81013
+      pick_px:
+      - 624
+      - 1727
+      - 947
+      - 977
+      - 977
+      - near: 977
+        far: 826
+      adjustments:
+        width_m:
+          measured_projection: 29.33122
+          rule: 台座宽度同主殿，压边另以墙厚外放。
+          sources:
+          - src_0002
+          prior_scenario:
+          - 21.36305
+          - 51.10978
+          prior_level: B
+        depth_m:
+          measured_projection: 18.05062
+          rule: 台座覆盖主殿后沿，余宽取院墙厚度。
+          sources:
+          - src_0002
+          - src_0049
+          prior_scenario:
+          - 8.55121
+          - 50.63869
+          prior_level: B
+    pavement:
+      x_m: 0.00244
+      y_m: -1.92955
+      z_m: 0.0
+      width_m: 13.89568
+      height_m: 0.0249
+      depth_m: 14.12204
+      levels:
+        width_m: B
+        height_m: D
+        depth_m: B
+      scenario_m:
+        width_m:
+        - 10.28464
+        - 23.46661
+        height_m:
+        - 0.01136
+        - 0.06006
+        depth_m:
+        - 7.36623
+        - 34.9833
+      pick_px:
+      - 780
+      - 1571
+      - 970
+      - 1226
+      - 1226
+      - near: 1226
+        far: 970
+      adjustments:
+        height_m:
+          measured_projection: 4.49912
+          rule: 铺地面略高于院坪，借外墙高与铺石厚比。
+          sources:
+          - src_0002
+          prior_scenario:
+          - 3.27927
+          - 7.71732
+          prior_level: B
+    patio:
+      x_m: 0.00277
+      y_m: -5.14584
+      z_m: 0.0
+      width_m: 13.86532
+      height_m: 1.49702
+      depth_m: 5.18485
+      levels:
+        width_m: B
+        height_m: B
+        depth_m: B
+      scenario_m:
+        width_m:
+        - 10.20042
+        - 23.50507
+        height_m:
+        - 0.99293
+        - 2.77725
+        depth_m:
+        - 2.70283
+        - 12.61712
+      pick_px:
+      - 726
+      - 1625
+      - 1231
+      - 1328
+      - 1328
+      - near: 1328
+        far: 1175
+    outer:
+      x_m: 0.01846
+      y_m: -0.00242
+      z_m: 0.0
+      width_m: 39.57035
+      height_m: 2.07478
+      depth_m: 0.47484
+      levels:
+        width_m: B
+        height_m: B
+        depth_m: D
+      scenario_m:
+        width_m:
+        - 29.70936
+        - 66.05328
+        height_m:
+        - 1.42035
+        - 3.75393
+        depth_m:
+        - 0.23767
+        - 1.05685
+      pick_px:
+      - 126
+      - 2225
+      - 1066
+      - 1176
+      - 1176
+      - 0.012
+  method: B 级图像推导。地图点至建筑的比例转接为 D 级。
+  assumption: 庭院两外墙顶落第14幅1066行，外墙顶至庭面借约110像素作同面高差。台基抬高按现状照片中台身与柱身比例推演，台身侧后截断处不代表原边界。
+  assumption_level: D
+  ratio_rule: 所有未直接定尺的比例、点位及补全均为推演复原。无独立读数的外形尺寸作上下各三分之一敏感性试算。
+  evidence:
+  - src_0002
+  - src_0013
+  - src_0016
+  - src_0046
+  - src_0049
+  - src_0050
+  - src_0047
+  - src_0048
+  plan_ratio:
+    source: src_0049
+    plate: 故宫刊页 013 图 5 上幅，页面渲染到 1340 × 1776 像素，原点左上。仅手录外沿相对读数。
+    page_width_px: 1340
+    west_east:
+    - 815
+    - 1174
+    north_south:
+    - 983
+    - 1259
+    outer_wing:
+    - 815
+    - 905
+    central_return:
+    - 1186
+    - 1259
+    middle_room:
+    - 914
+    - 1074
+    side_room_width:
+    - 1100
+    - 1157
+    side_room_depth:
+    - 1010
+    - 1238
+    pick_each_pm_px: 3
+    note: 两份分隔方案的主体轮廓近似。按上图最外沿高度/宽度估进深。中室、侧室只作独立数量级检查，对应 src_0044 的净尺寸不能直接当作台基外界。
+  ratios:
+    rise_to_column: 0.7
+    wall_to_span: 0.05236
+    parapet: 0.15
+    paving_lip: 0.012
+    offset_behind_arch: 0.06
+    layer: 0.17
+  origin_xyz_yaw_deg:
+  - 0
+  - 13.92173
+  - 4.50428
+  - 0

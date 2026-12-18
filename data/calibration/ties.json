@@ -1,0 +1,13 @@
+{
+  "north_to_centre_m": 30.413935942794485,
+  "centre_to_south_m": 31.27677372677691,
+  "north_to_south_m": 61.66311366529448,
+  "point_pair_scenario_pm_m": 11.400652458011095,
+  "drawing_length_px": 247.94555854057964,
+  "tied_metres_per_px": 0.24869618164667578,
+  "printed_metres_per_px": 0.3831417624521073,
+  "ruler_to_map_ratio": 1.5406017089415518,
+  "ruler_axis_m": 94.99829829140982,
+  "pool_chain_m": 31.09398541918401,
+  "residual_at_middle_m": 0.6800494763895237
+}

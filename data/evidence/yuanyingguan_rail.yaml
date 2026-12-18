@@ -1,0 +1,189 @@
+---
+id: yuanyingguan_rail
+name_zh: 远瀛观平台前缘栏杆
+current_state: 北侧照片不足以确认南侧各段栏杆是否尚存。
+reconstruction:
+  geometry: 以第 14 幅前缘的连续栏杆和转角确定可见段落。
+  dimensions:
+    width_m: 14.46493
+    height_m: 1.55688
+    depth_m: 0.49181
+    levels:
+      width_m: B
+      height_m: B
+      depth_m: D
+    scenario_m:
+      width_m:
+      - 10.64696
+      - 24.50898
+      height_m:
+      - 1.03832
+      - 2.87589
+      depth_m:
+      - 0.24133
+      - 1.11108
+    source: src_0002
+    method: B 级图像推导，分轴见 levels，误差见 scenario_m
+    scope: 最前横栏
+    scale_transfer: D
+  material: 材质及原色未核
+  evidence_level: B
+sources:
+- src_0002
+- src_0022
+- src_0013
+- src_0047
+- src_0048
+primary_source: src_0002
+confidence: 0.75
+confidence_scope: 仅评估所述形制，不含绝对尺寸及未知部分
+unresolved: 栏板厚度、榫接及消失段做法。
+conflicts:
+- ../conflicts.md#plans
+status: massing_review
+verification_status: 未校验
+model:
+  plate: 14
+  reference_part: 最前横栏
+  image: src_0002
+  boxes:
+    central:
+      x_m: 0.00302
+      y_m: -5.17349
+      z_m: 0.0
+      width_m: 14.46493
+      height_m: 1.55688
+      depth_m: 0.49181
+      levels:
+        width_m: B
+        height_m: B
+        depth_m: D
+      scenario_m:
+        width_m:
+        - 10.64696
+        - 24.50898
+        height_m:
+        - 1.03832
+        - 2.87589
+        depth_m:
+        - 0.24133
+        - 1.11108
+      pick_px:
+      - 706
+      - 1645
+      - 1228
+      - 1329
+      - 1329
+      - 0.034
+    flanks:
+      x_m: -12.46723
+      y_m: -0.36984
+      z_m: 0.0
+      width_m: 10.66771
+      height_m: 1.08686
+      depth_m: 0.30936
+      levels:
+        width_m: B
+        height_m: B
+        depth_m: D
+      scenario_m:
+        width_m:
+        - 7.87374
+        - 18.07642
+        height_m:
+        - 0.66117
+        - 2.14782
+        depth_m:
+        - 0.15223
+        - 0.69896
+      pick_px:
+      - 218
+      - 792
+      - 1127
+      - 1185
+      - 1185
+      - 0.029
+  method: B 级图像推导。地图点至建筑的比例转接为 D 级。
+  assumption: 第14幅前排栏板、两翼曲梯与引栏。按原图左侧外扶栏和梯口取点，镜像到右侧，高差参照相邻前栏。栏厚、步数及画外截断为 D 级。
+  assumption_level: D
+  ratio_rule: 所有未直接定尺的比例、点位及补全均为推演复原。无独立读数的外形尺寸作上下各三分之一敏感性试算。
+  evidence:
+  - src_0002
+  - src_0047
+  - src_0048
+  ratios:
+    post: 0.19
+    rail: 0.139
+    solid: 0.22
+    cap: 0.18
+    ledge: 0.88
+    pier: 0.22
+    flight: 0.84
+    bay_depth: 0.57
+    curve_rise: 1.08
+    return_rail: 0.89
+  counts:
+    bays: 5
+  stair_curve_px:
+  - - 780
+    - 1174
+    - 1
+  - - 693
+    - 1176
+    - 1
+  - - 615
+    - 1190
+    - 0.93
+  - - 534
+    - 1220
+    - 0.74
+  - - 461
+    - 1260
+    - 0.57
+  - - 390
+    - 1303
+    - 0.4
+  - - 341
+    - 1343
+    - 0.21
+  - - 290
+    - 1390
+    - 0.04
+  stair_mouth_px:
+  - 644
+  - 1242
+  stair_curve_m:
+  - - -6.79681
+    - -2.49173
+    - 1.17381
+  - - -8.26768
+    - -2.56518
+    - 1.17381
+  - - -9.47751
+    - -2.90278
+    - 1.09164
+  - - -10.59656
+    - -3.48752
+    - 0.86862
+  - - -11.37316
+    - -4.38788
+    - 0.66907
+  - - -12.03346
+    - -5.2845
+    - 0.46952
+  - - -12.40178
+    - -5.97156
+    - 0.2465
+  - - -12.66754
+    - -6.80518
+    - 0.04695
+  stair_inner_m:
+  - - -9.13771
+    - -2.47976
+    - 0.0
+  stair_rule: D 级。引栏各点取图上横纵坐标，以翼栏高乘 curve_rise 和第三列的相对标高，用本幅相机射线与该水平面相交。梯口落在上层庭面。进深、栏高及画外段按 ±1/3 试算。
+  origin_xyz_yaw_deg:
+  - 0
+  - 13.92173
+  - 4.50428
+  - 0

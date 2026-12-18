@@ -1,0 +1,127 @@
+---
+id: guanshuifa_throne
+name_zh: 观水法中央宝座
+current_state: 故宫讲座称原宝座已无存。
+reconstruction:
+  geometry: 版画见屏前中央座位，朝向喷泉组，轮廓以第 16 幅为依据。
+  dimensions:
+    width_m: 2.05522
+    height_m: 2.50149
+    depth_m: 1.21258
+    levels:
+      width_m: B
+      height_m: B
+      depth_m: D
+    scenario_m:
+      width_m:
+      - 1.75412
+      - 2.44748
+      height_m:
+      - 2.1551
+      - 2.95351
+      depth_m:
+      - 0.68995
+      - 1.92535
+    source: src_0003
+    method: B 级图像推导，分轴见 levels，误差见 scenario_m
+    scope: 宝座与座背外轮廓
+    scale_transfer: A
+  material: 材质及原色未核
+  evidence_level: B
+sources:
+- src_0003
+- src_0031
+- src_0034
+- src_0014
+- src_0043
+- src_0015
+primary_source: src_0003
+confidence: 0.75
+confidence_scope: 仅评估所述形制，不含绝对尺寸及未知部分
+unresolved: 座面纹样、背部构造与基座连接。
+conflicts:
+- ../conflicts.md#plates
+status: massing_review
+verification_status: 未校验
+model:
+  plate: 16
+  reference_part: 宝座与座背外轮廓
+  image: src_0003
+  boxes:
+    seat:
+      x_m: 9.0e-05
+      y_m: -0.86205
+      z_m: 0.72678
+      width_m: 2.05522
+      height_m: 2.50149
+      depth_m: 1.21258
+      levels:
+        width_m: B
+        height_m: B
+        depth_m: D
+      scenario_m:
+        width_m:
+        - 1.75412
+        - 2.44748
+        height_m:
+        - 2.1551
+        - 2.95351
+        depth_m:
+        - 0.68995
+        - 1.92535
+      pick_px:
+      - 1063
+      - 1261
+      - 749
+      - 990
+      - 1060
+      - 0.59
+    hood:
+      x_m: 4.0e-05
+      y_m: -0.86205
+      z_m: 2.62635
+      width_m: 1.39067
+      height_m: 1.08963
+      depth_m: 1.05691
+      levels:
+        width_m: B
+        height_m: B
+        depth_m: D
+      scenario_m:
+        width_m:
+        - 1.15664
+        - 1.69424
+        height_m:
+        - 0.88597
+        - 1.35303
+        depth_m:
+        - 0.58603
+        - 1.71683
+      pick_px:
+      - 1095
+      - 1229
+      - 702
+      - 807
+      - 1060
+      - 0.76
+  method: B 级图像推导。中央屏心取 A 级公开数字。
+  assumption: 座高依据屏心作比例。仅作座背、扶手、上盖外包。上盖落在座背上沿，与座背后缘齐。形制争议和后背未知部分暂用同图座宽比例。
+  assumption_level: D
+  ratio_rule: 所有未直接定尺的比例、点位及补全均为推演复原。无独立读数的外形尺寸作上下各三分之一敏感性试算。
+  evidence:
+  - src_0003
+  - src_0031
+  - src_0043
+  - src_0015
+  ratios:
+    bottom: 0.17
+    width: 0.77
+    seat: 0.26
+    arm: 0.44
+    side: 0.12
+    crest: 0.19
+  origin_xyz_yaw_deg:
+  - 0
+  - -31.27677
+  - 0
+  - 180

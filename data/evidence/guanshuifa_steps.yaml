@@ -1,0 +1,190 @@
+---
+id: guanshuifa_steps
+name_zh: 观水法平台及折线台阶
+current_state: 照片可见平台、折线状阶缘和铺面。
+reconstruction:
+  geometry: 显示复位后平台台面及台阶平面转折。历史状态按版画另核。
+  dimensions:
+    width_m: 5.54998
+    height_m: 0.64192
+    depth_m: 1.37911
+    levels:
+      width_m: B
+      height_m: B
+      depth_m: D
+    scenario_m:
+      width_m:
+      - 4.81994
+      - 6.53755
+      height_m:
+      - 0.50423
+      - 0.82744
+      depth_m:
+      - 0.4573
+      - 3.39227
+    source: src_0003
+    method: B 级图像推导，分轴见 levels，误差见 scenario_m
+    scope: 台阶组
+    scale_transfer: A
+  material: 石质表面可见，未定原色。
+  evidence_level: A
+sources:
+- src_0014
+- src_0015
+- src_0003
+- src_0009
+- src_0043
+primary_source: src_0014
+confidence: 0.9
+confidence_scope: 仅评估所述形制，不含绝对尺寸及未知部分
+unresolved: 单级实高、原铺装与历次修缮的分界。
+conflicts: []
+status: massing_review
+verification_status: 未校验
+model:
+  plate: 16
+  reference_part: 台阶组
+  image: src_0003
+  boxes:
+    steps:
+      x_m: 0.00078
+      y_m: -2.84745
+      z_m: 0.0
+      width_m: 5.54998
+      height_m: 0.64192
+      depth_m: 1.37911
+      levels:
+        width_m: B
+        height_m: B
+        depth_m: D
+      scenario_m:
+        width_m:
+        - 4.81994
+        - 6.53755
+        height_m:
+        - 0.50423
+        - 0.82744
+        depth_m:
+        - 0.4573
+        - 3.39227
+      pick_px:
+      - 855
+      - 1469
+      - 1031
+      - 1102
+      - 1102
+      - near: 1102
+        far: 987
+      adjustments:
+        depth_m:
+          measured_projection: 7.32596
+          rule: 台阶由前缘止于座前。按本幅前后边透视变化与 ±1/3 试算。
+          sources:
+          - src_0003
+          - src_0014
+          - src_0043
+          prior_scenario:
+          - 3.6438
+          - 13.51503
+          prior_level: B
+    apron:
+      x_m: 0.00159
+      y_m: -1.46834
+      z_m: 0.0
+      width_m: 8.64152
+      height_m: 0.64192
+      depth_m: 2.28704
+      levels:
+        width_m: B
+        height_m: B
+        depth_m: D
+      scenario_m:
+        width_m:
+        - 7.67841
+        - 9.86234
+        height_m:
+        - 0.50423
+        - 0.82744
+        depth_m:
+        - 0.68664
+        - 6.10235
+      pick_px:
+      - 759
+      - 1565
+      - 987
+      - 1049
+      - 1051
+      - near: 1051
+        far: 982
+      adjustments:
+        depth_m:
+          measured_projection: 5.34089
+          rule: 平台从座前接至屏座后沿。按本幅前后边透视变化与 ±1/3 试算。
+          sources:
+          - src_0003
+          - src_0014
+          - src_0043
+          prior_scenario:
+          - 2.40525
+          - 10.68804
+          prior_level: B
+        height_m:
+          measured_projection: 0.66486
+          rule: 水平面与前侧台阶顶齐。
+          sources:
+          - src_0003
+          prior_scenario:
+          - 0.50168
+          - 0.87059
+          prior_level: B
+    balustrade:
+      x_m: -2.4113
+      y_m: -1.46834
+      z_m: 0.64192
+      width_m: 1.56601
+      height_m: 0.55655
+      depth_m: 0.18479
+      levels:
+        width_m: B
+        height_m: B
+        depth_m: D
+      scenario_m:
+        width_m:
+        - 1.31336
+        - 1.89462
+        height_m:
+        - 0.40719
+        - 0.74868
+        depth_m:
+        - 0.10332
+        - 0.29808
+      pick_px:
+      - 852
+      - 1004
+      - 947
+      - 1001
+      - 1062
+      - 0.118
+  method: B 级图像推导。中央屏心取 A 级公开数字。
+  assumption: 取台阶正面跨度与折线。画面两翼台栏按柱头内缘跨度估算，厚度和分档推演，现状不补失栏。层数、等高踏步与曲线按现存石阶和同幅座台相对高度估算，非逐级测绘。进深从前缘至座前，再由座前至屏座背沿分段，避免把台阶高差重复算成进深。
+  assumption_level: D
+  ratio_rule: 所有未直接定尺的比例、点位及补全均为推演复原。无独立读数的外形尺寸作上下各三分之一敏感性试算。
+  evidence:
+  - src_0003
+  - src_0014
+  - src_0015
+  - src_0043
+  ratios:
+    top: 0.64
+    wave: 0.73
+    run: 0.22
+    ledge: 0.22
+    post: 0.12
+    infill: 0.55
+  inferred_counts:
+    risers: 5
+  origin_xyz_yaw_deg:
+  - 0
+  - -31.27677
+  - 0
+  - 180

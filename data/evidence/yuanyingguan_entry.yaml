@@ -1,0 +1,157 @@
+---
+id: yuanyingguan_entry
+name_zh: 远瀛观正面券门与圆饰
+current_state: 两张早期照片显示的顶部范围不同，现存石柱不等于完整门脸。
+reconstruction:
+  geometry: 以两照交叉识别门洞与柱位，门上圆形装饰另见奥尔末照片。
+  dimensions:
+    width_m: 7.31563
+    height_m: 11.51721
+    depth_m: 0.87788
+    levels:
+      width_m: B
+      height_m: B
+      depth_m: D
+    scenario_m:
+      width_m:
+      - 5.0798
+      - 13.40424
+      height_m:
+      - 8.14534
+      - 20.74801
+      depth_m:
+      - 0.40639
+      - 2.14468
+    source: src_0002
+    method: B 级图像推导，分轴见 levels，误差见 scenario_m
+    scope: 中央门楼
+    scale_transfer: D
+  material: 按石雕外观记录，未确定全部门框材料。
+  evidence_level: B
+sources:
+- src_0005
+- src_0006
+- src_0002
+- src_0018
+- src_0023
+- src_0047
+- src_0048
+primary_source: src_0005
+confidence: 0.75
+confidence_scope: 仅评估所述形制，不含绝对尺寸及未知部分
+unresolved: 顶部消失时间及圆饰背部构造。
+conflicts:
+- ../conflicts.md#photo
+status: massing_review
+verification_status: 未校验
+model:
+  plate: 14
+  reference_part: 中央门楼
+  image: src_0002
+  boxes:
+    portal:
+      x_m: 0.0004
+      y_m: 15.79065
+      z_m: 0.7054
+      width_m: 7.31563
+      height_m: 11.51721
+      depth_m: 0.87788
+      levels:
+        width_m: B
+        height_m: B
+        depth_m: D
+      scenario_m:
+        width_m:
+        - 5.0798
+        - 13.40424
+        height_m:
+        - 8.14534
+        - 20.74801
+        depth_m:
+        - 0.40639
+        - 2.14468
+      pick_px:
+      - 1051
+      - 1300
+      - 515
+      - 907
+      - 931
+      - 0.12
+    arch:
+      x_m: 8.0e-05
+      y_m: 15.79065
+      z_m: 0.96991
+      width_m: 3.31992
+      height_m: 5.05438
+      depth_m: 0.53119
+      levels:
+        width_m: B
+        height_m: B
+        depth_m: D
+      scenario_m:
+        width_m:
+        - 2.16478
+        - 6.41962
+        height_m:
+        - 3.42999
+        - 9.45197
+        depth_m:
+        - 0.23091
+        - 1.36952
+      pick_px:
+      - 1119
+      - 1232
+      - 726
+      - 898
+      - 931
+      - 0.16
+    disc:
+      x_m: 0.0001
+      y_m: 15.79065
+      z_m: 8.87404
+      width_m: 3.49536
+      height_m: 3.46605
+      depth_m: 0.48935
+      levels:
+        width_m: B
+        height_m: B
+        depth_m: D
+      scenario_m:
+        width_m:
+        - 2.29248
+        - 6.72679
+        height_m:
+        - 2.27125
+        - 6.67533
+        depth_m:
+        - 0.21397
+        - 1.25567
+      pick_px:
+      - 1116
+      - 1235
+      - 511
+      - 629
+      - 931
+      - 0.14
+  method: B 级图像推导。地图点至建筑的比例转接为 D 级。
+  assumption: 正门圆形构件参照早期照校核第14幅。厚度借门柱宽比推演，圆饰仅留无图案圆块。
+  assumption_level: D
+  ratio_rule: 所有未直接定尺的比例、点位及补全均为推演复原。无独立读数的外形尺寸作上下各三分之一敏感性试算。
+  evidence:
+  - src_0002
+  - src_0005
+  - src_0006
+  - src_0047
+  - src_0048
+  ratios:
+    opening: 0.61
+    spring: 0.78
+    profile: 0.69
+    mount: 0.21
+    shoulder: 0.33
+    top: 0.94
+  origin_xyz_yaw_deg:
+  - 0
+  - 13.92173
+  - 4.50428
+  - 0

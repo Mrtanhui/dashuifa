@@ -1,0 +1,413 @@
+---
+id: dashuifa_garden
+name_zh: 池畔植栽与远景围合
+current_state: 现状影像可见树木，未建立与版画植株的连续性。
+reconstruction:
+  geometry: 版画显示池后树丛、围合边界与修剪成层的植栽轮廓。只记录大致层次。
+  dimensions:
+    width_m: 3.48942
+    height_m: 18.64595
+    depth_m: 3.48942
+    levels:
+      width_m: B
+      height_m: B
+      depth_m: D
+    scenario_m:
+      width_m:
+      - 2.41494
+      - 6.25022
+      height_m:
+      - 13.83798
+      - 31.28786
+      depth_m:
+      - 1.60996
+      - 8.33363
+    source: src_0001
+    method: B 级图像推导，分轴见 levels，误差见 scenario_m
+    scope: 单株前景层树
+    scale_transfer: D
+  material: 材质及原色未核
+  evidence_level: B
+sources:
+- src_0001
+- src_0003
+- src_0012
+- src_0022
+- src_0043
+- src_0047
+- src_0048
+- src_0050
+primary_source: src_0001
+confidence: 0.75
+confidence_scope: 仅评估所述形制，不含绝对尺寸及未知部分
+unresolved: 树种、年代、株距以及是否与现存植株对应。
+conflicts:
+- ../conflicts.md#plates
+status: massing_review
+verification_status: 未校验
+model:
+  plate: 15
+  reference_part: 单株前景层树
+  image: src_0001
+  boxes:
+    tree:
+      x_m: -6.51926
+      y_m: -7.51605
+      z_m: 0.0
+      width_m: 3.48942
+      height_m: 18.64595
+      depth_m: 3.48942
+      levels:
+        width_m: B
+        height_m: B
+        depth_m: D
+      scenario_m:
+        width_m:
+        - 2.41494
+        - 6.25022
+        height_m:
+        - 13.83798
+        - 31.28786
+        depth_m:
+        - 1.60996
+        - 8.33363
+      pick_px:
+      - 756
+      - 934
+      - 263
+      - 1214
+      - 1214
+      - 1
+    bank:
+      x_m: -13.41979
+      y_m: 11.29457
+      z_m: 0.0
+      width_m: 6.12657
+      height_m: 9.28461
+      depth_m: 4.96253
+      levels:
+        width_m: B
+        height_m: B
+        depth_m: D
+      scenario_m:
+        width_m:
+        - 4.27122
+        - 11.10531
+        height_m:
+        - 6.77131
+        - 16.02778
+        depth_m:
+        - 2.30646
+        - 11.99373
+      pick_px:
+      - 618
+      - 826
+      - 671
+      - 986
+      - 986
+      - 0.81
+    crosswalk:
+      x_m: 0.00359
+      y_m: -1.82307
+      z_m: 0.0
+      width_m: 24.28895
+      height_m: 0.03883
+      depth_m: 2.46552
+      levels:
+        width_m: B
+        height_m: D
+        depth_m: B
+      scenario_m:
+        width_m:
+        - 18.02873
+        - 40.89226
+        height_m:
+        - 0.01762
+        - 0.09601
+        depth_m:
+        - 0.86023
+        - 7.58538
+      pick_px:
+      - 640
+      - 1715
+      - 1092
+      - 1124
+      - 1124
+      - near: 1124
+        far: 1092
+      adjustments:
+        height_m:
+          measured_projection: 0.72325
+          rule: 铺装厚度按同组背景墙高 × edge。纵向图距只用于进深。
+          sources:
+          - src_0001
+          prior_scenario:
+          - 0.34691
+          - 1.62507
+          prior_level: B
+    walk:
+      x_m: 2.0e-05
+      y_m: -13.15758
+      z_m: 0.0
+      width_m: 1.41558
+      height_m: 0.03883
+      depth_m: 11.3345
+      levels:
+        width_m: B
+        height_m: D
+        depth_m: B
+      scenario_m:
+        width_m:
+        - 0.89254
+        - 2.73137
+        height_m:
+        - 0.01762
+        - 0.09601
+        depth_m:
+        - 6.08635
+        - 26.05041
+      pick_px:
+      - 1135
+      - 1220
+      - 1124
+      - 1335
+      - 1335
+      - near: 1335
+        far: 1124
+      adjustments:
+        height_m:
+          measured_projection: 3.51512
+          rule: 铺装厚度按同组背景墙高 × edge。纵向图距只用于进深。
+          sources:
+          - src_0001
+          prior_scenario:
+          - 2.47284
+          - 6.19422
+          prior_level: B
+    wall:
+      x_m: 0.01339
+      y_m: 23.15487
+      z_m: 0.0
+      width_m: 58.98816
+      height_m: 4.85387
+      depth_m: 0.70786
+      levels:
+        width_m: B
+        height_m: B
+        depth_m: D
+      scenario_m:
+        width_m:
+        - 42.47363
+        - 105.09349
+        height_m:
+        - 3.30353
+        - 9.00126
+        depth_m:
+        - 0.33979
+        - 1.68149
+      pick_px:
+      - 351
+      - 2004
+      - 771
+      - 907
+      - 907
+      - 0.012
+    urn:
+      x_m: -11.33989
+      y_m: 7.91526
+      z_m: 0.0
+      width_m: 1.93801
+      height_m: 3.4929
+      depth_m: 1.78297
+      levels:
+        width_m: B
+        height_m: B
+        depth_m: D
+      scenario_m:
+        width_m:
+        - 1.195
+        - 3.85627
+        height_m:
+        - 2.40647
+        - 6.31968
+        depth_m:
+        - 0.73293
+        - 4.73036
+      pick_px:
+      - 733
+      - 803
+      - 889
+      - 1015
+      - 1015
+      - 0.92
+  method: B 级图像推导。地图点至建筑的比例转接为 D 级。
+  assumption: 逐层读树冠包络，树干取下冠宽的约 4%。原图左树由顶部约 841 至下部约 849 px，白模立轴取中间 845 px。第九层下缘按近侧边读数，按同层冠径推演近边至中心的进深差。花坛边界取图上浅石步道内沿和侧池回弯外侧，端部超出视野，仅截取可见部。树篱、盆栽以同幅近树为比例，后排密度与视线外边界为
+    D，不指认树种。
+  assumption_level: D
+  ratio_rule: 所有未直接定尺的比例、点位及补全均为推演复原。无独立读数的外形尺寸作上下各三分之一敏感性试算。
+  evidence:
+  - src_0001
+  - src_0022
+  - src_0043
+  - src_0050
+  - src_0047
+  - src_0048
+  ratios:
+    stem: 0.044
+    wall_lip: 0.18
+    side_run: 0.38
+    urn: 0.27
+    pot: 0.64
+    side: 0.64
+    wall_gap: 0.55
+    parterre: 0.31
+    edge: 0.008
+  profile:
+  - - -0.18
+    - 0.49
+    - 0.7
+  - - 0.22
+    - 0.34
+    - 0.6
+  - - 0.08
+    - 0.7
+    - 0.55
+  - - -0.11
+    - 0.87
+    - 0.42
+  - - 0.32
+    - 0.59
+    - 0.43
+  bed_px:
+  - - 649
+    - 1132
+  - - 1130
+    - 1132
+  - - 1101
+    - 1305
+  - - 4
+    - 1305
+  - - 4
+    - 1277
+  - - 287
+    - 1268
+  - - 467
+    - 1243
+  - - 572
+    - 1202
+  - - 630
+    - 1161
+  bed_m:
+  - - -11.78178
+    - -2.38598
+  - - -1.05891
+    - -2.39722
+  - - -1.3235
+    - -11.92223
+  - - -20.30225
+    - -11.90233
+  - - -21.06577
+    - -10.66012
+  - - -16.18117
+    - -10.24614
+  - - -13.36467
+    - -9.02921
+  - - -12.08706
+    - -6.83275
+  - - -11.6422
+    - -4.34867
+  layers_h_h_width:
+  - - 1.0
+    - 0.94427
+    - 0.22472
+  - - 0.91798
+    - 0.88013
+    - 0.29213
+  - - 0.83491
+    - 0.80021
+    - 0.34831
+  - - 0.74553
+    - 0.71188
+    - 0.40449
+  - - 0.63828
+    - 0.60463
+    - 0.42697
+  - - 0.53523
+    - 0.49632
+    - 0.46067
+  - - 0.43428
+    - 0.39117
+    - 0.52809
+  - - 0.33228
+    - 0.28181
+    - 0.61798
+  - - 0.2061
+    - 0.14287
+    - 1.0
+  layers_px:
+  - - 263
+    - 316
+    - 40
+  - - 341
+    - 377
+    - 52
+  - - 420
+    - 453
+    - 62
+  - - 505
+    - 537
+    - 72
+  - - 607
+    - 639
+    - 76
+  - - 705
+    - 742
+    - 82
+  - - 801
+    - 842
+    - 94
+  - - 898
+    - 946
+    - 110
+  - - 1018
+    - 1105
+    - 178
+  near_lip_layer: 9
+  layer_rule: 下缘按同层树冠向相机移半径后的竖向平面反求高度，D 级进深。
+  placements_px:
+  - - 768
+    - 1013
+    - 1
+  - - 900
+    - 1009
+    - 0.86
+  - - 971
+    - 1045
+    - 0.86
+  - - 1015
+    - 907
+    - 0.52
+  - - 948
+    - 917
+    - 0.56
+  placements_m:
+  - - -11.38967
+    - 8.14716
+    - 1
+  - - -7.78306
+    - 8.58884
+    - 0.86
+  - - -5.38491
+    - 4.8275
+    - 0.86
+  - - -5.7989
+    - 23.16095
+    - 0.52
+  - - -7.97684
+    - 21.39253
+    - 0.56
+  origin_xyz_yaw_deg:
+  - 0
+  - -10.80299
+  - 0
+  - 0

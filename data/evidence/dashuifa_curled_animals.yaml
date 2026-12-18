@@ -1,0 +1,27 @@
+---
+id: dashuifa_curled_animals
+name_zh: 两侧卷尾兽
+current_state: 未将归园石鱼认作这组铜兽。
+reconstruction:
+  geometry: 园方记载东西各一尊卷尾兽，物种与具体姿态保留争议。
+  dimensions:
+    width_m: null
+    height_m: null
+    depth_m: null
+    source: null
+    method: null
+  material: 园方称铜兽，未定具体材质配比。
+  evidence_level: C
+sources:
+- src_0021
+- src_0001
+- src_0019
+- src_0033
+primary_source: src_0021
+confidence: 0.4
+confidence_scope: 仅评估所述形制，不含绝对尺寸及未知部分
+unresolved: 是否与其他文献的翻尾海猪同物，雕塑及喷口细节。
+conflicts:
+- "../conflicts.md#animals"
+status: hold
+verification_status: 未校验
