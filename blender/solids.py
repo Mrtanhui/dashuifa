@@ -1,7 +1,7 @@
 """Construction primitives. X left/right, camera along +Y, Z up. All lengths come from cards."""
 from math import pi, tau, sin, cos, radians
 from contextlib import contextmanager
-import bpy, bmesh
+import bpy, bmesh, stone
 from mathutils import Vector, Matrix
 from types import SimpleNamespace as NS
 
@@ -23,6 +23,9 @@ class Group:
         self.segments=48 if high else 20
         self.mat=material
         self.v=[]; self.f=[]; self.smooth=set()
+        self.palette=[]
+        self.base_tone='weathered' if self.ruin else self.model.get('finish',{}).get('base','stone')
+        self.tone=self.base_tone
         self.pose=Matrix.Identity(4)
         self.b=self.get(name);self.r=NS(**self.model.get('ratios',{}))
         self.c=NS(**self.model.get('counts',{}));self.i=NS(**self.model.get('inferred_counts',{}))
@@ -39,10 +42,17 @@ class Group:
         self.pose=before@Matrix.Translation((x,y,z))@Matrix.Rotation(radians(yaw),4,'Z')
         try:yield
         finally:self.pose=before
+    @contextmanager
+    def pigment(self,key):
+        before=self.tone
+        self.tone=key
+        try:yield
+        finally:self.tone=before
     def face(self,ids,smooth=False):
         if smooth:self.smooth.add(len(self.f))
         self.f.append(tuple(ids))
     def vertex(self,x,y,z):
+        self.palette.append(self.tone)
         self.v.append(tuple(self.pose@Vector((x,y,z))))
         return len(self.v)-1
     def stitch(self,rows,loops=False,smooth=False,cap=True):
@@ -120,7 +130,12 @@ class Group:
         bpy.context.collection.objects.link(obj)
         x,y,z,angle=self.model['origin_xyz_yaw_deg']
         obj.matrix_world=Matrix.Translation((x,y,z))@Matrix.Rotation(radians(angle),4,'Z')
-        mesh.materials.append(self.mat)
+        if self.model.get('finish'):
+            stone.colour(mesh,self.palette)
+            kind=stone.family(self.name)
+            mesh.materials.append(stone.pbr(kind,False))
+            tags.update(finish=kind,finish_level='D')
+        else:mesh.materials.append(self.mat)
         source=tags.pop('primary_source_override',self.card['primary_source'])
         if self.ruin and self.model.get('ruin_level'):level=self.model['ruin_level']
         properties=dict(evidence_id=self.name,evidence_level=level or self.card['reconstruction']['evidence_level'],
@@ -130,6 +145,7 @@ class Group:
             obj[k]=v
             mesh[k]=v
         self.v=[]; self.f=[];self.smooth=set()
+        self.palette=[]; self.tone=self.base_tone
         return obj
 
 def centred_profile(g,x,y,z,w,d,h,pairs):
@@ -140,9 +156,9 @@ def layered_tree(g,a):
     r=g.r
     for s in sides():
         x=s*abs(a.x)
-        g.cyl(x,a.y,0,a.w*r.stem,a.h)
+        with g.pigment("bark"):g.cyl(x,a.y,0,a.w*r.stem,a.h)
         for i,(top,bottom,width) in enumerate(g.model['layers_h_h_width']):
-            g.orb(x,a.y,a.h*bottom,a.w*width,a.d*width,a.h*(top-bottom),dome=i!=0)
+            with g.pigment("leaves" if i%2==0 else "hedge"):g.orb(x,a.y,a.h*bottom,a.w*width,a.d*width,a.h*(top-bottom),dome=i!=0)
 
 def hipped(g,a,top,depth=None):
     g.loft(a.x,a.y+a.d/2,[(a.z,a.w,a.d),(a.top,a.w*top,a.d*(depth or top))])

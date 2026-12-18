@@ -209,7 +209,11 @@ model:
     cap: 0.25
     foot: 0.23
     found: 0.92
-  surface_stage: 1
+  surface_stage: 2
+  finish:
+    level: D
+    note: 石材的灰白底色、矿物细纹、铜色深浅、瓦面色泽和植物颜色为分辨材质所作的推演。无现场色卡或历史测色数据。开启仅看 A/B 时移除推演着色。
+    base: stone
   additional_dimensions:
     左尖塔至邻近端柱横距:
       label: 左尖塔至邻近端柱横距

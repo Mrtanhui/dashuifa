@@ -125,7 +125,7 @@ def dashuifa_pool(g):
         return
     g.ring(0,a.y,xy,0,a.h*(1-r.lip),1-r.rim)
     g.ring(0,a.y,xy,a.h*(1-r.lip),a.h*r.lip,1-2*r.rim)
-    g.ring(0,a.y,[(x*(1-r.rim),y*(1-r.rim)) for x,y in xy],0,a.h*r.water)
+    with g.pigment('basin'):g.ring(0,a.y,[(x*(1-r.rim),y*(1-r.rim)) for x,y in xy],0,a.h*r.water)
 
 def dashuifa_side_pools(g):
     a=g.b.pool;r=g.r
@@ -147,7 +147,7 @@ def dashuifa_side_pools(g):
             continue
         g.ring(x,a.y,xy,0,a.h*(1-r.lip),1-r.rim)
         g.ring(x,a.y,xy,a.h*(1-r.lip),a.h*r.lip,1-r.rim)
-        g.ring(x,a.y,[(u*(1-r.rim),v*(1-r.rim)) for u,v in xy],0,a.h*r.water)
+        with g.pigment('basin'):g.ring(x,a.y,[(u*(1-r.rim),v*(1-r.rim)) for u,v in xy],0,a.h*r.water)
 
 def dashuifa_towers(g):
     if g.ruin:return
@@ -190,7 +190,7 @@ def dashuifa_outlets(g):
 def dashuifa_deer(g):
     if g.ruin:return
     a,p=g.b.body,g.b.plinth;r=g.r
-    g.cyl(0,p.y,0,p.w,p.h,p.d)
+    with g.pigment('pier'):g.cyl(0,p.y,0,p.w,p.h,p.d)
     z=p.top; h=a.h
     g.orb(0,p.y,z+h*r.chest,a.w*r.barrel,a.d,h*r.height)
     g.cyl(0,p.y-a.d*r.front,z+h*r.rise,a.w*r.neck,h*r.height)
@@ -216,17 +216,17 @@ def dashuifa_garden(g):
     b=g.b; r=g.r
     layered_tree(g,b.tree)
     for segment in [b.crosswalk,b.walk]:
-        g.box(0,segment.y+segment.d/2,0,segment.w,segment.d,segment.h)
+        with g.pigment('gravel'):g.box(0,segment.y+segment.d/2,0,segment.w,segment.d,segment.h)
     a=b.bank; v=b.urn; w=b.wall
     for s in sides():
         x=s*abs(a.x)
         for dx,dz,k in g.model['profile']:
-            g.orb(x+dx*a.w,a.y, max(0,(dz-k)*a.h),a.w*k,a.d*k,k*a.h)
-        g.orb(x,a.y,0,a.w,a.d,a.h*r.urn,dome=True)
+            with g.pigment('leaves' if dx<0 else 'hedge'):g.orb(x+dx*a.w,a.y, max(0,(dz-k)*a.h),a.w*k,a.d*k,k*a.h)
+        with g.pigment('bed'):g.orb(x,a.y,0,a.w,a.d,a.h*r.urn,dome=True)
         for tx,ty,scale in g.model['placements_m']:
             with g.frame(s*abs(tx),ty):
                 g.box(0,0,0,v.w*scale*r.pot,v.d*scale*r.pot,v.h*scale*r.urn)
-                g.orb(0,0,v.h*scale*r.urn,v.w*scale*r.pot,v.d*scale*r.pot,v.h*scale*(1-r.urn))
+                with g.pigment('tips'):g.orb(0,0,v.h*scale*r.urn,v.w*scale*r.pot,v.d*scale*r.pot,v.h*scale*(1-r.urn))
         width=w.w*(1-r.wall_gap)/2
         wx=s*(w.w-width)/2
         g.box(wx,w.y,0,width,w.d,w.h*(1-r.wall_lip))
@@ -234,4 +234,4 @@ def dashuifa_garden(g):
         run=w.w*r.side_run
         g.box(s*w.w/2,w.y-run/2,0,w.d,run,w.h)
         # Low parterre envelopes supply the two horizontal axes without pavement detail.
-        g.zp([(s*abs(u),v) for u,v in g.model['bed_m']],0,w.h*r.edge)
+        with g.pigment('bed'):g.zp([(s*abs(u),v) for u,v in g.model['bed_m']],0,w.h*r.edge)

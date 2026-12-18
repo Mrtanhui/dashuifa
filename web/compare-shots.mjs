@@ -19,7 +19,23 @@ const raw=[]
 try{
   const p=await browser.newPage({viewport:{width:1500,height:950},offline:!remote,locale:'zh-CN',deviceScaleFactor:1})
   p.setDefaultTimeout(24000)
-  const errors=[]
+  const errors=[],samples=[]
+  if(remote){
+    results.http_sha256={}
+    await p.setExtraHTTPHeaders({'Cache-Control':'no-cache'})
+    p.on('response',res=>{
+      const u=new URL(res.url())
+      if(u.origin!==new URL(url).origin)return
+      const prefix=new URL('.',url).pathname
+      const local=u.pathname.slice(prefix.length)||'index.html'
+      if(!/^(index\.html|(assets|images|models)\/[\w.-]+)$/.test(local))return
+      samples.push(res.body().then(body=>{
+        const h=sha(body)
+        if(h!==sha(read('dist/'+local)))errors.push('mismatched deployment · '+local)
+        results.http_sha256[local]=h
+      }).catch(()=>errors.push('response check failed · '+local)))
+    })
+  }
   p.on('pageerror',e=>errors.push(e.message.slice(0,140)))
   p.on('request',r=>{if(/^https?:/.test(r.url())&&(!remote||new URL(r.url()).origin!==new URL(url).origin))errors.push('unexpected origin')})
   await p.goto(url,{waitUntil:'load'})
@@ -54,6 +70,10 @@ try{
       raw.push({n,plate,diag,data:'data:image/jpeg;base64,'+snap.toString('base64')})
       results.frames.push({plate,n,...diag,filename,sha256:sha(snap)})
     }
+  }
+  await Promise.all(samples)
+  if(remote){
+    for(const key of ['index.html','models/restored.glb','models/ruins.glb',...series.flatMap(k=>['plate','restored'].map(t=>'images/'+k+'-'+t+'.webp'))])assert(results.http_sha256[key],'missing response '+key)
   }
   assert.deepEqual(errors,[])
   const contact=await p.evaluate(async shots=>{

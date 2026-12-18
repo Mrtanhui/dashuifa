@@ -158,7 +158,11 @@ model:
     cap: 0.075
     head_gap_deg: 12
     ruin_lip: 0.07
-  surface_stage: 1
+  surface_stage: 2
+  finish:
+    level: D
+    note: 石材的灰白底色、矿物细纹、铜色深浅、瓦面色泽和植物颜色为分辨材质所作的推演。无现场色卡或历史测色数据。开启仅看 A/B 时移除推演着色。
+    base: stone
   detail:
     level: D
     uncertainty: 所有纹样厚度、弧度、重复数及物理着色为 D 级推演复原。外凸深度与纹样尺度按所列比例上下各三分之一试算。雕刻均可通过只看 A/B 隐藏。

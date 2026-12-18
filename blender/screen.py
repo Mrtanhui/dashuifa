@@ -120,7 +120,7 @@ def guanshuifa_throne(g):
     for s in sides():
         g.box(s*a.w*(r.width-r.side)/2,a.y,z+a.h*r.seat,a.w*r.side,a.d,a.h*(r.arm-r.seat))
     h=g.b.hood
-    g.loft(0,a.y+a.d*(1+r.side)/2-h.d/2,[(z+a.h,h.w,h.d),(h.top,h.w*r.crest,h.d*r.crest)])
+    with g.pigment('metal'):g.loft(0,a.y+a.d*(1+r.side)/2-h.d/2,[(z+a.h,h.w,h.d),(h.top,h.w*r.crest,h.d*r.crest)])
 
 def guanshuifa_gates(g):
     if g.ruin:return
@@ -143,7 +143,7 @@ def guanshuifa_gates(g):
             wall_arch(g,0,0,a.z,a.w,a.d,a.h*r.shoulder,r.opening,r.spring/r.shoulder,inner_rise=r.arch_rise)
             h=a.z+a.h*r.shoulder
             g.box(0,0,h-a.h*r.cap,a.w*(1+r.inset),a.d*(1+r.inset),a.h*r.cap)
-            g.loft(0,0,[(h,a.w,a.d),(a.top,a.w*r.crest,a.d*r.start)])
+            with g.pigment('roof'):g.loft(0,0,[(h,a.w,a.d),(a.top,a.w*r.crest,a.d*r.start)])
             for j in sides():
                 g.box(j*(1-r.thickness)*a.w/2,-a.d/2,a.z,r.thickness*a.w,a.d*r.crest,r.spring*a.h)
 
@@ -152,12 +152,12 @@ def guanshuifa_garden(g):
     b=g.b;r=g.r
     layered_tree(g,b.tree)
     a=b.hedge; w=b.wall
-    g.box(0,b.walk.y+b.walk.d/2,0,b.walk.w,b.walk.d,b.walk.h)
+    with g.pigment('gravel'):g.box(0,b.walk.y+b.walk.d/2,0,b.walk.w,b.walk.d,b.walk.h)
     for s in sides():
         curve=g.model['walk_curve_m']
         outline=[(s*abs(i[0][0]),i[0][1]) for i in curve]+[(s*abs(i[1][0]),i[1][1]) for i in curve[::-1]]
-        g.zp(outline,0,b.walk.h)
-        g.box(s*abs(a.x),a.y+a.d/2,0,a.w,a.d,a.top)
+        with g.pigment('gravel'):g.zp(outline,0,b.walk.h)
+        with g.pigment('hedge'):g.box(s*abs(a.x),a.y+a.d/2,0,a.w,a.d,a.top)
         
     g.box(0,w.y,w.z,w.w,w.d,w.h*(1-r.wall_lip))
     g.box(0,w.y,0,w.w,w.d,w.z)

@@ -26,7 +26,7 @@ reconstruction:
     method: D 级推演复原
     scope: 外圈单根铜管的外部占位
     scale_transfer: D
-  material: 仅白模，不据此定质地或本色。
+  material: 材质及原色未核，表面仅按 D 级作区分。
   evidence_level: C
 sources:
 - src_0021
@@ -129,7 +129,11 @@ model:
   inferred_counts:
     inner: 8
     outer: 36
-  surface_stage: 1
+  surface_stage: 2
+  finish:
+    level: D
+    note: 石材的灰白底色、矿物细纹、铜色深浅、瓦面色泽和植物颜色为分辨材质所作的推演。无现场色卡或历史测色数据。开启仅看 A/B 时移除推演着色。
+    base: metal
   additional_dimensions:
     内圈外露高:
       metres: 0.83781

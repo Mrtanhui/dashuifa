@@ -1,0 +1,178 @@
+{
+  "build": "01-carving",
+  "browser": "149.0.7827.55",
+  "url": "https://dashuifa.pages.dev/",
+  "frames": [
+    {
+      "plate": 15,
+      "n": 0,
+      "width": 995.25,
+      "height": 562.984375,
+      "x": 63,
+      "y": 213.53125,
+      "coincident": true,
+      "render": true,
+      "opacity": 0,
+      "source": [
+        2360,
+        1335
+      ],
+      "label": "同机位渲染",
+      "controls": true,
+      "filename": "15-0.jpg",
+      "sha256": "91164dee6628f531c3a7ba6e241f5f0bf88aa61fd6c2321ff799337a2c82b5ff"
+    },
+    {
+      "plate": 15,
+      "n": 50,
+      "width": 995.25,
+      "height": 562.984375,
+      "x": 63,
+      "y": 213.53125,
+      "coincident": true,
+      "render": true,
+      "opacity": 0.5,
+      "source": [
+        2360,
+        1335
+      ],
+      "label": "同机位叠图",
+      "controls": true,
+      "filename": "15-50.jpg",
+      "sha256": "28f61e96df4493cde008ebd1be3100de6e25beee15ca49130986b90fc4980233"
+    },
+    {
+      "plate": 15,
+      "n": 100,
+      "width": 995.25,
+      "height": 562.984375,
+      "x": 63,
+      "y": 213.53125,
+      "coincident": true,
+      "render": true,
+      "opacity": 1,
+      "source": [
+        2360,
+        1335
+      ],
+      "label": "铜版画原图",
+      "controls": true,
+      "filename": "15-100.jpg",
+      "sha256": "ebd7ca3531a24118c994574e56ebeb961bf7e6f5c940c9468cff3e4187133c1f"
+    },
+    {
+      "plate": 14,
+      "n": 0,
+      "width": 995.25,
+      "height": 567.625,
+      "x": 63,
+      "y": 213.53125,
+      "coincident": true,
+      "render": true,
+      "opacity": 0,
+      "source": [
+        2360,
+        1346
+      ],
+      "label": "同机位渲染",
+      "controls": true,
+      "filename": "14-0.jpg",
+      "sha256": "8768c7785363ef69f27800faf2bdb2fbe86afa37a12481f150fb348cebb5baf9"
+    },
+    {
+      "plate": 14,
+      "n": 50,
+      "width": 995.25,
+      "height": 567.625,
+      "x": 63,
+      "y": 213.53125,
+      "coincident": true,
+      "render": true,
+      "opacity": 0.5,
+      "source": [
+        2360,
+        1346
+      ],
+      "label": "同机位叠图",
+      "controls": true,
+      "filename": "14-50.jpg",
+      "sha256": "bc7e09113185be0d34e5a1cf78a472dd1a70ed2d47e3cd31290067755a35b84e"
+    },
+    {
+      "plate": 14,
+      "n": 100,
+      "width": 995.25,
+      "height": 567.625,
+      "x": 63,
+      "y": 213.53125,
+      "coincident": true,
+      "render": true,
+      "opacity": 1,
+      "source": [
+        2360,
+        1346
+      ],
+      "label": "铜版画原图",
+      "controls": true,
+      "filename": "14-100.jpg",
+      "sha256": "c5225bba9aad89b292eeeeeb60f42b47ae24215d537d38fa71df13e60fba0caf"
+    },
+    {
+      "plate": 16,
+      "n": 0,
+      "width": 995.25,
+      "height": 564.3125,
+      "x": 63,
+      "y": 213.53125,
+      "coincident": true,
+      "render": true,
+      "opacity": 0,
+      "source": [
+        2328,
+        1320
+      ],
+      "label": "同机位渲染",
+      "controls": true,
+      "filename": "16-0.jpg",
+      "sha256": "394fa3495e0984060cb662a81fef537de0247b77c969b99f5b1ee6a5bf90e57e"
+    },
+    {
+      "plate": 16,
+      "n": 50,
+      "width": 995.25,
+      "height": 564.3125,
+      "x": 63,
+      "y": 213.53125,
+      "coincident": true,
+      "render": true,
+      "opacity": 0.5,
+      "source": [
+        2328,
+        1320
+      ],
+      "label": "同机位叠图",
+      "controls": true,
+      "filename": "16-50.jpg",
+      "sha256": "1b8e77401f9dd5a45c37142cdf404a47f1a5e8b976e1e4b62ac542d839752ae1"
+    },
+    {
+      "plate": 16,
+      "n": 100,
+      "width": 995.25,
+      "height": 564.3125,
+      "x": 63,
+      "y": 213.53125,
+      "coincident": true,
+      "render": true,
+      "opacity": 1,
+      "source": [
+        2328,
+        1320
+      ],
+      "label": "铜版画原图",
+      "controls": true,
+      "filename": "16-100.jpg",
+      "sha256": "f1d24a2ca219f4a8ba2bfa0deaf98b7d37cc2419aaac18d8ee98426a66327297"
+    }
+  ]
+}

@@ -100,6 +100,11 @@ for(const tier of ['high','mobile']){
       counts[grade]++
       ids.push(id)
       assert.equal(o.userData.dimension_assumptions,'D')
+      if(meta.surface_stage>=2){
+        assert.equal(o.userData.finish_level,'D')
+        assert(o.material.vertexColors&&o.geometry.attributes.color.count===o.geometry.attributes.position.count)
+        assert(o.material.metalness>=0&&o.material.roughness>0)
+      }
       if(id==='dashuifa_outlets'){
         assert.equal(grade,'D')
         assert.equal(o.userData.per_tower,44)
@@ -375,7 +380,7 @@ async function checkBrowser(){
     }finally{await p.close()}
   }
   try{
-    for(const args of [[1440,980,'file'],[390,844,'file'],[1280,800,'dist'],[768,1024,'file'],[320,690,'file'],[390,844,'fallback']]){
+    for(const args of [[1440,980,'file'],[390,844,'file'],[1280,800,'dist'],[390,844,'dist'],[768,1024,'file'],[320,690,'file'],[390,844,'fallback']]){
       await exercise(...args)
     }
   }finally{await browser.close()}

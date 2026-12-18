@@ -1,9 +1,10 @@
 import {
-  BufferGeometry, DirectionalLight, HemisphereLight, Matrix4, Mesh, MeshStandardMaterial,
+  BufferGeometry, DirectionalLight, Fog, HemisphereLight, Matrix4, Mesh, MeshStandardMaterial,
   PCFSoftShadowMap, PerspectiveCamera, PlaneGeometry, Quaternion, Raycaster, Scene, Vector2, Vector3, WebGLRenderer,
 } from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js'
+import {finish} from './stone'
 import {asset,cards,get} from './data'
 import type {Camera,Mode} from './data'
 
@@ -33,6 +34,7 @@ export class Viewer{
   private light=new DirectionalLight(0xfff5e5,2.16)
   private renderer:WebGLRenderer
   private obj:Piece[]=[]
+  private surfaceMats=new Map<Piece,MeshStandardMaterial>()
   private canvas=get<HTMLCanvasElement>('canvas')
   private surface=get('surface')
   private tip=get('tip')
@@ -44,7 +46,7 @@ export class Viewer{
   private factor=1
   private plate=15
   private pending=false
-  private ground=new Mesh(new PlaneGeometry(520,520),new MeshStandardMaterial({color:0xb0b8b6,roughness:1}))
+  private ground=new Mesh(new PlaneGeometry(520,520),new MeshStandardMaterial({color:0x87906f,roughness:1}))
   constructor(private unlock:()=>void,private select:(id:string,level:string)=>void){
     const gl=this.canvas.getContext('webgl2',{antialias:true,alpha:true,powerPreference:'low-power'})
     if(!gl)throw Error('当前浏览器未提供 WebGL 2')
@@ -53,7 +55,8 @@ export class Viewer{
     this.renderer.shadowMap.enabled=true
     this.renderer.shadowMap.type=PCFSoftShadowMap
     this.renderer.shadowMap.autoUpdate=false
-    this.scene.add(new HemisphereLight(0xf0f5ff,0xd2cbbe,1.82))
+    this.scene.fog=new Fog(0xd6e0da,96,350)
+    this.scene.add(new HemisphereLight(0xf0f5ff,0xddd2bd,1.87))
     const light=this.light
     light.castShadow=true
     light.shadow.mapSize.set(2048,2048)
@@ -75,7 +78,9 @@ export class Viewer{
         if(!cards[id]||!mats[o.userData.evidence_level]||o.userData.state!==mode)throw Error('证据属性不完整')
         o.castShadow=true
         o.receiveShadow=true
-        o.material=mats.white
+        if(o.userData.finish_level==='D'&&o.geometry.attributes.color){
+          this.surfaceMats.set(o as Piece,finish(o.material as MeshStandardMaterial))
+        }else o.material=mats.white
         this.obj.push(o as Piece)
       })
       this.scene.add(doc.scene)
@@ -114,7 +119,7 @@ export class Viewer{
     this.rotation.copy(eye.quaternion)
     const size=whole?65:(c.plate===16?19:42)
     this.light.target.position.copy(this.centre)
-    this.light.position.copy(this.centre).add(new Vector3(-32,49,28))
+    this.light.position.copy(this.centre).add(new Vector3(-43,38,31))
     Object.assign(this.light.shadow.camera,{left:-size,right:size,top:size,bottom:-size,near:.05,far:156})
     this.light.shadow.camera.updateProjectionMatrix()
     this.ground.position.y=-.025
@@ -126,7 +131,7 @@ export class Viewer{
     for(const o of this.obj){
       const {state,evidence_level:level,plate,evidence_id:id}=o.userData
       o.visible=state===f.mode&&(f.whole||plate===this.plate)&&(!f.only||level==='A'||level==='B')
-      o.material=f.colored?mats[level]:mats.white
+      o.material=f.colored?mats[level]:f.only?mats.white:(this.surfaceMats.get(o)??mats.white)
       if(o.visible)ids.add(id)
     }
     this.canvas.dataset.visible=Array.from(ids).sort().join(',')

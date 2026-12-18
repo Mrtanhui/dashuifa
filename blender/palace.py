@@ -14,7 +14,7 @@ def yuanyingguan_base(g):
         g.zp([(-a.w/2,cut),(-span/2,cut),(-span/2,a.y),(span/2,a.y),(span/2,cut),
               (a.w/2,cut),(a.w/2,a.y+a.d),(-a.w/2,a.y+a.d)],a.z,a.h)
         v=g.b.pavement
-        g.box(0,v.y+v.d/2,0,v.w,v.d,v.h)
+        with g.pigment('gravel'):g.box(0,v.y+v.d/2,0,v.w,v.d,v.h)
     if g.ruin:
         g.box(0,b.y+b.d/2,0,b.w,b.d,b.h*(1-r.layer))
         return
@@ -27,7 +27,7 @@ def yuanyingguan_base(g):
 def roof(g,a,x,top,depth,slab,bottom=None,centred=False):
     z=a.z if bottom is None else bottom
     base=lerp(z,a.top,slab)
-    g.loft(x,a.y if centred else a.y+a.d/2,[(z,a.w,a.d),(base,a.w,a.d),(a.top,a.w*top,a.d*depth)])
+    with g.pigment('roof'):g.loft(x,a.y if centred else a.y+a.d/2,[(z,a.w,a.d),(base,a.w,a.d),(a.top,a.w*top,a.d*depth)])
 
 def opening(g,a,x,front):
     r=g.r
@@ -53,7 +53,7 @@ def yuanyingguan_facade(g):
     g.box(0,a.y+b.ridge.d/2,b.eave.top,b.ridge.w,b.ridge.d,b.ridge.z-b.eave.top)
     roof(g,b.ridge,0,r.slim,r.hip,r.eave)
     t=b.finial
-    g.loft(0,t.y,[(t.z,t.w,t.d),(t.z+t.h*r.half_slope,t.w*r.upper,t.d*r.upper),(t.top,t.w*r.upper,t.d*r.upper)])
+    with g.pigment('metal'):g.loft(0,t.y,[(t.z,t.w,t.d),(t.z+t.h*r.half_slope,t.w*r.upper,t.d*r.upper),(t.top,t.w*r.upper,t.d*r.upper)])
     for s in sides():
         a=b.wing
         x=s*abs(a.x)
@@ -154,6 +154,6 @@ def yuanyingguan_garden(g):
     for s in sides():
         for x,y,k in g.model['placements_m']:
             with g.frame(s*abs(x),y):
-                g.cyl(0,0,0,a.w*r.stem,a.h*k*r.trunk)
+                with g.pigment('bark'):g.cyl(0,0,0,a.w*r.stem,a.h*k*r.trunk)
                 g.orb(0,0,a.h*k*(1-r.top),a.w*k,a.d*k,a.h*k*r.top)
-                g.orb(0,0,a.h*k*(1-r.crown),a.w*k*r.second,a.d*k*r.second,a.h*k*r.crown)
+                with g.pigment('tips'):g.orb(0,0,a.h*k*(1-r.crown),a.w*k*r.second,a.d*k*r.second,a.h*k*r.crown)

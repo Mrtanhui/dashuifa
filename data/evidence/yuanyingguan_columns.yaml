@@ -146,7 +146,11 @@ model:
   - - -0.27
     - 0.84
     - 0.87
-  surface_stage: 1
+  surface_stage: 2
+  finish:
+    level: D
+    note: 石材的灰白底色、矿物细纹、铜色深浅、瓦面色泽和植物颜色为分辨材质所作的推演。无现场色卡或历史测色数据。开启仅看 A/B 时移除推演着色。
+    base: stone
   origin_xyz_yaw_deg:
   - 0
   - 13.92173

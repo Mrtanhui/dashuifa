@@ -1,5 +1,46 @@
 # Unknown small dimensions are fractions of the assigned envelope. Geometry remains D.
-stage: 1
+stage: 2
+finish:
+  level: D
+  note: 石材的灰白底色、矿物细纹、铜色深浅、瓦面色泽和植物颜色为分辨材质所作的推演。无现场色卡或历史测色数据。开启仅看 A/B 时移除推演着色。
+  # sRGB for presentation, not colour samples from museum material.
+  swatches:
+    stone: e1d9c6
+    trim: ede6d6
+    weathered: babaab
+    pier: c6ba9e
+    steps: d3c7b0
+    court: c5b89f
+    gravel: cebb9b
+    basin: 78978b
+    roof: 446b71
+    metal: a06f40
+    bronze: 90643f
+    patina: 4e7f73
+    bark: 69523d
+    leaves: 496947
+    tips: 77834a
+    bed: 7a8150
+    hedge: 516951
+    wall: c9bca5
+    tiles: b3a68c
+    window: 324d4f
+    warm: b88552
+    seat: 9a4f36
+    dark: 422e29
+  defaults:
+    dashuifa_outlets: metal
+    dashuifa_deer: bronze
+    dashuifa_hounds: bronze
+    dashuifa_garden: wall
+    dashuifa_crown: trim
+    yuanyingguan_base: court
+    yuanyingguan_garden: leaves
+    guanshuifa_steps: steps
+    guanshuifa_garden: wall
+    guanshuifa_throne: seat
+  roughness: {carved: 0.53, metal: 0.35, ground: 0.87, other: 0.68}
+  grain: {veins: 1.39, pores: 39.0, relief: 0.0019, tint: 0.21}
 uncertainty: 所有纹样厚度、弧度、重复数及物理着色为 D 级推演复原。外凸深度与纹样尺度按所列比例上下各三分之一试算。雕刻均可通过只看 A/B 隐藏。
 parts:
   dashuifa_arch:

@@ -2,7 +2,7 @@
   "schema_version": "0.3",
   "site_id": "dashuifa",
   "status": "exterior_review",
-  "surface_stage": 1,
+  "surface_stage": 2,
   "units": "metres",
   "basis": "Blender X east, local Y along axis towards Yuanyingguan, Z up. glTF X, Z, -Y. Row-major matrices.",
   "models": {
@@ -718,7 +718,7 @@
     "mobile/ruins": {
       "meshes": 9,
       "triangles": 3096,
-      "source_bytes": 127868,
+      "source_bytes": 179536,
       "ids": [
         "dashuifa_arch",
         "dashuifa_pool",
@@ -730,14 +730,14 @@
         "yuanyingguan_base",
         "yuanyingguan_columns"
       ],
-      "bytes": 79316,
-      "sha256": "5c800112186902aa669e7a9ff23fb55f5c5db121ab76f5cafd5d2baa5a3abda5",
+      "bytes": 83836,
+      "sha256": "5758d5246d373674862e7c7aa8cf38f16f02083ec68f1ed20150156c817cd2ce",
       "codec": "EXT_meshopt_compression"
     },
     "mobile/restored": {
       "meshes": 31,
       "triangles": 86308,
-      "source_bytes": 2230720,
+      "source_bytes": 3083996,
       "ids": [
         "dashuifa_arch",
         "dashuifa_basins",
@@ -764,14 +764,14 @@
         "yuanyingguan_garden",
         "yuanyingguan_rail"
       ],
-      "bytes": 1339992,
-      "sha256": "0bf32ec0b0d0c6904c2c2c26104b09074ca608ef0d9a503830e1482c7ccdff14",
+      "bytes": 1371820,
+      "sha256": "329b27fceef1a5027dad2bc586ddf479ee88932d46d1d3285d3eb27225f88ab7",
       "codec": "EXT_meshopt_compression"
     },
     "high/ruins": {
       "meshes": 9,
       "triangles": 8888,
-      "source_bytes": 274408,
+      "source_bytes": 381956,
       "ids": [
         "dashuifa_arch",
         "dashuifa_pool",
@@ -783,14 +783,14 @@
         "yuanyingguan_base",
         "yuanyingguan_columns"
       ],
-      "bytes": 274408,
-      "sha256": "5afd16d61f831be3c6cec94b28525ae24b5490cd6e713227af00d8e5f13501a2",
+      "bytes": 381956,
+      "sha256": "6326358daffca9e827913bb212a6445dcfacf13e5a8abc20f5018c9ebafcd5d4",
       "codec": "none"
     },
     "high/restored": {
       "meshes": 31,
       "triangles": 341420,
-      "source_bytes": 7058052,
+      "source_bytes": 9572588,
       "ids": [
         "dashuifa_arch",
         "dashuifa_basins",
@@ -817,8 +817,8 @@
         "yuanyingguan_garden",
         "yuanyingguan_rail"
       ],
-      "bytes": 7058052,
-      "sha256": "dddb7c466c9914238a698150bed3fd8254960b16d7fbb0ea9462fcbb64c6fc26",
+      "bytes": 9572588,
+      "sha256": "33b971b73c0e77e2e332dc0d4f02e0f203829c7d34bec420983e66801a42a140",
       "codec": "none"
     }
   }

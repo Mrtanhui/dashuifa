@@ -271,7 +271,7 @@ dialog::backdrop{background:#12232368}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
-#canvas{background:linear-gradient(#586f79,#9aafb0 55%,#a9b1ae 100%)}
+#canvas{background:linear-gradient(#82a5b1,#d6e0da 48%,#a9b1ae 100%)}
 
 /* Move controls beyond the plate edges to keep the original inscription visible. */
 #sheet{position:absolute;inset:0;transform-origin:center}

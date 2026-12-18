@@ -8,7 +8,7 @@ import sys, json, math, hashlib
 BL=Path(__file__).resolve().parent
 ROOT=BL.parent
 sys.path.insert(0,str(BL))
-import fountain,palace,screen,carving
+import fountain,palace,screen,carving,stone
 from solids import Group
 
 DATA=ROOT/'data'; CACHE=ROOT/'.build'
@@ -92,7 +92,7 @@ def save_views(filepath):
             shot.render.resolution_x,shot.render.resolution_y=cam['image_size']
             shot.render.engine='BLENDER_WORKBENCH'
             shot.display.shading.light='STUDIO'
-            shot.display.shading.color_type='SINGLE'
+            shot.display.shading.color_type='VERTEX' if scene['surface_stage']>=2 else 'SINGLE'
             shot.display.shading.single_color=(0.86,0.86,0.86)
             shot.display.shading.show_cavity=True
             shot.display.shading.cavity_type='WORLD'
@@ -128,7 +128,7 @@ def build(mode,quality):
         getattr(module,name)(group)
         group.stamp()
         if not group.ruin and group.model.get('detail'):
-            carving.add(group)
+            with group.pigment('trim'):carving.add(group)
     bpy.context.view_layer.update()
     objs=[o for o in s.objects if o.type=='MESH']
     for obj in objs: obj.select_set(True)
@@ -151,6 +151,9 @@ def build(mode,quality):
         s.world.use_nodes=True
         s.world.node_tree.nodes['Background'].inputs['Color'].default_value=(0.86,0.86,0.86,1)
         s.world.node_tree.nodes['Background'].inputs['Strength'].default_value=0.68
+        for obj in objs:
+            if obj.get('finish'):
+                obj.data.materials[0]=stone.pbr(obj['finish'],True)
         save_views(DATA/'models/high'/(mode+'.blend'))
     print('WHITE_MODEL',quality,mode,len(objs),count,out.stat().st_size)
 for quality in ('mobile','high'):

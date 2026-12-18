@@ -2,7 +2,7 @@ import content from './content.json'
 export type Axis='width_m'|'height_m'|'depth_m'
 export type Dimensions=Record<Axis,number>&{levels:Record<Axis,string>,scenario_m:Record<Axis,number[]>}
 export type Card={
-  name:string,plate:number,level:string,main:string,shape:string,present:string,confidence:number,unknown:string,
+  name:string,material:string,plate:number,level:string,main:string,shape:string,present:string,confidence:number,unknown:string,
   assumption:string,sources:string[],ruin_note:string,
   extra:Record<string,{metres:number,level:string,scenario_m:number[],expression:string}>,dims:Dimensions&{scope:string,scale_transfer:string},boxes:Record<string,Dimensions>
 }

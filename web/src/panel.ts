@@ -61,7 +61,8 @@ export function card(id:string,meshLevel?:string,dir?:()=>void){
     '<p class="meta">A 为实物公开数字，B 为图像推导，D 为推演复原。'+(c.dims.scale_transfer==='D'?'本幅缺少实测标尺，米制转接另含 D 级假设。':'以中央屏心实物为比例尺。')+'表中是参考体块的包络，范围来自敏感性试算。</p>'+
     (more.length?'<details><summary>其余 '+more.length+' 组参考尺寸</summary>'+more.map(([k,v])=>'<p>'+clean(paramLabels[k]??k)+' <small>'+k+'</small></p>'+dimensions(v)).join('')+'</details>':'')+
     (Object.keys(c.extra).length?'<details><summary>'+(id==='dashuifa_outlets'?'内外圈外露尺寸':'现状照片比例换算')+' · D 级推演复原</summary><table><thead><tr><th>部位</th><th>取值 / 米</th><th>试算范围 / 米</th></tr></thead><tbody>'+Object.entries(c.extra).map(([k,v])=>'<tr><td>'+clean(k)+'</td><td>'+fixed(v.metres)+'</td><td>'+range(v.scenario_m)+'</td></tr>').join('')+'</tbody></table>'+(id==='dashuifa_outlets'?'':'<p class="meta">按现状照片可见比例取值。与版画的差异不等于石材的实际移位或损失。</p>')+'</details>':'')+
-    '<h3>D 级推演复原</h3><p>'+clean(c.assumption)+'</p><p class="notice">待核实　'+clean(c.unknown)+'</p>'+
+    '<h3>材料依据</h3><p>'+clean(c.material)+'</p>'+
+    '<h3>D 级推演复原</h3><p>石纹、铜器色泽、瓦色和植被配色用于辨识表面。原色未经实物测定，开启「只看 A/B」可移除推演着色。</p><p>'+clean(c.assumption)+'</p><p class="notice">待核实　'+clean(c.unknown)+'</p>'+
     (id==='dashuifa_outlets'||id==='dashuifa_towers'||id==='dashuifa_side_pools'?'<details><summary>44 与 88 的记载分歧</summary>'+conflict+'</details>':'')+
     '<h3>原始依据</h3>'+refs([c.main,...c.sources.filter(s=>s!==c.main)]),dir)
 }
@@ -80,7 +81,7 @@ export function gradePanel(){
   dialog('证据分级','<p>着色依据取自可见网格。可以点选模型，或从「构件依据」查看每组尺寸。</p>'+
     Object.entries({A:'现存实物、残迹或公开实物数字。',B:'清宫铜版画、早期照片等一手图像或档案。',C:'有署名、可定位的研究或机构说明。',D:'推演复原。按图中同类构件或比例假设补足，尚无直接证据。'})
       .map(([g,t])=>'<p>'+badge(g)+'　'+t+'</p>').join('')+
-    '<p class="notice">「只看 A/B」按网格的形制来源筛选。保留的体块仍可能使用 D 级厚度、位置或尺度转接。铜管数取 C 级记载，外形与排列属 D 级，开启筛选后隐藏。现状池沿的断口位置也标作 D 级。</p>')
+    '<p class="notice">「只看 A/B」按网格的形制来源筛选。保留的体块仍可能使用 D 级厚度、位置或尺度转接。表面配色、纹样深度属 D 级，筛选时回到中性色。铜管数取 C 级记载，外形与排列属 D 级，开启筛选后隐藏。现状池沿的断口位置也标作 D 级。</p>')
 }
 export function method(cam:Camera){
   const r=cam.reference,a=cam.accuracy

@@ -177,12 +177,18 @@ def export_cards():
             model['placements_px']=s['placements']
             model['placements_m']=[[rounded(i) for i in cam.ground(x,y)[:2]]+[arg] for x,y,arg in s['placements']]
         model['surface_stage']=SURFACE['stage']
+        if SURFACE['stage']>=2:
+            finish=SURFACE['finish']
+            model['finish']={'level':finish['level'],'note':finish['note'],'base':finish['defaults'].get(name,'stone')}
+            if c['reconstruction']['material'].startswith('仅白模'):
+                c['reconstruction']['material']='材质及原色未核，表面仅按 D 级作区分。'
         spec=SURFACE['parts'].get(name)
         if spec and SURFACE['stage']>=spec.get('stage',1):
             assert spec['source'] in c['sources']
             model['detail']={'level':'D','uncertainty':SURFACE['uncertainty'],**spec}
         c['model']=model
         cards[name]=c
+    (ROOT/'.build/finishes.json').write_text(json.dumps(SURFACE['finish'],ensure_ascii=False))
     def box(i,q):return cards[i]['model']['boxes'][q]
     def infer(obj,d,value,factor=None):
         original=obj[d]

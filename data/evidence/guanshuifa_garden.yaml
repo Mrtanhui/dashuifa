@@ -26,7 +26,7 @@ reconstruction:
     method: B 级图像推导，分轴见 levels，误差见 scenario_m
     scope: 侧列单株层树
     scale_transfer: A
-  material: 仅白模，不据此定质地或本色。
+  material: 材质及原色未核，表面仅按 D 级作区分。
   evidence_level: B
 sources:
 - src_0003
@@ -293,7 +293,11 @@ model:
   - - 947
     - 1049
     - 266
-  surface_stage: 1
+  surface_stage: 2
+  finish:
+    level: D
+    note: 石材的灰白底色、矿物细纹、铜色深浅、瓦面色泽和植物颜色为分辨材质所作的推演。无现场色卡或历史测色数据。开启仅看 A/B 时移除推演着色。
+    base: wall
   origin_xyz_yaw_deg:
   - 0
   - -31.27677

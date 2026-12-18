@@ -1,4 +1,4 @@
-"""Render the three registered views directly from the high white models in Blender."""
+"""Render the three registered views directly from the high exterior models in Blender."""
 import sys, bpy, math, json, argparse
 from mathutils import Vector
 from pathlib import Path
@@ -35,20 +35,47 @@ def studio(scene,plate):
     mat=bpy.data.materials.new('Neutral horizon')
     mat.diffuse_color=(0.305,0.355,0.365,1)
     mat.roughness=1
+    if any(o.get('finish') for o in scene.objects):
+        mat.use_nodes=True
+        graph=mat.node_tree
+        def new(label):return graph.nodes.new('ShaderNode'+label)
+        connect=graph.links.new
+        bsdf=graph.nodes['Principled BSDF']
+        bsdf.inputs['Roughness'].default_value=1
+        position=new('NewGeometry')
+        soil=new('TexNoise');soil.inputs['Scale'].default_value=.85
+        soil.inputs['Detail'].default_value=5
+        connect(position.outputs['Position'],soil.inputs['Vector'])
+        colors=new('MixRGB')
+        colors.inputs[1].default_value=(.075,.133,.097,1)
+        colors.inputs[2].default_value=(.296,.311,.19,1)
+        connect(soil.outputs['Fac'],colors.inputs[0])
+        connect(colors.outputs[0],bsdf.inputs['Base Color'])
+        haze=new('MapRange')
+        haze.interpolation_type='SMOOTHERSTEP'
+        haze.inputs['From Min'].default_value=54 if plate!=16 else 22
+        haze.inputs['From Max'].default_value=178 if plate!=16 else 88
+        connect(new('CameraData').outputs['View Distance'],haze.inputs[0])
+        mist=new('Emission')
+        mist.inputs[0].default_value=(.798,.87,.826,1)
+        comb=new('MixShader')
+        connect(haze.outputs[0],comb.inputs[0]);connect(bsdf.outputs[0],comb.inputs[1])
+        connect(mist.outputs[0],comb.inputs[2])
+        connect(comb.outputs[0],graph.nodes.get('Material Output').inputs['Surface'])
     plane.data.materials.append(mat)
     bpy.ops.object.light_add(type='SUN')
     light=bpy.context.object
     light.name='Soft sunlight'
     light.rotation_euler=Vector((0.95,0.61,-0.78) if plate!=16 else (-0.95,-0.61,-0.78)).to_track_quat('-Z','Y').to_euler()
-    light.data.energy=3.32
-    light.data.color=(1,0.96,0.89)
+    light.data.energy=3.85
+    light.data.color=(1,0.914,0.794)
     light.data.angle=math.radians(10)
     world=scene.world;world.use_nodes=True
     tree=world.node_tree; nodes=tree.nodes; link=tree.links.new
     nodes.clear()
     def node(t):return nodes.new('ShaderNode'+t)
     output=node('OutputWorld')
-    environment=node('Background'); environment.inputs[0].default_value=(0.65,0.80,1,1);environment.inputs[1].default_value=0.31
+    environment=node('Background'); environment.inputs[0].default_value=(0.65,0.80,1,1);environment.inputs[1].default_value=0.41
     backdrop=node('Background')
     direction=node('TexCoord'); z=node('SeparateXYZ')
     link(direction.outputs['Normal'],z.inputs[0])
@@ -56,8 +83,8 @@ def studio(scene,plate):
     rng.inputs['From Min'].default_value=-0.34
     rng.inputs['From Max'].default_value=0
     link(z.outputs[2],rng.inputs['Value'])
-    sky=node('MixRGB'); sky.inputs[1].default_value=(0.065,0.124,0.150,1)
-    sky.inputs[2].default_value=(0.182,0.257,0.284,1)
+    sky=node('MixRGB'); sky.inputs[1].default_value=(0.125,0.292,0.421,1)
+    sky.inputs[2].default_value=(0.798,0.87,0.826,1)
     link(rng.outputs[0],sky.inputs[0]);link(sky.outputs['Color'],backdrop.inputs[0])
     ray=node('LightPath');mix=node('MixShader')
     link(ray.outputs['Is Camera Ray'],mix.inputs[0])
