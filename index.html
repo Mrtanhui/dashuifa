@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8f7f2">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" href="data:,">
+  <title>大水法重生 · 白模审阅</title>
+  <script type="module" crossorigin src="./assets/index-QAK-VFVj.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DgKAYt8T.css">
+</head>
+<body>
+  <header>
+    <div class="identity">
+      <svg class="seal" viewBox="0 0 46 46" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+        <rect x="1" y="1" width="44" height="44" rx="3" fill="currentColor" stroke="none"/>
+        <g stroke="#fff9e8" stroke-width="1.65">
+          <path d="M7 31h32M10 28V17l2-3 2 3v11m18 0V17l2-3 2 3v11M8 20h8m14 0h8M18 28v-9a5 5 0 0 1 10 0v9M16 14q0-4 5-5l2-3 2 3q5 1 5 5M23 23v5m-3-3q0-2 3-2t3 2"/>
+          <path d="M7 36q4-3 8 0t8 0 8 0 8 0"/>
+        </g>
+      </svg>
+      <span class="brand">大水法重生</span><span class="site">圆明园 · 西洋楼</span>
+    </div>
+    <nav aria-label="审阅工具">
+      <button id="directory" aria-haspopup="dialog"><i data-icon="book"></i>构件依据</button>
+      <button id="method" aria-haspopup="dialog"><i data-icon="ruler"></i>标定与尺度</button>
+    </nav>
+  </header>
+  <main>
+    <section class="heading">
+      <div>
+        <div class="caption"><span class="sealmark"></span><span id="series">西洋楼铜版画 · 第十五幅</span></div>
+        <h1 id="title">大水法正面</h1>
+      </div>
+      <div class="status"><span>白模审阅</span><small id="scope">含 D 级推演复原</small></div>
+    </section>
+    <section id="studio" aria-label="白模与铜版画对照">
+      <div class="frame-wrap">
+        <div id="frame">
+          <div id="sheet">
+          <canvas id="canvas" aria-hidden="true"></canvas>
+          <img id="render" alt="白模同机位渲染图" draggable="false">
+          <img id="plate" alt="清宫西洋楼铜版画" draggable="false">
+          </div>
+          <div id="surface" tabindex="0" role="group" aria-label="模型视窗。可拖动、双指缩放并点选构件，方向键旋转，加减键缩放，Home 恢复机位。"></div>
+          <span id="tip" role="tooltip" hidden></span>
+        </div>
+        <div class="floating">
+          <div role="group" aria-label="模型状态" class="states">
+            <button id="restored" aria-pressed="true">复原白模</button>
+            <button id="ruins" aria-pressed="false">现状残迹</button>
+          </div>
+          <div id="zoomTools" role="group" aria-label="同机位同步缩放">
+            <button id="zoomOut" aria-label="缩小两层图" title="缩小两层图">−</button>
+            <button id="zoomScale" aria-label="恢复原图范围" title="恢复原图范围">1×</button>
+            <button id="zoomIn" aria-label="放大两层图" title="放大两层图">+</button>
+          </div>
+          <div class="actions">
+            <button id="whole" title="查看整条轴线" aria-label="查看整条轴线" aria-pressed="false" data-requires-3d><i data-icon="cube"></i><span>全轴线</span></button>
+            <button id="reset" title="回到标定机位" aria-label="回到标定机位"><i data-icon="reset"></i></button>
+            <button id="expand" title="放大审阅" aria-label="放大审阅" aria-pressed="false"><i data-icon="expand"></i></button>
+          </div>
+        </div>
+      </div>
+      <div class="compare">
+        <div class="control-title">
+          <label for="opacity"><i data-icon="layers"></i>铜版画透明度</label>
+          <output id="percentage" for="opacity">0%</output>
+        </div>
+        <div class="slider">
+          <button id="modelOnly" aria-label="只看白模">白模</button>
+          <input id="opacity" aria-label="铜版画透明度" type="range" min="0" max="100" value="0" step="1">
+          <button id="plateOnly" aria-label="只看铜版画">铜版画</button>
+        </div>
+        <button id="half" title="铜版画叠加至 50%" aria-pressed="false"><i data-icon="blend"></i>叠加 50%</button>
+      </div>
+      <div class="helper">
+        <span class="readout"><i data-icon="camera"></i><span id="viewtype" aria-live="polite">同机位渲染</span></span>
+        <span id="gesture" aria-live="polite">正在读取三维模型…</span>
+      </div>
+    </section>
+    <aside>
+      <section class="shots">
+        <div class="aside-label"><h2>叙事机位</h2><span id="count">01 / 03</span></div>
+        <div id="views" role="group" aria-label="选择叙事机位"></div>
+      </section>
+      <section class="layers">
+        <div class="aside-label"><h2>证据分级</h2><button id="levels" class="iconOnly" aria-label="了解证据分级" title="了解证据分级"><i data-icon="info"></i></button></div>
+        <div class="switches">
+          <label><input type="checkbox" id="colors" data-requires-3d><span class="track"></span>分级着色</label>
+          <label><input type="checkbox" id="only" data-requires-3d><span class="track"></span>只看 A/B</label>
+        </div>
+        <div class="legend" id="legend" hidden>
+          <span><b class="A"></b>A 实物</span><span><b class="B"></b>B 图像</span>
+          <span><b class="C"></b>C 文献</span><span><b class="D"></b>D 推演复原</span>
+        </div>
+      </section>
+      <section id="note">
+        <div class="note-label"><i data-icon="bookmark"></i><span id="noteTag">记载分歧</span></div>
+        <p id="annotation"></p>
+        <button id="why" aria-haspopup="dialog">查阅依据<i data-icon="arrow"></i></button>
+      </section>
+    </aside>
+    <footer><span id="credit"></span><span>仅复原可见外表面 · 构图待确认</span></footer>
+  </main>
+  <dialog id="panel" aria-labelledby="panelTitle">
+    <div class="dialog-header">
+      <button id="back" aria-label="返回构件目录" hidden><i data-icon="left"></i></button>
+      <h2 id="panelTitle"></h2>
+      <button id="close" aria-label="关闭"><i data-icon="close"></i></button>
+    </div>
+    <div id="panelText"></div>
+  </dialog>
+  <noscript>请允许 JavaScript，以查看白模和原图叠加。</noscript>
+</body>
+</html>
